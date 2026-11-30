@@ -1,0 +1,1481 @@
+# Манифест образа «3BiT» #01.
+# Сгенерирован tools/extract.py из release/2005-original/3BIT_01.TRD.
+# Источник истины для сборки: порядок, имена и атрибуты TR-DOS, контрольные суммы.
+# Числа START/LENGTH — как в каталоге TR-DOS; path — относительно assets/.
+
+[disk]
+label = "3BIT #01"
+disk_type = 0x16
+files = 28
+original_md5 = "18c73e4a28d79043bc6e23fd6ccd7d6a"
+
+[[file]]
+index = 0
+name = "boot"
+type = "B"
+start = 0x013C
+length = 316
+sectors = 56
+size = 14336
+md5 = "adc7d43331d4002aecc0e069c4ac71d2"
+path = "boot/boot.B"
+
+[[file]]
+index = 1
+name = "!screen!"
+type = "#"
+start = 0x2020
+length = 6912
+sectors = 27
+size = 6912
+md5 = "e6403e2de7fa7edd66e9664d4ed53a82"
+path = "boot/!screen!.#"
+
+[[file]]
+index = 2
+name = "!music!"
+type = "#"
+start = 0xC000
+length = 6599
+sectors = 26
+size = 6599
+md5 = "db8c846b89e7d88e78f7278dd86b1553"
+path = "boot/!music!.#"
+
+[[file]]
+index = 3
+name = "AWANTURA"
+type = "B"
+start = 0x0057
+length = 87
+sectors = 1
+size = 91
+md5 = "d23231ae87d1f1f95b5ac3306c6712c6"
+path = "AWANTURA/AWANTURA.B"
+
+[[file]]
+index = 4
+name = "AWANTURA"
+type = "C"
+start = 0x61A8
+length = 21100
+sectors = 83
+size = 21100
+md5 = "254ca479a4ce162c1565547602453e83"
+path = "AWANTURA/AWANTURA.C"
+
+[[file]]
+index = 5
+name = "LIST3"
+type = "C"
+start = 0xC000
+length = 13550
+sectors = 53
+size = 13550
+md5 = "ada3d4cd89319eb002dcf8541ff4775f"
+path = "AWANTURA/LIST3.C"
+
+[[file]]
+index = 6
+name = "LIST7"
+type = "C"
+start = 0xC000
+length = 11100
+sectors = 44
+size = 11100
+md5 = "004fbb93c4a52c183ce004a043fdefea"
+path = "AWANTURA/LIST7.C"
+
+[[file]]
+index = 7
+name = "SCENA1a"
+type = "C"
+start = 0xBFCD
+length = 13568
+sectors = 53
+size = 13568
+md5 = "9916519fa02d627cbbeef12c928ffe9f"
+path = "AWANTURA/SCENA1a.C"
+
+[[file]]
+index = 8
+name = "SCENA2a"
+type = "C"
+start = 0xC000
+length = 16111
+sectors = 63
+size = 16111
+md5 = "f62d1bec99fa16185e10ff14929973e5"
+path = "AWANTURA/SCENA2a.C"
+
+[[file]]
+index = 9
+name = "SCENA1b"
+type = "C"
+start = 0xBFCD
+length = 13568
+sectors = 53
+size = 13568
+md5 = "5285b09901fcc10c868f9d97ad852389"
+path = "AWANTURA/SCENA1b.C"
+
+[[file]]
+index = 10
+name = "SCENA2b"
+type = "C"
+start = 0xC000
+length = 16111
+sectors = 63
+size = 16111
+md5 = "23eeb3ef5182ece61fb448be6c96b6b3"
+path = "AWANTURA/SCENA2b.C"
+
+[[file]]
+index = 11
+name = "SCENA1c"
+type = "C"
+start = 0xBFCD
+length = 13568
+sectors = 53
+size = 13568
+md5 = "10c39115ca835f1c6d9b65f6de59a798"
+path = "AWANTURA/SCENA1c.C"
+
+[[file]]
+index = 12
+name = "SCENA2c"
+type = "C"
+start = 0xC000
+length = 16111
+sectors = 63
+size = 16111
+md5 = "ec345f47ef5f40a0c9da0c2df2bf9fe5"
+path = "AWANTURA/SCENA2c.C"
+
+[[file]]
+index = 13
+name = "SCENA1d"
+type = "C"
+start = 0xBFCD
+length = 13568
+sectors = 53
+size = 13568
+md5 = "d502d060e775dd20f810528fcf04e121"
+path = "AWANTURA/SCENA1d.C"
+
+[[file]]
+index = 14
+name = "SCENA2d"
+type = "C"
+start = 0xC000
+length = 16111
+sectors = 63
+size = 16111
+md5 = "3c20c104e50d9cc5ed4c219a36a0f0f1"
+path = "AWANTURA/SCENA2d.C"
+
+[[file]]
+index = 15
+name = "readme"
+type = "t"
+start = 0x7478
+length = 1176
+sectors = 5
+size = 1176
+md5 = "93c6df366d11463b92c97a25ac39dfe4"
+path = "AWANTURA/readme.txt"
+
+[[file]]
+index = 16
+name = "GFXcon11"
+type = "B"
+start = 0x009C
+length = 156
+sectors = 71
+size = 18176
+md5 = "28843b4c3fee721d1688dac7f8c4b48f"
+path = "GFXcon11/GFXcon11.B"
+
+[[file]]
+index = 17
+name = "PT3Find!"
+type = "B"
+start = 0x005F
+length = 95
+sectors = 19
+size = 4864
+md5 = "c0f25418c1241cebdfbb542480577554"
+path = "PT3Find!/PT3Find!.B"
+
+[[file]]
+index = 18
+name = "GSAYEm10"
+type = "B"
+start = 0x005F
+length = 95
+sectors = 53
+size = 13568
+md5 = "e8536b3a7a63c200ae0427fc1fda9ba4"
+path = "GSAYEm10/GSAYEm10.B"
+
+[[file]]
+index = 19
+name = "gsayinfo"
+type = "t"
+start = 0x7478
+length = 9596
+sectors = 38
+size = 9596
+md5 = "de6688139fcad025f018fe2b8b43d3fe"
+path = "GSAYEm10/gsayinfo.txt"
+
+[[file]]
+index = 20
+name = "gsayem10"
+type = "h"
+start = 0x7072
+length = 28672
+sectors = 112
+size = 28672
+md5 = "53c48f02b321b254883df2e2502ccf7b"
+path = "GSAYEm10/gsayem10.hrp"
+archive = "hrip"
+
+[file.hrip]
+header = "48 52 69 03 64 6f 00 01"
+catalog_sector = 111
+catalog_header = "48 72 69 70 03 01"
+gap_after_blocks = 156  # байт между концом последнего блока и каталогом
+tail_after_catalog = 202  # байт после каталога до конца файла
+
+[[file.member]]
+index = 0
+name = "GSAYEm10"
+type = "H"
+start = 0x0000
+length = 10718
+sectors = 42
+size = 10718
+md5 = "476c7d5e9f80c535a4a7a63ec93a7c45"
+path = "GSAYEm10/gsayem10.hrp/GSAYEm10.H"
+catalog = "47 53 41 59 45 6d 31 30 48 00 00 00 00 08 10 2a"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 10752, packed = 3953, unknown = "a8 21 2b 33" }]
+
+[[file.member]]
+index = 1
+name = "f1750000"
+type = "C"
+start = 0xC000
+length = 16384
+sectors = 64
+size = 16384
+md5 = "5bbd31e70c07595a13118f0c86bfda7a"
+path = "GSAYEm10/gsayem10.hrp/f1750000.C"
+catalog = "66 31 37 35 30 30 30 30 43 00 c0 0f 00 96 30 40"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 16384, packed = 12089, unknown = "53 4c 5d 62" }]
+
+[[file.member]]
+index = 2
+name = "f1774400"
+type = "C"
+start = 0xC000
+length = 16384
+sectors = 64
+size = 16384
+md5 = "f290adfcea4738d18d589f09e0dd0784"
+path = "GSAYEm10/gsayem10.hrp/f1774400.C"
+catalog = "66 31 37 37 34 34 30 30 43 00 c0 3e 00 ec 30 40"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x06, unpacked = 16384, packed = 12123, unknown = "6f 91 90 a0" }]
+
+[[file]]
+index = 21
+name = "PT3+69gs"
+type = "B"
+start = 0x00E0
+length = 224
+sectors = 83
+size = 21248
+md5 = "e281894dff4d48a461fde676f9c6809c"
+path = "PT3+69gs/PT3+69gs.B"
+
+[[file]]
+index = 22
+name = "PT3x0A"
+type = "h"
+start = 0x7072
+length = 12800
+sectors = 50
+size = 12800
+md5 = "1726c59073431eeddeba2f06888a3cf6"
+path = "PT3+69gs/PT3x0A.hrp"
+archive = "hrip"
+
+[file.hrip]
+header = "48 52 69 06 01 31 00 01"
+catalog_sector = 49
+catalog_header = "48 72 69 70 06 01"
+gap_after_blocks = 255  # байт между концом последнего блока и каталогом
+tail_after_catalog = 154  # байт после каталога до конца файла
+
+[[file.member]]
+index = 0
+name = "golubka"
+type = "m"
+start = 0xC900
+length = 4543
+sectors = 18
+size = 4543
+md5 = "1ffeb743b377e9f790f2100b3f62a6ac"
+path = "PT3+69gs/PT3x0A.hrp/golubka.m"
+catalog = "67 6f 6c 75 62 6b 61 20 6d 00 c9 00 00 08 07 12"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4608, packed = 1550, unknown = "9c 8e 98 f0" }]
+
+[[file.member]]
+index = 1
+name = "sonic"
+type = "m"
+start = 0xC900
+length = 3991
+sectors = 16
+size = 3991
+md5 = "e8a08bc36f4b409db8d2c58e3be4b85c"
+path = "PT3+69gs/PT3x0A.hrp/sonic.m"
+catalog = "73 6f 6e 69 63 20 20 20 6d 00 c9 06 00 33 06 10"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4096, packed = 1477, unknown = "1e 4e cd 45" }]
+
+[[file.member]]
+index = 2
+name = "syndrome"
+type = "m"
+start = 0xCE21
+length = 3336
+sectors = 14
+size = 3336
+md5 = "ab09bfb635cd17db465c077a44f6bc91"
+path = "PT3+69gs/PT3x0A.hrp/syndrome.m"
+catalog = "73 79 6e 64 72 6f 6d 65 6d 21 ce 0c 00 15 05 0e"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3584, packed = 1022, unknown = "58 b4 95 ea" }]
+
+[[file.member]]
+index = 3
+name = "ace"
+type = "m"
+start = 0x2020
+length = 2137
+sectors = 9
+size = 2137
+md5 = "e8f15d38a0ae6e69bd24b6e1dd909f5f"
+path = "PT3+69gs/PT3x0A.hrp/ace.m"
+catalog = "61 63 65 20 20 20 20 20 6d 20 20 10 00 30 04 09"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2304, packed = 798, unknown = "3e 1d 7c c3" }]
+
+[[file.member]]
+index = 4
+name = "ui-i-i.."
+type = "m"
+start = 0x2020
+length = 2974
+sectors = 12
+size = 2974
+md5 = "cc61cd37979d555b52be8a146247cf6b"
+path = "PT3+69gs/PT3x0A.hrp/ui-i-i...m"
+catalog = "75 69 2d 69 2d 69 2e 2e 6d 20 20 13 00 6b 06 0c"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3072, packed = 1324, unknown = "6f 0f 9d a9" }]
+
+[[file.member]]
+index = 5
+name = "PT3x0A"
+type = "H"
+start = 0x0000
+length = 12144
+sectors = 48
+size = 12144
+md5 = "9ebd65623e10e08f3918a1112de932dc"
+path = "PT3+69gs/PT3x0A.hrp/PT3x0A.H"
+catalog = "50 54 33 78 30 41 20 20 48 00 00 18 00 b4 18 30"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x06, unpacked = 12288, packed = 5936, unknown = "ea 45 1c 3b" }]
+
+[[file]]
+index = 23
+name = "3BIT #01"
+type = "B"
+start = 0x005F
+length = 95
+sectors = 49
+size = 12544
+md5 = "35bbe9605318e675465ab6ed28e9af81"
+path = "3BIT #01/3BIT #01.B"
+
+[[file]]
+index = 24
+name = "3bitdata"
+type = "h"
+start = 0x7072
+length = 255488
+sectors = 998
+parts = 4
+size = 255488
+md5 = "611ef792a01257a8caa76f95110a68f6"
+path = "3BIT #01/3bitdata.hrp"
+archive = "hrip"
+
+[file.hrip]
+header = "48 52 69 51 91 e0 03 01"
+catalog_sector = 992
+catalog_header = "48 72 69 70 51 06"
+gap_after_blocks = 111  # байт между концом последнего блока и каталогом
+gap_bytes = "3e 5d 86 ae 76 a5 25 a7 33 b7 f6 19 d4 ad ce 9e 0d 2a 2d aa 5d fd e3 36 97 eb cc e6 33 a2 3e e0 e8 a8 96 23 a5 d1 fa d9 9f e1 2a 35 aa ac 8f ef ad eb a9 5c 32 99 a0 e3 ef 7c 57 b2 89 d0 24 c6 81 ae c7 de ae 3a d5 0f 62 92 cb a0 aa 9f 69 ad e5 18 f1 b9 eb 1a 24 48 a4 48 fe 0a c6 f1 70 ab ac 4b 0e b4 b1 a0 96 d1 f4 c9 31 33 e7 7e 73"
+tail_after_catalog = 234  # байт после каталога до конца файла
+
+[[file.member]]
+index = 0
+name = "PT3Play!"
+type = "C"
+start = 0xC000
+length = 3390
+sectors = 14
+size = 3390
+md5 = "ce163800b55f37d691264d4f384419e3"
+path = "3BIT #01/3bitdata.hrp/code/PT3Play!.C"
+catalog = "50 54 33 50 6c 61 79 21 43 00 c0 00 00 08 08 0e"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3584, packed = 1944, unknown = "ac 56 5c 47" }]
+
+[[file.member]]
+index = 1
+name = "FntNabor"
+type = "C"
+start = 0xC000
+length = 6144
+sectors = 24
+size = 6144
+md5 = "c320592b909a36bbda414439d29b7a1a"
+path = "3BIT #01/3bitdata.hrp/code/FntNabor.C"
+catalog = "46 6e 74 4e 61 62 6f 72 43 00 c0 07 00 bd 0c 18"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6144, packed = 2878, unknown = "f4 d0 f5 03" }]
+
+[[file.member]]
+index = 2
+name = "wallpap0"
+type = "s"
+start = 0x7263
+length = 6912
+sectors = 27
+size = 6912
+md5 = "e50006486f0a274a3b54bc56ef82e706"
+path = "3BIT #01/3bitdata.hrp/screen/wallpap0.scr"
+catalog = "77 61 6c 6c 70 61 70 30 73 63 72 13 00 18 16 1b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6912, packed = 5348, unknown = "09 31 f6 bc" }]
+
+[[file.member]]
+index = 3
+name = "wallpap1"
+type = "s"
+start = 0x7263
+length = 6912
+sectors = 27
+size = 6912
+md5 = "7d5bf86ff80176f626e70f2f13211aa6"
+path = "3BIT #01/3bitdata.hrp/screen/wallpap1.scr"
+catalog = "77 61 6c 6c 70 61 70 31 73 63 72 28 00 19 11 1b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6912, packed = 4213, unknown = "96 2a 44 38" }]
+
+[[file.member]]
+index = 4
+name = "wallpap2"
+type = "s"
+start = 0x7263
+length = 6912
+sectors = 27
+size = 6912
+md5 = "2fa316b390906813202b67f750f7769e"
+path = "3BIT #01/3bitdata.hrp/screen/wallpap2.scr"
+catalog = "77 61 6c 6c 70 61 70 32 73 63 72 38 00 ab 13 1b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6912, packed = 4769, unknown = "bd 90 8d d7" }]
+
+[[file.member]]
+index = 5
+name = "wallpap3"
+type = "s"
+start = 0x7263
+length = 6912
+sectors = 27
+size = 6912
+md5 = "954f0a82ededa85b2b5dad4a1381e579"
+path = "3BIT #01/3bitdata.hrp/screen/wallpap3.scr"
+catalog = "77 61 6c 6c 70 61 70 33 73 63 72 4b 00 69 10 1b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6912, packed = 3832, unknown = "9f 77 8b 70" }]
+
+[[file.member]]
+index = 6
+name = "music00"
+type = "m"
+start = 0xC900
+length = 6352
+sectors = 25
+size = 6352
+md5 = "5e2ea2336d2ef97f22e53f82f89a9919"
+path = "3BIT #01/3bitdata.hrp/music/music00.m"
+catalog = "6d 75 73 69 63 30 30 20 6d 00 c9 5a 00 7e 0b 19"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6400, packed = 2595, unknown = "cc 10 a8 af" }]
+
+[[file.member]]
+index = 7
+name = "music01"
+type = "m"
+start = 0x2020
+length = 2660
+sectors = 11
+size = 2660
+md5 = "a2fab1a680bbe5642ffbfe6bffb6d7d9"
+path = "3BIT #01/3bitdata.hrp/music/music01.m"
+catalog = "6d 75 73 69 63 30 31 20 6d 20 20 64 00 be 06 0b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2816, packed = 1354, unknown = "61 0f f7 37" }]
+
+[[file.member]]
+index = 8
+name = "music02"
+type = "m"
+start = 0xCE21
+length = 2519
+sectors = 10
+size = 2519
+md5 = "c9c46caf743fb81d5adf3bbaab604125"
+path = "3BIT #01/3bitdata.hrp/music/music02.m"
+catalog = "6d 75 73 69 63 30 32 20 6d 21 ce 6a 00 25 04 0a"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2560, packed = 983, unknown = "ff 17 50 64" }]
+
+[[file.member]]
+index = 9
+name = "music03"
+type = "m"
+start = 0xCD86
+length = 2098
+sectors = 9
+size = 2098
+md5 = "3c1efccbcdd69fed835b1c3d53569e09"
+path = "3BIT #01/3bitdata.hrp/music/music03.m"
+catalog = "6d 75 73 69 63 30 33 20 6d 86 cd 6e 00 19 04 09"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2304, packed = 918, unknown = "04 84 ad 42" }]
+
+[[file.member]]
+index = 10
+name = "music04"
+type = "m"
+start = 0xC900
+length = 4456
+sectors = 18
+size = 4456
+md5 = "ecb7b2415f3b56d64f653008d9930bff"
+path = "3BIT #01/3bitdata.hrp/music/music04.m"
+catalog = "6d 75 73 69 63 30 34 20 6d 00 c9 71 00 cc 07 12"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4608, packed = 1734, unknown = "c0 40 10 9d" }]
+
+[[file.member]]
+index = 11
+name = "music05"
+type = "m"
+start = 0xC900
+length = 3577
+sectors = 14
+size = 3577
+md5 = "d845ff16165e8b34d7ea9cdb85c40ffc"
+path = "3BIT #01/3bitdata.hrp/music/music05.m"
+catalog = "6d 75 73 69 63 30 35 20 6d 00 c9 78 00 af 07 0e"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3584, packed = 1614, unknown = "b8 13 51 c6" }]
+
+[[file.member]]
+index = 12
+name = "music06"
+type = "m"
+start = 0x8000
+length = 6649
+sectors = 26
+size = 6649
+md5 = "cccaa11f5b51798ee2503c865cf003c2"
+path = "3BIT #01/3bitdata.hrp/music/music06.m"
+catalog = "6d 75 73 69 63 30 36 20 6d 00 80 7f 00 1a 07 1a"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6656, packed = 1693, unknown = "ad a4 6c 4f" }]
+
+[[file.member]]
+index = 13
+name = "music07"
+type = "m"
+start = 0xCE21
+length = 5332
+sectors = 21
+size = 5332
+md5 = "f3a6a56e7514ba1abc888bcac4bfcb56"
+path = "3BIT #01/3bitdata.hrp/music/music07.m"
+catalog = "6d 75 73 69 63 30 37 20 6d 21 ce 85 00 d4 07 15"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 5376, packed = 1625, unknown = "4a 83 5e cd" }]
+
+[[file.member]]
+index = 14
+name = "music08"
+type = "m"
+start = 0xC900
+length = 5333
+sectors = 21
+size = 5333
+md5 = "546425655314665d48bb60086fb74e78"
+path = "3BIT #01/3bitdata.hrp/music/music08.m"
+catalog = "6d 75 73 69 63 30 38 20 6d 00 c9 8c 00 4a 07 15"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 5376, packed = 1697, unknown = "55 06 36 37" }]
+
+[[file.member]]
+index = 15
+name = "music09"
+type = "m"
+start = 0xC900
+length = 5940
+sectors = 24
+size = 5940
+md5 = "1a3b59725e6835ac57ae37a756f87b55"
+path = "3BIT #01/3bitdata.hrp/music/music09.m"
+catalog = "6d 75 73 69 63 30 39 20 6d 00 c9 93 00 08 05 18"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6144, packed = 1198, unknown = "2a a6 7c c1" }]
+
+[[file.member]]
+index = 16
+name = "music0A"
+type = "m"
+start = 0xC900
+length = 3355
+sectors = 14
+size = 3355
+md5 = "e3e199d09d88003f3bbe845cf3ed89f2"
+path = "3BIT #01/3bitdata.hrp/music/music0A.m"
+catalog = "6d 75 73 69 63 30 41 20 6d 00 c9 97 00 d3 05 0e"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3584, packed = 1222, unknown = "2d 9c cd 93" }]
+
+[[file.member]]
+index = 17
+name = "music0B"
+type = "m"
+start = 0x9D86
+length = 4066
+sectors = 16
+size = 4066
+md5 = "4a13d28207a9a3e710b5f137355eba03"
+path = "3BIT #01/3bitdata.hrp/music/music0B.m"
+catalog = "6d 75 73 69 63 30 42 20 6d 86 9d 9c 00 b6 07 10"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4096, packed = 1551, unknown = "b6 7c 7a 9f" }]
+
+[[file.member]]
+index = 18
+name = "music0C"
+type = "m"
+start = 0xC900
+length = 3094
+sectors = 13
+size = 3094
+md5 = "a19cdd64ed16a34fa67ea57584b29b69"
+path = "3BIT #01/3bitdata.hrp/music/music0C.m"
+catalog = "6d 75 73 69 63 30 43 20 6d 00 c9 a2 00 e2 06 0d"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3328, packed = 1321, unknown = "ca 79 e2 92" }]
+
+[[file.member]]
+index = 19
+name = "music0D"
+type = "m"
+start = 0x8000
+length = 4144
+sectors = 17
+size = 4144
+md5 = "d7c77d880a06dc6007787e22d18fc54f"
+path = "3BIT #01/3bitdata.hrp/music/music0D.m"
+catalog = "6d 75 73 69 63 30 44 20 6d 00 80 a8 00 28 07 11"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4352, packed = 1686, unknown = "4e 2f bd 95" }]
+
+[[file.member]]
+index = 20
+name = "music0E"
+type = "m"
+start = 0x2020
+length = 6948
+sectors = 28
+size = 6948
+md5 = "b8d520918e385b4fc1fe3984b827c626"
+path = "3BIT #01/3bitdata.hrp/music/music0E.m"
+catalog = "6d 75 73 69 63 30 45 20 6d 20 20 ae 00 db 08 1c"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 7168, packed = 1844, unknown = "02 cb 08 95" }]
+
+[[file.member]]
+index = 21
+name = "music0F"
+type = "m"
+start = 0xBD86
+length = 5333
+sectors = 21
+size = 5333
+md5 = "44f8e48ca33bef8f76c3f222a14af128"
+path = "3BIT #01/3bitdata.hrp/music/music0F.m"
+catalog = "6d 75 73 69 63 30 46 20 6d 86 bd b6 00 2c 08 15"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 5376, packed = 1811, unknown = "f9 34 ca 3a" }]
+
+[[file.member]]
+index = 22
+name = "music10"
+type = "m"
+start = 0xC900
+length = 1623
+sectors = 7
+size = 1623
+md5 = "caaf5356e16e02e88ef5303292636913"
+path = "3BIT #01/3bitdata.hrp/music/music10.m"
+catalog = "6d 75 73 69 63 31 30 20 6d 00 c9 bd 00 5c 04 07"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 1792, packed = 901, unknown = "77 43 29 4f" }]
+
+[[file.member]]
+index = 23
+name = "music11"
+type = "m"
+start = 0xC900
+length = 4144
+sectors = 17
+size = 4144
+md5 = "49db869527384371c1f19652303e63ae"
+path = "3BIT #01/3bitdata.hrp/music/music11.m"
+catalog = "6d 75 73 69 63 31 31 20 6d 00 c9 c0 00 fe 07 11"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4352, packed = 1759, unknown = "17 28 d8 b5" }]
+
+[[file.member]]
+index = 24
+name = "music12"
+type = "m"
+start = 0xC900
+length = 3664
+sectors = 15
+size = 3664
+md5 = "4cf11095d71e3b8771d74ed2150bb89c"
+path = "3BIT #01/3bitdata.hrp/music/music12.m"
+catalog = "6d 75 73 69 63 31 32 20 6d 00 c9 c7 00 fa 06 0f"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3840, packed = 1280, unknown = "bf fe b6 a7" }]
+
+[[file.member]]
+index = 25
+name = "music13"
+type = "m"
+start = 0xC900
+length = 5940
+sectors = 24
+size = 5940
+md5 = "2893dd27c9bebc3aecc3582799aac960"
+path = "3BIT #01/3bitdata.hrp/music/music13.m"
+catalog = "6d 75 73 69 63 31 33 20 6d 00 c9 cd 00 17 09 18"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6144, packed = 2202, unknown = "01 5b 72 ea" }]
+
+[[file.member]]
+index = 26
+name = "music14"
+type = "m"
+start = 0xC900
+length = 3038
+sectors = 12
+size = 3038
+md5 = "853e107cb79eeac230e8a81e9d8291ad"
+path = "3BIT #01/3bitdata.hrp/music/music14.m"
+catalog = "6d 75 73 69 63 31 34 20 6d 00 c9 d5 00 ce 05 0c"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3072, packed = 1215, unknown = "52 b6 70 2d" }]
+
+[[file.member]]
+index = 27
+name = "music15"
+type = "m"
+start = 0xC900
+length = 10014
+sectors = 40
+size = 10014
+md5 = "9d6fde9ce3afdd614b1b0895dbea3fbe"
+path = "3BIT #01/3bitdata.hrp/music/music15.m"
+catalog = "6d 75 73 69 63 31 35 20 6d 00 c9 da 00 aa 0f 28"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 10240, packed = 3687, unknown = "93 7e 6d 2b" }]
+
+[[file.member]]
+index = 28
+name = "music16"
+type = "m"
+start = 0xC900
+length = 1976
+sectors = 8
+size = 1976
+md5 = "9b8057e607e8953705b41b7f06b57666"
+path = "3BIT #01/3bitdata.hrp/music/music16.m"
+catalog = "6d 75 73 69 63 31 36 20 6d 00 c9 e9 00 2e 04 08"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2048, packed = 881, unknown = "a4 43 b6 d8" }]
+
+[[file.member]]
+index = 29
+name = "music17"
+type = "m"
+start = 0xC900
+length = 6196
+sectors = 25
+size = 6196
+md5 = "301913f2b7505cc0ba1425eb508d8f24"
+path = "3BIT #01/3bitdata.hrp/music/music17.m"
+catalog = "6d 75 73 69 63 31 37 20 6d 00 c9 ec 00 bc 09 19"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6400, packed = 2151, unknown = "18 f0 e6 73" }]
+
+[[file.member]]
+index = 30
+name = "music18"
+type = "m"
+start = 0xC900
+length = 4103
+sectors = 17
+size = 4103
+md5 = "21b6829ad7229be783aa503e1af3f136"
+path = "3BIT #01/3bitdata.hrp/music/music18.m"
+catalog = "6d 75 73 69 63 31 38 20 6d 00 c9 f5 00 40 07 11"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4352, packed = 1708, unknown = "e0 2c 69 cf" }]
+
+[[file.member]]
+index = 31
+name = "music19"
+type = "m"
+start = 0xC900
+length = 6771
+sectors = 27
+size = 6771
+md5 = "0b63c3228c2f0a2ee21b86093a574867"
+path = "3BIT #01/3bitdata.hrp/music/music19.m"
+catalog = "6d 75 73 69 63 31 39 20 6d 00 c9 fc 00 09 08 1b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6912, packed = 1900, unknown = "75 8b 88 96" }]
+
+[[file.member]]
+index = 32
+name = "music1A"
+type = "m"
+start = 0xC900
+length = 3741
+sectors = 15
+size = 3741
+md5 = "8201ee84190796fd753ad7b68dd5d393"
+path = "3BIT #01/3bitdata.hrp/music/music1A.m"
+catalog = "6d 75 73 69 63 31 41 20 6d 00 c9 03 01 92 06 0f"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3840, packed = 1343, unknown = "2d fc 71 e1" }]
+
+[[file.member]]
+index = 33
+name = "music1B"
+type = "m"
+start = 0xC900
+length = 3019
+sectors = 12
+size = 3019
+md5 = "2496063b548eae4fa9cfeae4c0b0ee6e"
+path = "3BIT #01/3bitdata.hrp/music/music1B.m"
+catalog = "6d 75 73 69 63 31 42 20 6d 00 c9 08 01 ee 05 0c"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3072, packed = 1234, unknown = "e9 dc 49 9c" }]
+
+[[file.member]]
+index = 34
+name = "music1C"
+type = "m"
+start = 0xC900
+length = 6849
+sectors = 27
+size = 6849
+md5 = "def55ac3abfeb6eee6410089104c4b9b"
+path = "3BIT #01/3bitdata.hrp/music/music1C.m"
+catalog = "6d 75 73 69 63 31 43 20 6d 00 c9 0d 01 dd 0a 1b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6912, packed = 2288, unknown = "50 a7 df 0d" }]
+
+[[file.member]]
+index = 35
+name = "music1D"
+type = "m"
+start = 0xC900
+length = 2060
+sectors = 9
+size = 2060
+md5 = "4621eeba62610654ad385ba5fae9d0c5"
+path = "3BIT #01/3bitdata.hrp/music/music1D.m"
+catalog = "6d 75 73 69 63 31 44 20 6d 00 c9 16 01 ea 05 09"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2304, packed = 1002, unknown = "b3 b6 77 9c" }]
+
+[[file.member]]
+index = 36
+name = "music1E"
+type = "m"
+start = 0xC900
+length = 4462
+sectors = 18
+size = 4462
+md5 = "2a207a9d14f599d46b39d9f6834ef203"
+path = "3BIT #01/3bitdata.hrp/music/music1E.m"
+catalog = "6d 75 73 69 63 31 45 20 6d 00 c9 1a 01 f1 08 12"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 4608, packed = 1921, unknown = "9c 27 a7 ec" }]
+
+[[file.member]]
+index = 37
+name = "music1F"
+type = "m"
+start = 0xC900
+length = 5470
+sectors = 22
+size = 5470
+md5 = "728dfbb129cff1537251a965ecf1ee5d"
+path = "3BIT #01/3bitdata.hrp/music/music1F.m"
+catalog = "6d 75 73 69 63 31 46 20 6d 00 c9 22 01 8f 0b 16"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 5632, packed = 2594, unknown = "c1 ea ae 6f" }]
+
+[[file.member]]
+index = 38
+name = "intervu0"
+type = "t"
+start = 0x7478
+length = 9620
+sectors = 38
+size = 9620
+md5 = "64571a2cd83825a060bdfacee036162d"
+path = "3BIT #01/3bitdata.hrp/text/intervu0.txt"
+catalog = "69 6e 74 65 72 76 75 30 74 78 74 2c 01 ce 18 26"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 9728, packed = 5870, unknown = "cb dc 86 a5" }]
+
+[[file.member]]
+index = 39
+name = "intervu0"
+type = "s"
+start = 0x7270
+length = 2152
+sectors = 9
+size = 2152
+md5 = "96866575c42f7e3047a846fbf5203358"
+path = "3BIT #01/3bitdata.hrp/text/intervu0.spr"
+catalog = "69 6e 74 65 72 76 75 30 73 70 72 43 01 d9 05 09"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2304, packed = 1091, unknown = "40 d6 95 54" }]
+
+[[file.member]]
+index = 40
+name = "xzone0"
+type = "t"
+start = 0x7478
+length = 10013
+sectors = 40
+size = 10013
+md5 = "77b57f929c9892559027e4f48c555676"
+path = "3BIT #01/3bitdata.hrp/text/xzone0.txt"
+catalog = "78 7a 6f 6e 65 30 20 20 74 78 74 48 01 39 16 28"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 10240, packed = 5408, unknown = "1d 6b b9 a2" }]
+
+[[file.member]]
+index = 41
+name = "xzone0"
+type = "s"
+start = 0x7270
+length = 2771
+sectors = 11
+size = 2771
+md5 = "32145f6cc4fd53028d2f33c97d4c3a19"
+path = "3BIT #01/3bitdata.hrp/text/xzone0.spr"
+catalog = "78 7a 6f 6e 65 30 20 20 73 70 72 5d 01 76 07 0b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2816, packed = 1588, unknown = "78 54 34 b9" }]
+
+[[file.member]]
+index = 42
+name = "sisadmin"
+type = "t"
+start = 0x7478
+length = 24447
+sectors = 96
+size = 24447
+md5 = "594f5715d1e09ec35f884a5551e06c19"
+path = "3BIT #01/3bitdata.hrp/text/sisadmin.txt"
+catalog = "73 69 73 61 64 6d 69 6e 74 78 74 63 01 c7 35 60"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x00, unpacked = 16384, packed = 9095, unknown = "fb ea c0 59" }, { flags = 0x02, unpacked = 8192, packed = 4278, unknown = "01 a3 82 80" }]
+
+[[file.member]]
+index = 43
+name = "sisadmin"
+type = "s"
+start = 0x7270
+length = 2640
+sectors = 11
+size = 2640
+md5 = "f615b3ba64466b0ffdf783921fde520a"
+path = "3BIT #01/3bitdata.hrp/text/sisadmin.spr"
+catalog = "73 69 73 61 64 6d 69 6e 73 70 72 98 01 3e 06 0b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2816, packed = 1349, unknown = "2e 6f 92 9c" }]
+
+[[file.member]]
+index = 44
+name = "dune"
+type = "t"
+start = 0x7478
+length = 2583
+sectors = 11
+size = 2583
+md5 = "31272e7b0d3877b73cb6427f35f8f10f"
+path = "3BIT #01/3bitdata.hrp/text/dune.txt"
+catalog = "64 75 6e 65 20 20 20 20 74 78 74 9d 01 a0 07 0b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2816, packed = 1658, unknown = "98 87 2a 2b" }]
+
+[[file.member]]
+index = 45
+name = "dune"
+type = "s"
+start = 0x7270
+length = 15465
+sectors = 61
+size = 15465
+md5 = "21ee43fa0f297cb3f4bfaf9bcc9b7a72"
+path = "3BIT #01/3bitdata.hrp/text/dune.spr"
+catalog = "64 75 6e 65 20 20 20 20 73 70 72 a4 01 37 22 3d"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 15616, packed = 8495, unknown = "77 f2 27 2e" }]
+
+[[file.member]]
+index = 46
+name = "coding"
+type = "t"
+start = 0x7478
+length = 7791
+sectors = 31
+size = 7791
+md5 = "b041d3d61df005aefab0c06ca9d1e2ad"
+path = "3BIT #01/3bitdata.hrp/text/coding.txt"
+catalog = "63 6f 64 69 6e 67 20 20 74 78 74 c5 01 83 0e 1f"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 7936, packed = 3451, unknown = "bc 76 89 13" }]
+
+[[file.member]]
+index = 47
+name = "coding"
+type = "s"
+start = 0x7270
+length = 1851
+sectors = 8
+size = 1851
+md5 = "ea943c6e5230f3f5c4405808c0ca3358"
+path = "3BIT #01/3bitdata.hrp/text/coding.spr"
+catalog = "63 6f 64 69 6e 67 20 20 73 70 72 d3 01 1b 04 08"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2048, packed = 802, unknown = "5d c7 98 01" }]
+
+[[file.member]]
+index = 48
+name = "otredakt"
+type = "t"
+start = 0x7478
+length = 2472
+sectors = 10
+size = 2472
+md5 = "2cc2afc2fe7b00ab9c155fa61d646b20"
+path = "3BIT #01/3bitdata.hrp/text/otredakt.txt"
+catalog = "6f 74 72 65 64 61 6b 74 74 78 74 d6 01 5a 07 0a"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2560, packed = 1672, unknown = "58 9f 46 2b" }]
+
+[[file.member]]
+index = 49
+name = "otredakt"
+type = "s"
+start = 0x7270
+length = 2481
+sectors = 10
+size = 2481
+md5 = "463c74d6f9a157c9a153e072f4830c78"
+path = "3BIT #01/3bitdata.hrp/text/otredakt.spr"
+catalog = "6f 74 72 65 64 61 6b 74 73 70 72 dc 01 ff 05 0a"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2560, packed = 1002, unknown = "7b d2 35 cd" }]
+
+[[file.member]]
+index = 50
+name = "credits"
+type = "t"
+start = 0x7478
+length = 2557
+sectors = 10
+size = 2557
+md5 = "f5a09fa6a4c48fd722ac54ab05868d7c"
+path = "3BIT #01/3bitdata.hrp/text/credits.txt"
+catalog = "63 72 65 64 69 74 73 20 74 78 74 e1 01 06 05 0a"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2560, packed = 1206, unknown = "31 fb 97 9e" }]
+
+[[file.member]]
+index = 51
+name = "credits"
+type = "s"
+start = 0x7270
+length = 2057
+sectors = 9
+size = 2057
+md5 = "4801c568832e85f43b706351425a7751"
+path = "3BIT #01/3bitdata.hrp/text/credits.spr"
+catalog = "63 72 65 64 69 74 73 20 73 70 72 e5 01 d9 04 09"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2304, packed = 940, unknown = "8b fe bc f5" }]
+
+[[file.member]]
+index = 52
+name = "wolf"
+type = "t"
+start = 0x7478
+length = 1672
+sectors = 7
+size = 1672
+md5 = "fa01e60e1a03c9b02e165f40781107f0"
+path = "3BIT #01/3bitdata.hrp/text/wolf.txt"
+catalog = "77 6f 6c 66 20 20 20 20 74 78 74 e9 01 a2 05 07"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 1792, packed = 1246, unknown = "b9 80 4c 88" }]
+
+[[file.member]]
+index = 53
+name = "wolf"
+type = "s"
+start = 0x7270
+length = 8796
+sectors = 35
+size = 8796
+md5 = "c833426442cd066cb7147ffa97577664"
+path = "3BIT #01/3bitdata.hrp/text/wolf.spr"
+catalog = "77 6f 6c 66 20 20 20 20 73 70 72 ee 01 9d 0d 23"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 8960, packed = 3075, unknown = "8d 68 9d 63" }]
+
+[[file.member]]
+index = 54
+name = "hardware"
+type = "t"
+start = 0x7478
+length = 6942
+sectors = 28
+size = 6942
+md5 = "a911ffb3f79915a87dc384d01fd3726f"
+path = "3BIT #01/3bitdata.hrp/text/hardware.txt"
+catalog = "68 61 72 64 77 61 72 65 74 78 74 fa 01 bd 0a 1c"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 7168, packed = 2422, unknown = "da 4f 5d 0b" }]
+
+[[file.member]]
+index = 55
+name = "hardware"
+type = "s"
+start = 0x7270
+length = 3225
+sectors = 13
+size = 3225
+md5 = "b34ff335fd7d46b749f7a14117ca0be4"
+path = "3BIT #01/3bitdata.hrp/text/hardware.spr"
+catalog = "68 61 72 64 77 61 72 65 73 70 72 04 02 50 06 0d"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3328, packed = 1456, unknown = "62 c4 d2 6e" }]
+
+[[file.member]]
+index = 56
+name = "design"
+type = "t"
+start = 0x7478
+length = 3060
+sectors = 12
+size = 3060
+md5 = "55d23bb1c6631a2ac602224f8d4cd5b0"
+path = "3BIT #01/3bitdata.hrp/text/design.txt"
+catalog = "64 65 73 69 67 6e 20 20 74 78 74 0a 02 1d 08 0c"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3072, packed = 1767, unknown = "a6 ec 78 05" }]
+
+[[file.member]]
+index = 57
+name = "anekdot"
+type = "t"
+start = 0x7478
+length = 19947
+sectors = 78
+size = 19947
+md5 = "9ead09cc6f5a19ffd9c0f6a9f9cf2f40"
+path = "3BIT #01/3bitdata.hrp/text/anekdot.txt"
+catalog = "61 6e 65 6b 64 6f 74 20 74 78 74 11 02 21 2d 4e"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x00, unpacked = 16384, packed = 9128, unknown = "a4 1c 01 1b" }, { flags = 0x02, unpacked = 3584, packed = 2164, unknown = "25 3e 17 0e" }]
+
+[[file.member]]
+index = 58
+name = "printsym"
+type = "t"
+start = 0x7478
+length = 14315
+sectors = 56
+size = 14315
+md5 = "b5bbfbdd03c1191e7b40e90c05d41f0f"
+path = "3BIT #01/3bitdata.hrp/text/printsym.txt"
+catalog = "70 72 69 6e 74 73 79 6d 74 78 74 3d 02 77 18 38"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 14336, packed = 5918, unknown = "e6 78 1c d9" }]
+
+[[file.member]]
+index = 59
+name = "car"
+type = "t"
+start = 0x7478
+length = 5300
+sectors = 21
+size = 5300
+md5 = "45f7e0a8498d697c0de0ab15869538ff"
+path = "3BIT #01/3bitdata.hrp/text/car.txt"
+catalog = "63 61 72 20 20 20 20 20 74 78 74 54 02 b2 0c 15"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 5376, packed = 3030, unknown = "9f 11 c4 01" }]
+
+[[file.member]]
+index = 60
+name = "konkurs"
+type = "t"
+start = 0x7478
+length = 1283
+sectors = 6
+size = 1283
+md5 = "9f3376715f5335ba3f4c2190aa5ad0fd"
+path = "3BIT #01/3bitdata.hrp/text/konkurs.txt"
+catalog = "6b 6f 6e 6b 75 72 73 20 74 78 74 60 02 a5 04 06"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 1536, packed = 980, unknown = "26 97 8b 65" }]
+
+[[file.member]]
+index = 61
+name = "intervu1"
+type = "t"
+start = 0x7478
+length = 5037
+sectors = 20
+size = 5037
+md5 = "65a04c6fce78f6a48320faaf69426497"
+path = "3BIT #01/3bitdata.hrp/text/intervu1.txt"
+catalog = "69 6e 74 65 72 76 75 31 74 78 74 64 02 96 0d 14"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 5120, packed = 3256, unknown = "dd 24 f0 41" }]
+
+[[file.member]]
+index = 62
+name = "arhivar"
+type = "t"
+start = 0x7478
+length = 6706
+sectors = 27
+size = 6706
+md5 = "a7779519e3318bc85c83b7b9a86d5f4e"
+path = "3BIT #01/3bitdata.hrp/text/arhivar.txt"
+catalog = "61 72 68 69 76 61 72 20 74 78 74 71 02 6b 11 1b"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6912, packed = 4100, unknown = "71 73 24 bf" }]
+
+[[file.member]]
+index = 63
+name = "random"
+type = "t"
+start = 0x7478
+length = 6255
+sectors = 25
+size = 6255
+md5 = "0ea8fe935b4d9a292efd75d16636c67f"
+path = "3BIT #01/3bitdata.hrp/text/random.txt"
+catalog = "72 61 6e 64 6f 6d 20 20 74 78 74 81 02 8c 0f 19"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6400, packed = 3634, unknown = "49 ba eb e6" }]
+
+[[file.member]]
+index = 64
+name = "pcnews"
+type = "t"
+start = 0x7478
+length = 8923
+sectors = 35
+size = 8923
+md5 = "99e19851121f08c0d0280ca5531fc3bf"
+path = "3BIT #01/3bitdata.hrp/text/pcnews.txt"
+catalog = "70 63 6e 65 77 73 20 20 74 78 74 8f 02 db 13 23"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 8960, packed = 4771, unknown = "e8 29 95 67" }]
+
+[[file.member]]
+index = 65
+name = "spextrem"
+type = "t"
+start = 0x7478
+length = 6505
+sectors = 26
+size = 6505
+md5 = "d33420b8ea56a0a5ee3840ab0c642283"
+path = "3BIT #01/3bitdata.hrp/text/spextrem.txt"
+catalog = "73 70 65 78 74 72 65 6d 74 78 74 a2 02 9b 10 1a"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 6656, packed = 3995, unknown = "52 3e 95 3b" }]
+
+[[file.member]]
+index = 66
+name = "icoder"
+type = "t"
+start = 0x7478
+length = 8248
+sectors = 33
+size = 8248
+md5 = "c55f5bc6caa6f8845ef562159b710e74"
+path = "3BIT #01/3bitdata.hrp/text/icoder.txt"
+catalog = "69 63 6f 64 65 72 20 20 74 78 74 b2 02 53 13 21"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 8448, packed = 4778, unknown = "09 53 d9 01" }]
+
+[[file.member]]
+index = 67
+name = "gasman"
+type = "t"
+start = 0x7478
+length = 8058
+sectors = 32
+size = 8058
+md5 = "61efa4b44cce7808cfe0daa7a537e20e"
+path = "3BIT #01/3bitdata.hrp/text/gasman.txt"
+catalog = "67 61 73 6d 61 6e 20 20 74 78 74 c5 02 1a 13 20"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 8192, packed = 4817, unknown = "fd 32 b8 b4" }]
+
+[[file.member]]
+index = 68
+name = "viznut"
+type = "t"
+start = 0x7478
+length = 15334
+sectors = 60
+size = 15334
+md5 = "4dbab8ecf4794353f51dee4dba9c9155"
+path = "3BIT #01/3bitdata.hrp/text/viznut.txt"
+catalog = "76 69 7a 6e 75 74 20 20 74 78 74 d8 02 08 21 3c"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 15360, packed = 8284, unknown = "de 9e 1e 34" }]
+
+[[file.member]]
+index = 69
+name = "pt_play"
+type = "t"
+start = 0x7478
+length = 3830
+sectors = 15
+size = 3830
+md5 = "074d6c45f77a430bedf85fa961074638"
+path = "3BIT #01/3bitdata.hrp/text/pt_play.txt"
+catalog = "70 74 5f 70 6c 61 79 20 74 78 74 f8 02 81 09 0f"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3840, packed = 2183, unknown = "f9 33 0f 2e" }]
+
+[[file.member]]
+index = 70
+name = "mnenie"
+type = "t"
+start = 0x7478
+length = 7304
+sectors = 29
+size = 7304
+md5 = "ffa4bd2fe4b378d46e7b2c7840cca203"
+path = "3BIT #01/3bitdata.hrp/text/mnenie.txt"
+catalog = "6d 6e 65 6e 69 65 20 20 74 78 74 01 03 25 12 1d"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 7424, packed = 4433, unknown = "06 2e c0 f8" }]
+
+[[file.member]]
+index = 71
+name = "rabstol"
+type = "t"
+start = 0x7478
+length = 11372
+sectors = 45
+size = 11372
+md5 = "a5a00951f7b97682d187cad17bf2c5d2"
+path = "3BIT #01/3bitdata.hrp/text/rabstol.txt"
+catalog = "72 61 62 73 74 6f 6c 20 74 78 74 12 03 93 19 2d"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 11520, packed = 6322, unknown = "e9 ca d8 b5" }]
+
+[[file.member]]
+index = 72
+name = "axor41"
+type = "t"
+start = 0x7478
+length = 21936
+sectors = 86
+size = 21936
+md5 = "0222017890d46808998c631809ed4593"
+path = "3BIT #01/3bitdata.hrp/text/axor41.txt"
+catalog = "61 78 6f 72 34 31 20 20 74 78 74 2b 03 62 29 56"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x00, unpacked = 16384, packed = 7595, unknown = "d2 a1 e9 59" }, { flags = 0x02, unpacked = 5632, packed = 2621, unknown = "2a 61 68 af" }]
+
+[[file.member]]
+index = 73
+name = "gsayemul"
+type = "t"
+start = 0x7478
+length = 9988
+sectors = 40
+size = 9988
+md5 = "91896f42f6984ceaa15fdb746ae4331b"
+path = "3BIT #01/3bitdata.hrp/text/gsayemul.txt"
+catalog = "67 73 61 79 65 6d 75 6c 74 78 74 53 03 84 12 28"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 10240, packed = 4449, unknown = "61 54 0a 8f" }]
+
+[[file.member]]
+index = 74
+name = "reklama"
+type = "t"
+start = 0x7478
+length = 1837
+sectors = 8
+size = 1837
+md5 = "5c0e8b6a69b567d03afba60cad554416"
+path = "3BIT #01/3bitdata.hrp/text/reklama.txt"
+catalog = "72 65 6b 6c 61 6d 61 20 74 78 74 65 03 02 05 08"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 2048, packed = 1181, unknown = "ac a6 a9 0d" }]
+
+[[file.member]]
+index = 75
+name = "gamemak1"
+type = "t"
+start = 0x7478
+length = 5853
+sectors = 23
+size = 5853
+md5 = "c2e8f43dacb8abb9e9123d2f556fc3c8"
+path = "3BIT #01/3bitdata.hrp/text/gamemak1.txt"
+catalog = "67 61 6d 65 6d 61 6b 31 74 78 74 69 03 bc 0f 17"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 5888, packed = 3592, unknown = "41 0a 85 ca" }]
+
+[[file.member]]
+index = 76
+name = "starosti"
+type = "t"
+start = 0x7478
+length = 7226
+sectors = 29
+size = 7226
+md5 = "983eb0470c557b8bf67ae01a30285639"
+path = "3BIT #01/3bitdata.hrp/text/starosti.txt"
+catalog = "73 74 61 72 6f 73 74 69 74 78 74 77 03 e1 12 1d"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 7424, packed = 4380, unknown = "ae a9 08 a3" }]
+
+[[file.member]]
+index = 77
+name = "mail"
+type = "t"
+start = 0x7478
+length = 14510
+sectors = 57
+size = 14510
+md5 = "a1e79527bcaab985cd091207f2c72b36"
+path = "3BIT #01/3bitdata.hrp/text/mail.txt"
+catalog = "6d 61 69 6c 20 20 20 20 74 78 74 89 03 1a 21 39"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 14592, packed = 8254, unknown = "50 26 c7 49" }]
+
+[[file.member]]
+index = 78
+name = "ptfinder"
+type = "t"
+start = 0x7478
+length = 3093
+sectors = 13
+size = 3093
+md5 = "26571d86f48e4e9db2936a775ba3fe19"
+path = "3BIT #01/3bitdata.hrp/text/ptfinder.txt"
+catalog = "70 74 66 69 6e 64 65 72 74 78 74 a9 03 75 08 0d"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 3328, packed = 1853, unknown = "2f a4 c5 a0" }]
+
+[[file.member]]
+index = 79
+name = "gsprog"
+type = "t"
+start = 0x7478
+length = 12386
+sectors = 49
+size = 12386
+md5 = "6007a742b56a26dc075f4c87b920cec1"
+path = "3BIT #01/3bitdata.hrp/text/gsprog.txt"
+catalog = "67 73 70 72 6f 67 20 20 74 78 74 b0 03 cf 14 31"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x02, unpacked = 12544, packed = 5031, unknown = "fd e4 84 b5" }]
+
+[[file.member]]
+index = 80
+name = "news"
+type = "t"
+start = 0x7478
+length = 17914
+sectors = 70
+size = 17914
+md5 = "976d43a3da127783af1165b92c33562d"
+path = "3BIT #01/3bitdata.hrp/text/news.txt"
+catalog = "6e 65 77 73 20 20 20 20 74 78 74 c4 03 93 1c 46"  # запись каталога HRIP, 16 байт
+blocks = [{ flags = 0x04, unpacked = 16384, packed = 5754, unknown = "cf 3d 19 28" }, { flags = 0x06, unpacked = 1536, packed = 1098, unknown = "3a 4e 0c c7" }]
