@@ -26,6 +26,7 @@
 | `tools/trdos.py` | чтение TRD, правила имён и границы содержимого файла |
 | `tools/hrip.py` | чтение HRIP, распаковщик Hrust 2 (порт `DeHripV1.H`) |
 | `tools/extract.py` | извлекает все файлы образа и архивов в `assets/`, пишет `assets/manifest.toml` |
+| `tools/sjasmplus/sjasmplus.exe` | ассемблер Z80 sjasmplus 1.24.1 (github.com/z00m128/sjasmplus), собирает исходники оболочки |
 
 ```
 python tools/extract.py [образ.trd] [каталог]
