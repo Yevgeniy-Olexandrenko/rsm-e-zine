@@ -76,5 +76,5 @@ SSavCLS LD   HL,#5800
         LD   DE,#0300
         JP   ScrnCLS
 
-SSprite INCBIN "SSprite"
+SSprite INCBIN "SSprite.C"
 

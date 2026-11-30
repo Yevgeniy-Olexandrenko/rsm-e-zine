@@ -1,4 +1,5 @@
 ;Редактирован: 20.08.2004
+;Восстановлен до версии с диска "3BiT" #01 (2005).
 
         ORG  #6000
 
@@ -44,6 +45,7 @@ StartEZ DI
         LD   HL,FntName
         LD   DE,X_Base
         CALL HrpRead
+        CALL Intro
         LD   A,B_Page
         CALL Open_PG
         LD   DE,#04FF
@@ -102,7 +104,7 @@ LoadMus LD   (NextMus+1),A
         ADD  HL,BC
         LD   C,32
         LDIR 
-        CALL InitMod
+MusPlay CALL InitMod
         LD   A,#05              ;Разрешение проигрывания
 ChMFlag LD   (MusFlag),A
         EI 
@@ -113,9 +115,13 @@ Hex2Sym ADD  A,"0"
         RET  C
         ADD  A,"A"-"9"-1
         RET 
+MusStop LD   A,#08              ;Запрет проигрывания
+        LD   (MusFlag),A
+        HALT 
+        RET 
 
 
-HrpName DB   "test    ","hrp",0         ;имя архива данных
+HrpName DB   "3bitdata","hrp",0         ;имя архива данных
 PT3Name DB   "PT3Play!","C",0           ;проигрыватель
 FntName DB   "FntNabor","C",0           ;экран шрифтов
 WalName DB   "wallpap0","scr",0         ;текущий файл картинки
@@ -261,10 +267,12 @@ ViewOBJ DB   01,06,-2,20,02,02,%01000101,#00    ;EXIT
         DB   03,03,-2,26,02,02,%01000101,#00    ;PAGE DOWN
         DB   03,02,-2,28,02,02,%01000101,#00    ;LINE UP
         DB   03,01,-2,30,02,02,%01000101,#00    ;LINE DOWN
-        DB   04,04,00,00,21,06,%00000000,#81    ;PAGE UP
+        DB   04,04,00,00,10,06,%00000000,#81    ;PAGE UP
+        DB   04,03,10,00,11,06,%00000000,#82    ;PAGE DOWN
         DB   04,02,00,06,10,20,%00000000,#84    ;LINE UP
         DB   04,01,10,06,11,20,%00000000,#83    ;LINE DOWN
-        DB   04,03,00,26,21,06,%00000000,#82    ;PAGE DOWN
+        DB   04,04,00,26,10,06,%00000000,#81    ;PAGE UP
+        DB   04,03,10,26,11,06,%00000000,#82    ;PAGE DOWN
         DB   05,00,-2,00,02,20,%00000000,#80    ;SCREEN SAVER
         DB   06,00,21,31,01,01,%00000000,#80    ;SYSTEM INFO
         DB   tend
@@ -275,6 +283,11 @@ ViewOBJ DB   01,06,-2,20,02,02,%01000101,#00    ;EXIT
         DW   ScrMove                            ;04
         DW   SS_Work                            ;05
         DW   OpnSyst
+
+OpnMenu LD   IX,MenuWIN
+        JP   OpenWin
+OpnSyst LD   IX,SystWIN
+        JP   OpenWin
 ;------ Дополнительная настройка просмотрщика ------
 ViewOPN LD   A,20
         LD   (FlashSZ+1),A
@@ -296,9 +309,13 @@ PR_AllB PUSH AF
         JP   PR_Page
 ;------ Атрибуты 2-х верхних строк листалки ------
 HD_ATTR DEFS 20,%01000111
-        DEFS 06,%00000101,%01000101
+        DUP  6
+        DB   %00000101,%01000101
+        EDUP 
         DEFS 20,%00000101
-        DEFS 06,%00000101,%01000101
+        DUP  6
+        DB   %00000101,%01000101
+        EDUP 
 ;------ Текст бегущей строчки ------
 Service DB   "Музыка:"
 SngName DS   32+1," "
@@ -306,7 +323,7 @@ SngName DS   32+1," "
 SngComp DS   32+1," "
         DB   "Управление:QAOPSp, Sinclair Left/Right, Kempston "
         DB   "Joystick/Mouse - управление стрелкой, Cursor Keys"
-        DB   "/C/M/E - управление вьювером. (c) R.S.M 2004   ",0
+        DB   "/C/M/E - управление вьювером. (c) R.S.M 2005   ",0
 
 ;------ Процедура выхода из просмотрщика ------
 ViewCLS CALL CLSView
@@ -502,9 +519,7 @@ LastTXT EQU  $-1
         LD   DE,TxtHead
         LD   C,20
         LDIR 
-        LD   A,M_Page
-        CALL Open_PG
-        CALL MuteMod
+        CALL MusStop
         LD   DE,TextAdr
         LD   A,T_Page
         LD   B,"t"
@@ -529,9 +544,6 @@ BlockRD CALL Open_PG
         JP   HrpRead
 
 ;------
-OpnMenu LD   IX,MenuWIN
-        JP   OpenWin
-
 MenuWIN DB   03,07,05,23
         DB   %01000100,%01000101
         DB   #00,#00
@@ -540,6 +552,8 @@ MenuWIN DB   03,07,05,23
         DW   MenuOPN
         DW   NotUsed
         DB   7,"Сервис",tend
+MenuOPN LD   HL,MenuTXT
+        JP   PriMenu
 MenuTXT DB   attr,%00000111
         DB   "Другой режим листалки",LF
         DB   "Сменить цвет текста",LF
@@ -553,9 +567,6 @@ MenuOBJ DB   01,00,00,00,01,21,%01000111,#00
         DW   VIEWChg
         DW   INK_Chg
         DW   NEXTMus
-
-MenuOPN LD   HL,MenuTXT
-        JP   PriMenu
 
 VIEWChg LD   A,(PG_Flag)
         CPL 
@@ -575,9 +586,6 @@ NextML0 LD   (NextMus+1),A
         JP   LoadMus
 
 ;------
-OpnSyst LD   IX,SystWIN
-        JP   OpenWin
-
 SystWIN DB   08,06,04,20
         DB   %00111001,%01000110
         DB   #21,#81
@@ -598,17 +606,18 @@ SystOPN LD   HL,TxtName
         LD   HL,SystTXT
         JP   PriMenu
 
-SystTXT DB   "Text file:12345678",LF
-        DB   "Song file:12345678",tend
+SystTXT DB   "Text file:????????",LF
+        DB   "Song file:????????",tend
 
-        INCLUDE "DeHripV1"
-        INCLUDE "mWinData"
-        INCLUDE "mWindows"
-        INCLUDE "RSMMous!"
-        INCLUDE "mCursors"
-        INCLUDE "mScrSav"
-        INCLUDE "RSMView"
-Buttons INCBIN  "Buttons"
+        INCLUDE "DeHripV1.H"
+        INCLUDE "mWinData.H"
+        INCLUDE "mWindows.H"
+        INCLUDE "RSMMous!.H"
+        INCLUDE "mCursors.H"
+        INCLUDE "mScrSav.H"
+        INCLUDE "RSMView.H"
+Buttons INCBIN  "Buttons.C"
+        INCLUDE "mIntro.H"
 
 DISPLAY "E-ZINE Lenght:",$-StartEZ
 

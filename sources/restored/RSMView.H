@@ -149,7 +149,7 @@ Titt_L2 LD   A,(HL)
         JR   Titt_L2
 Titt_C0 PUSH HL
         PUSH DE
-        LD   H,'FONT32
+        LD   H,high FONT32
         LD   L,A
         LD   BC,#0420
 Titt_L0 LD   A,(HL)
@@ -535,7 +535,7 @@ PrtSpL0 PUSH DE
         JR   FilATTR
 
 ;------ Печаталка строки шрифтом 6x8 ------
-Print42 LD   B,'FONT42
+Print42 LD   B,high FONT42
 PR_42_0 PUSH DE
         LD   (HL),0
 PR_42_1 LD   A,(DE)
@@ -603,7 +603,7 @@ PR_32_0 LD   A,(DE)
         INC  DE
         PUSH DE
         PUSH HL
-        LD   D,'FONT32
+        LD   D,high FONT32
         LD   E,A
         LD   C,8
 PR_32_1 LD   A,(DE)
@@ -632,7 +632,7 @@ PR_64_0 LD   A,(DE)
         POP  DE
         DJNZ PR_64_0
         RET 
-Prt64_1 LD   D,'FONT64
+Prt64_1 LD   D,high FONT64
         LD   E,A
         DUP  7
         LD   A,(DE)
@@ -648,7 +648,7 @@ Prt64_1 LD   D,'FONT64
         SUB  7
         LD   H,A
         RET 
-Prt64_2 LD   D,'FONT64
+Prt64_2 LD   D,high FONT64
         LD   E,A
         DUP  7
         LD   A,(DE)
@@ -822,7 +822,7 @@ SvTxtAd EQU  $-2
         LD   HL,0
 TxtLBeg EQU  $-2
 NoLLoop LD   (SvTxtAd),HL
-        LD   D,'FONT64
+        LD   D,high FONT64
         LD   E,A
         LD   A,X_Page
         CALL Open_PG
@@ -860,7 +860,7 @@ SBuffer DS   8
 ;IN:    HL-адрес конца таблицы адресов строк (конец текста)
 SBAdres EQU  #53E1
 SBarLen EQU  80
-MinView EQU  20
+MinView EQU  21
 ValBLen EQU  12
 MaxMult EQU  14
 Init_SB LD   DE,Lines_B+2+(MinView*2)
@@ -958,5 +958,5 @@ Index=0
 Index=Index+1
         EDUP 
 ;------ Спрайт нижней служебной строки ------
-SB_Spri INCBIN "4bitspr1"
+SB_Spri INCBIN "4bitspr1.C"
 DISPLAY "Viewer Size is:",$-VWBegin
