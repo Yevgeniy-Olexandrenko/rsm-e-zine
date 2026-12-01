@@ -1,5 +1,5 @@
 # Манифест образа «3BiT» #01.
-# Сгенерирован tools/extract.py из release/2005-original/3BIT_01.TRD.
+# Сгенерирован tools/scripts/extract.py из release/2005-original/3BIT_01.TRD.
 # Источник истины для сборки: порядок, имена и атрибуты TR-DOS, контрольные суммы.
 # Числа START/LENGTH — как в каталоге TR-DOS; path — относительно assets/.
 
@@ -405,6 +405,10 @@ sectors = 49
 size = 12544
 md5 = "35bbe9605318e675465ab6ed28e9af81"
 path = "3BIT #01/3BIT #01.B"
+
+[file.build]
+tool = "sjasmplus"
+source = "sources/restored/3BIT_#01.H"
 
 [[file]]
 index = 24

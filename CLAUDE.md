@@ -21,11 +21,12 @@
 
 ## Структура
 
-- `assets/<BASIC-файл>/` — BASIC-файл и все файлы после него до следующего BASIC; HRIP-архивы распакованы в подпапки `<имя>.hrp/`. Содержимое `3bitdata.hrp` разложено по `music/`, `screen/`, `text/`, `code/`. Создаётся `python tools/extract.py`.
+- `assets/<BASIC-файл>/` — BASIC-файл и все файлы после него до следующего BASIC; HRIP-архивы распакованы в подпапки `<имя>.hrp/`. Содержимое `3bitdata.hrp` разложено по `music/`, `screen/`, `text/`, `code/`. Создаётся `python tools/scripts/extract.py`.
 - `assets/manifest.toml` — манифест образа.
 - `sources/found/` — уцелевшие исходники оболочки (Alasm → текст UTF-8).
-- `sources/restored/` — восстановленные исходники (UTF-8, CRLF). Ассемблер выводит строки побайтно, поэтому сборка перекодирует их в CP866 во временную папку. В репозитории файлы остаются в UTF-8.
-- `tools/` — инструменты (`trdos.py`, `hrip.py`, `extract.py`) и внутренняя документация (`FORMATS.md`).
+- `sources/restored/` — восстановленные исходники (UTF-8, CRLF), расширение `.H`. `3BIT_#01.H` собирает файл `3BIT #01.B` целиком (загрузчик + `mMAIN!.H`). Ассемблер выводит строки побайтно, поэтому сборка перекодирует их в CP866 во временную папку. В репозитории файлы остаются в UTF-8.
+- `tools/` — внутренняя документация (`FORMATS.md`), `scripts/` — скрипты (`trdos.py`, `hrip.py`, `extract.py`, `build.py`).
+- `build/` — файлы, собранные `python tools/scripts/build.py` по правилам `[file.build]` манифеста. В git не хранится.
 - `tools/sjasmplus/` — ассемблер sjasmplus 1.24.1 для Windows (`sjasmplus.exe`, лицензия BSD-3, документация в `docs/`). Им собираются исходники из `sources/restored/`.
 - `release/` — оригинальный и пересобранный образы.
 

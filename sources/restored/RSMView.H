@@ -959,4 +959,4 @@ Index=Index+1
         EDUP 
 ;------ Спрайт нижней служебной строки ------
 SB_Spri INCBIN "4bitspr1.C"
-DISPLAY "Viewer Size is:",$-VWBegin
+        DISPLAY "Viewer Size is:",$-VWBegin

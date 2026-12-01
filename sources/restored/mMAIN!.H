@@ -619,7 +619,4 @@ SystTXT DB   "Text file:????????",LF
 Buttons INCBIN  "Buttons.C"
         INCLUDE "mIntro.H"
 
-DISPLAY "E-ZINE Lenght:",$-StartEZ
-
-        ORG    StartEZ
-
+        DISPLAY "E-ZINE Lenght:",$-StartEZ

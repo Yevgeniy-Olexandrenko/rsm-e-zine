@@ -1,7 +1,7 @@
 """Извлекает все файлы из образа TRD (включая содержимое HRIP-архивов)
 в каталог ассетов и пишет манифест.
 
-    python tools/extract.py [образ.trd] [каталог_ассетов]
+    python tools/scripts/extract.py [образ.trd] [каталог_ассетов]
 
 По умолчанию: release/2005-original/3BIT_01.TRD -> assets/.
 
@@ -23,7 +23,7 @@ import tomllib
 import hrip
 import trdos
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_IMAGE = os.path.join(ROOT, 'release', '2005-original', '3BIT_01.TRD')
 DEFAULT_OUT = os.path.join(ROOT, 'assets')
 MANIFEST = 'manifest.toml'
@@ -121,7 +121,7 @@ def extract(image_path, out_dir):
     w = lines.append
 
     w('# Манифест образа «3BiT» #01.')
-    w('# Сгенерирован tools/extract.py из %s.' % os.path.relpath(image_path, ROOT).replace('\\', '/'))
+    w('# Сгенерирован tools/scripts/extract.py из %s.' % os.path.relpath(image_path, ROOT).replace('\\', '/'))
     w('# Источник истины для сборки: порядок, имена и атрибуты TR-DOS, контрольные суммы.')
     w('# Числа START/LENGTH — как в каталоге TR-DOS; path — относительно assets/.')
     w('')
