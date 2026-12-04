@@ -1,19 +1,22 @@
-"""Builds the disk image from the manifest and checks md5 of every file.
+"""Builds the disk images from their manifests and checks md5 of every file.
 
-    python tools/scripts/build.py [image.trd]
+    python tools/scripts/build.py [target ...]
 
-The image goes to release/2026-rebuild/3BIT_01.TRD by default.
+Targets (TARGETS below), all by default:
+  3bit01  assets/2005-release/ -> release/2026-rebuild/3BIT_01.TRD
+  demo    assets/2004-demo/    -> release/2004-demo/3BIT_DEMO.TRD
 
 1. A file with a [file.build] / [file.member.build] rule is built into
-   build/<path>, the others are taken from assets/<path>.
+   <build>/<path> (build/<target>/), the others are taken from <assets>/<path>.
 2. HRIP archives are built from their files (tools/scripts/hrip.py,
    compression by tools/hrust/hrust.exe).
 3. The TRD image is built from the disk files (tools/scripts/trdos.py).
 
 Size and md5 of every file and archive are checked against the manifest.
 The image is read back: its files are checked against the manifest again,
-the catalog and system sector against the original image. If any file
-fails, no image is written. Any mismatch gives exit code 1.
+the catalog and system sector against the original image (if the target
+has one). If any file fails, no image is written. Any mismatch gives
+exit code 1.
 """
 
 import glob
@@ -29,12 +32,31 @@ import hrip
 import trdos
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ASSETS = os.path.join(ROOT, 'assets')
-BUILD = os.path.join(ROOT, 'build')
-MANIFEST = os.path.join(ASSETS, 'manifest.toml')
 SJASMPLUS = os.path.join(ROOT, 'tools', 'sjasmplus', 'sjasmplus.exe')
-ORIGINAL = os.path.join(ROOT, 'release', '2005-original', '3BIT_01.TRD')
-DEFAULT_IMAGE = os.path.join(ROOT, 'release', '2026-rebuild', '3BIT_01.TRD')
+
+
+class Target:
+    """Image to build: its assets folder (with manifest.toml), the folder
+    for built files, the output image and the original image to compare
+    the catalog and system sector with (None: no original)."""
+
+    def __init__(self, name, assets, build, image, original):
+        self.name = name
+        self.assets = os.path.join(ROOT, assets)
+        self.build = os.path.join(ROOT, build)
+        self.image = os.path.join(ROOT, image)
+        self.original = os.path.join(ROOT, original) if original else None
+        self.manifest = os.path.join(self.assets, 'manifest.toml')
+
+
+TARGETS = [
+    Target('3bit01', 'assets/2005-release', 'build/2005-release',
+           'release/2026-rebuild/3BIT_01.TRD', 'release/2005-release/3BIT_01.TRD'),
+    # Demo version of the magazine from the developer's disk (2004). Its clean
+    # image is the reference itself: there is no original with the same layout.
+    Target('demo', 'assets/2004-demo', 'build/2004-demo',
+           'release/2004-demo/3BIT_DEMO.TRD', None),
+]
 
 # Text sources are UTF-8 in the repository, the assembler needs CP866.
 TEXT_EXT = {'.h'}
@@ -80,10 +102,10 @@ BUILDERS = {
 }
 
 
-def produce(entry):
+def produce(entry, target):
     """File content and where it came from (build or assets)."""
     rule = entry.get('build')
-    asset = os.path.join(ASSETS, entry['path'])
+    asset = os.path.join(target.assets, entry['path'])
     if rule is None:
         if not os.path.isfile(asset):
             raise BuildError('neither an asset nor a build rule')
@@ -95,7 +117,7 @@ def produce(entry):
     if builder is None:
         raise BuildError('unknown build tool %r' % rule.get('tool'))
     data = builder(rule)
-    out = os.path.join(BUILD, entry['path'])
+    out = os.path.join(target.build, entry['path'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'wb') as f:
         f.write(data)
@@ -148,10 +170,10 @@ def build_hrip(entry, contents):
     return archive, sum(len(b) for b in blocks)
 
 
-def produce_checked(entry, counts):
+def produce_checked(entry, counts, target):
     """produce() + md5 check, prints the result. None on failure."""
     try:
-        data, origin = produce(entry)
+        data, origin = produce(entry, target)
         check(entry, data, origin)
     except BuildError as err:
         print('FAIL  %s: %s' % (entry['path'], err))
@@ -162,14 +184,14 @@ def produce_checked(entry, counts):
     return data
 
 
-def build_files(manifest):
+def build_files(manifest, target):
     """Builds all disk files. Returns (DiskFile list, error count)."""
     failed = 0
     counts = {'assets': 0, 'build': 0}
     disk = []
     for f in manifest['file']:
         if f.get('archive') == 'hrip':
-            contents = [produce_checked(m, counts) for m in f['member']]
+            contents = [produce_checked(m, counts, target) for m in f['member']]
             bad = sum(c is None for c in contents)
             if bad:
                 failed += bad + 1
@@ -183,7 +205,7 @@ def build_files(manifest):
                 continue
             print('ok    %s (archive: %d files, %d blocks)' % (f['path'], len(contents), nblocks))
         else:
-            data = produce_checked(f, counts)
+            data = produce_checked(f, counts, target)
             if data is None:
                 failed += 1
                 continue
@@ -194,7 +216,7 @@ def build_files(manifest):
     return disk, failed
 
 
-def verify_image(image, manifest):
+def verify_image(image, manifest, original):
     """Reads the image back and checks it against the manifest. Returns errors."""
     errors = []
     img = trdos.Image(image)
@@ -219,44 +241,59 @@ def verify_image(image, manifest):
             errors.append('%s: %s' % (f['path'], err))
 
     # catalog without the leftovers after the last entry
-    if os.path.isfile(ORIGINAL):
-        with open(ORIGINAL, 'rb') as fo:
-            orig = fo.read()
-        n = len(img.entries) * 16
-        if image[:n] != orig[:n]:
-            errors.append('catalog differs from the original image')
-        sysrange = slice(trdos.SYS_OFFSET, trdos.SYS_OFFSET + trdos.SECTOR)
-        if image[sysrange] != orig[sysrange]:
-            errors.append('system sector differs from the original image')
-    else:
+    if original is None:
+        return errors
+    if not os.path.isfile(original):
         errors.append('original image %s not found, catalog not checked'
-                      % os.path.relpath(ORIGINAL, ROOT))
+                      % os.path.relpath(original, ROOT))
+        return errors
+    with open(original, 'rb') as fo:
+        orig = fo.read()
+    n = len(img.entries) * 16
+    if image[:n] != orig[:n]:
+        errors.append('catalog differs from the original image')
+    sysrange = slice(trdos.SYS_OFFSET, trdos.SYS_OFFSET + trdos.SECTOR)
+    if image[sysrange] != orig[sysrange]:
+        errors.append('system sector differs from the original image')
     return errors
+
+
+def build_target(target):
+    """Builds one image. Returns True if all checks passed."""
+    print('== %s: %s' % (target.name, os.path.relpath(target.image, ROOT).replace(os.sep, '/')))
+    with open(target.manifest, 'rb') as f:
+        manifest = tomllib.load(f)
+
+    disk, failed = build_files(manifest, target)
+    if failed:
+        print('image not built: there are errors')
+        return False
+
+    d = manifest['disk']
+    image = trdos.build_image(disk, d['label'], d['disk_type'])
+    errors = verify_image(image, manifest, target.original)
+    for err in errors:
+        print('FAIL  image: %s' % err)
+    os.makedirs(os.path.dirname(target.image), exist_ok=True)
+    with open(target.image, 'wb') as f:
+        f.write(image)
+    print('image: %s, md5 %s; %s' % (
+        os.path.relpath(target.image, ROOT).replace(os.sep, '/'), hashlib.md5(image).hexdigest(),
+        'errors: %d' % len(errors) if errors else 'all checks passed'))
+    return not errors
 
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    target = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_IMAGE)
-    with open(MANIFEST, 'rb') as f:
-        manifest = tomllib.load(f)
-
-    disk, failed = build_files(manifest)
-    if failed:
-        print('image not built: there are errors')
-        sys.exit(1)
-
-    d = manifest['disk']
-    image = trdos.build_image(disk, d['label'], d['disk_type'])
-    errors = verify_image(image, manifest)
-    for err in errors:
-        print('FAIL  image: %s' % err)
-    os.makedirs(os.path.dirname(target), exist_ok=True)
-    with open(target, 'wb') as f:
-        f.write(image)
-    print('image: %s, md5 %s; %s' % (
-        os.path.relpath(target, ROOT).replace(os.sep, '/'), hashlib.md5(image).hexdigest(),
-        'errors: %d' % len(errors) if errors else 'all checks passed'))
-    sys.exit(1 if errors else 0)
+    names = sys.argv[1:]
+    known = {t.name: t for t in TARGETS}
+    unknown = [n for n in names if n not in known]
+    if unknown:
+        print('unknown target: %s; known: %s' % (', '.join(unknown), ', '.join(known)))
+        sys.exit(2)
+    targets = [known[n] for n in names] if names else TARGETS
+    ok = [build_target(t) for t in targets]
+    sys.exit(0 if all(ok) else 1)
 
 
 if __name__ == '__main__':

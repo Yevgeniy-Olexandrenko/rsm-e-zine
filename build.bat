@@ -1,6 +1,7 @@
 @echo off
-rem Builds release\2026-rebuild\3BIT_01.TRD from assets\ and sources\restored\.
-rem Requires Python 3.11+. Optional argument: output image path.
+rem Builds release\2026-rebuild\3BIT_01.TRD from assets\2005-release\ and sources\restored\,
+rem and the demo version release\2004-demo\3BIT_DEMO.TRD from assets\2004-demo\.
+rem Requires Python 3.11+. Optional arguments: targets to build (3bit01, demo).
 setlocal
 cd /d "%~dp0"
 
