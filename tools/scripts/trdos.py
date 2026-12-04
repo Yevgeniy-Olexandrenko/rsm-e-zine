@@ -1,38 +1,40 @@
-"""Чтение образов TR-DOS (TRD) и правила именования файлов.
+"""Reading and building TR-DOS (TRD) disk images; host file naming rules.
 
-Формат описан в tools/FORMATS.md, раздел 1.
+The format is described in tools/FORMATS.md, section 1.
 """
 
 SECTOR = 256
 TRACK_SECTORS = 16
-MAX_PART = 65280          # максимальная длина файла TR-DOS (255 секторов)
-SYS_OFFSET = 0x800        # системный сектор (дорожка 0, сектор 8)
-DATA_START = 16           # первый логический сектор данных
+MAX_PART = 65280          # longest TR-DOS file (255 sectors)
+SYS_OFFSET = 0x800        # system sector (track 0, sector 8)
+DATA_START = 16           # first logical data sector
+DISK_TYPES = {0x16: 80 * 2 * TRACK_SECTORS}   # 80 tracks, 2 sides
+TRDOS_ID = 0x10
 
-# Символы, недопустимые в именах файлов Windows; экранируются как #XX.
+# Characters not allowed in Windows file names; escaped as #XX.
 _FORBIDDEN = set('<>:"/\\|?*')
 _EXT_CHARS = set('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')
 
 
 def decode_name(raw):
-    """8 байт имени TR-DOS -> строка (CP866) без концевых пробелов."""
+    """8-byte TR-DOS name -> string (CP866) without trailing spaces."""
     return raw.decode('cp866').rstrip(' ')
 
 
 def encode_name(name):
-    """Строка -> 8 байт имени TR-DOS, дополненные пробелами."""
+    """String -> 8-byte TR-DOS name padded with spaces."""
     raw = name.encode('cp866')
     if len(raw) > 8:
-        raise ValueError('имя длиннее 8 символов: %r' % name)
+        raise ValueError('name longer than 8 characters: %r' % name)
     return raw.ljust(8, b' ')
 
 
 def extension(ftype, start):
-    """Расширение для имени на диске PC.
+    """Host file name extension.
 
-    Тип TR-DOS — один символ. Если файл не BASIC и оба байта START —
-    буквы/цифры, то это 2-й и 3-й символы расширения (txt, hrp, scr).
-    Пробелы в START означают, что расширение односимвольное.
+    The TR-DOS type is one character. If the file is not BASIC and both
+    START bytes are letters/digits, they are the 2nd and 3rd characters
+    of the extension (txt, hrp, scr). Spaces mean a 1-character extension.
     """
     ext = ftype
     if ftype != 'B':
@@ -43,10 +45,10 @@ def extension(ftype, start):
 
 
 def host_escape(text, whole=True):
-    """Экранирует только то, что запрещено в именах Windows.
+    """Escapes only what Windows forbids in file names.
 
-    whole=True — text является полным именем файла или папки: тогда
-    экранируется и точка/пробел в конце (Windows их не допускает).
+    whole=True: text is a complete file or folder name, so a trailing
+    dot or space is escaped too.
     """
     out = []
     for ch in text:
@@ -66,13 +68,13 @@ def host_name(name, ftype, start):
 
 
 def content_size(ftype, length, sectors, data):
-    """Сколько байт из занятых секторов считать содержимым файла.
+    """How many bytes of the occupied sectors are the file content.
 
-    Кодовые файлы: LENGTH, если она согласуется с числом секторов.
-    BASIC: программа + хвост автозапуска (#80 #AA + 2 байта строки).
-    Если секторов больше, чем нужно по LENGTH (BASIC с «прицепом»
-    кода или недостоверная LENGTH), содержимое — все сектора целиком.
-    Остаток последнего сектора (slack) — мусор, не часть файла.
+    Code files: LENGTH, if it agrees with the sector count.
+    BASIC: program + autostart tail (#80 #AA + 2-byte line number).
+    If there are more sectors than LENGTH needs (BASIC with appended
+    code, or an unreliable LENGTH), the content is all the sectors.
+    The rest of the last sector (slack) is garbage, not part of the file.
     """
     size = length
     if ftype == 'B' and data[length:length + 2] == b'\x80\xAA':
@@ -83,7 +85,7 @@ def content_size(ftype, length, sectors, data):
 
 
 class Entry:
-    """Запись каталога TR-DOS."""
+    """TR-DOS catalog entry."""
 
     def __init__(self, index, raw):
         self.index = index
@@ -98,7 +100,7 @@ class Entry:
 
     @property
     def lsn(self):
-        """Логический номер первого сектора."""
+        """Logical number of the first sector."""
         return self.track * TRACK_SECTORS + self.sector
 
     @property
@@ -110,8 +112,8 @@ class Image:
     def __init__(self, data):
         self.data = data
         sysb = data[SYS_OFFSET:SYS_OFFSET + SECTOR]
-        if sysb[0xE7] != 0x10:
-            raise ValueError('нет идентификатора TR-DOS (#10 по адресу #8E7)')
+        if sysb[0xE7] != TRDOS_ID:
+            raise ValueError('no TR-DOS id (#10 at #8E7)')
         self.first_free_sector = sysb[0xE1]
         self.first_free_track = sysb[0xE2]
         self.disk_type = sysb[0xE3]
@@ -136,12 +138,12 @@ class Image:
         return self.data[off:off + entry.sectors * SECTOR]
 
     def logical_files(self):
-        """Группирует записи каталога в логические файлы.
+        """Groups catalog entries into logical files.
 
-        Большой файл (> 65280 байт) хранится частями: одинаковые имя и
-        START, все части кроме последней по 65280 байт, первый символ
-        типа у 2-й и следующих частей — '0', '1', '2'...
-        Возвращает список списков записей.
+        A big file (> 65280 bytes) is stored in parts: same name and
+        START, all parts but the last are 65280 bytes, the type of the
+        2nd and following parts is '0', '1', '2'...
+        Returns a list of entry lists.
         """
         groups = []
         ents = self.entries
@@ -158,3 +160,82 @@ class Image:
             groups.append(group)
             i = j
         return groups
+
+    def content(self, group):
+        """Content of a logical file (entry group) without slack."""
+        data = b''.join(self.sectors_of(e) for e in group)
+        last = group[-1]
+        size = MAX_PART * (len(group) - 1) + content_size(
+            last.type, last.length, last.sectors, self.sectors_of(last))
+        return data[:size]
+
+
+class DiskFile:
+    """Logical file to write to the disk.
+
+    data is the content without slack; on disk it is padded with zeros
+    to `sectors` sectors. A file over 65280 bytes is written in parts
+    (see logical_files).
+    """
+
+    def __init__(self, name, ftype, start, length, sectors, data):
+        if len(data) > sectors * SECTOR:
+            raise ValueError('%s: content does not fit in %d sectors' % (name, sectors))
+        self.name = name
+        self.type = ftype
+        self.start = start
+        self.length = length
+        self.sectors = sectors
+        self.data = data
+
+    def entries(self):
+        """File parts: (type, LENGTH, sectors, data)."""
+        body = self.data.ljust(self.sectors * SECTOR, b'\0')
+        if self.sectors <= 255:
+            return [(self.type, self.length, self.sectors, body)]
+        if self.length != len(self.data):
+            raise ValueError('%s: LENGTH of a big file must equal its size' % self.name)
+        parts = []
+        for n, pos in enumerate(range(0, self.length, MAX_PART)):
+            chunk = self.data[pos:pos + MAX_PART]
+            count = (len(chunk) + SECTOR - 1) // SECTOR
+            ftype = self.type if n == 0 else str(n - 1)
+            parts.append((ftype, len(chunk), count, chunk.ljust(count * SECTOR, b'\0')))
+        if sum(p[2] for p in parts) != self.sectors:
+            raise ValueError('%s: part sector counts do not add up' % self.name)
+        return parts
+
+
+def build_image(files, label, disk_type=0x16):
+    """Builds a TRD image: files back to back from sector 16, zeros elsewhere."""
+    total = DISK_TYPES.get(disk_type)
+    if total is None:
+        raise ValueError('disk type #%02X is not supported' % disk_type)
+    image = bytearray(total * SECTOR)
+    lsn = DATA_START
+    count = 0
+    for f in files:
+        for ftype, length, sectors, body in f.entries():
+            if count == 128:
+                raise ValueError('more than 128 catalog entries')
+            if lsn + sectors > total:
+                raise ValueError('files do not fit on the disk')
+            image[count * 16:(count + 1) * 16] = encode_name(f.name) + bytes([
+                ord(ftype), f.start & 0xFF, f.start >> 8,
+                length & 0xFF, length >> 8, sectors,
+                lsn % TRACK_SECTORS, lsn // TRACK_SECTORS])
+            image[lsn * SECTOR:lsn * SECTOR + len(body)] = body
+            lsn += sectors
+            count += 1
+    sysb = bytearray(SECTOR)
+    sysb[0xE1] = lsn % TRACK_SECTORS
+    sysb[0xE2] = lsn // TRACK_SECTORS
+    sysb[0xE3] = disk_type
+    sysb[0xE4] = count
+    free = total - lsn
+    sysb[0xE5] = free & 0xFF
+    sysb[0xE6] = free >> 8
+    sysb[0xE7] = TRDOS_ID
+    sysb[0xF5:0x100] = encode_name(label) + b'   '   # label: 8 bytes + 3 spaces
+    image[SYS_OFFSET:SYS_OFFSET + SECTOR] = sysb
+    return bytes(image)

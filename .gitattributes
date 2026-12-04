@@ -1,4 +1,5 @@
-# Файлы ZX Spectrum: git не должен трогать переводы строк и кодировку.
+# ZX Spectrum files: git must not touch line endings or encoding.
 assets/** -text
 release/** -text
 assets/manifest.toml text eol=lf
+*.bat text eol=crlf

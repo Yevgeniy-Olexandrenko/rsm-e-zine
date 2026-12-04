@@ -24,10 +24,11 @@
 - `assets/<BASIC-файл>/` — BASIC-файл и все файлы после него до следующего BASIC; HRIP-архивы распакованы в подпапки `<имя>.hrp/`. Содержимое `3bitdata.hrp` разложено по `music/`, `screen/`, `text/`, `code/`. Создаётся `python tools/scripts/extract.py`.
 - `assets/manifest.toml` — манифест образа.
 - `sources/found/` — уцелевшие исходники оболочки (Alasm → текст UTF-8).
-- `sources/restored/` — восстановленные исходники (UTF-8, CRLF), расширение `.H`. `3BIT_#01.H` собирает файл `3BIT #01.B` целиком (загрузчик + `mMAIN!.H`). Ассемблер выводит строки побайтно, поэтому сборка перекодирует их в CP866 во временную папку. В репозитории файлы остаются в UTF-8.
+- `sources/restored/` — восстановленные исходники (UTF-8, CRLF), расширение `.H`. `3BIT_01.H` собирает файл `3BIT #01.B` целиком (загрузчик + `mMAIN!.H`). Ассемблер выводит строки побайтно, поэтому сборка перекодирует их в CP866 во временную папку. В репозитории файлы остаются в UTF-8.
 - `tools/` — внутренняя документация (`FORMATS.md`), `scripts/` — скрипты (`trdos.py`, `hrip.py`, `extract.py`, `build.py`).
-- `build/` — файлы, собранные `python tools/scripts/build.py` по правилам `[file.build]` манифеста. В git не хранится.
+- `build.bat` в корне (или `python tools/scripts/build.py`) собирает всё: файлы по правилам `[file.build]` (в `build/`, в git не хранится), архивы HRIP через `tools/hrust/hrust.exe` и образ `release/2026-rebuild/3BIT_01.TRD`.
 - `tools/sjasmplus/` — ассемблер sjasmplus 1.24.1 для Windows (`sjasmplus.exe`, лицензия BSD-3, документация в `docs/`). Им собираются исходники из `sources/restored/`.
+- `tools/hrust/` — упаковщик Hrust 2 `hrust.exe` (исходники C++ в `src/`, проект Visual Studio `hrust.sln` или `build.bat`). Режим `hrip` — точный порт Hrust Library 2.03, даёт блоки HRiP побайтно; `optimal` — Optimal Hrust 2.1 (MIT). В `docs/` — исходники Hrust Library 2.03 и формат HRiP.
 - `release/` — оригинальный и пересобранный образы.
 
 ## Окружение
