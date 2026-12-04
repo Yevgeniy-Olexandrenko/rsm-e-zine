@@ -40,7 +40,7 @@ build.bat
 python tools/scripts/extract.py
 ```
 
-Команда раскладывает `release/2005-release/3BIT_01.TRD` по `assets/2005-release/` и заново пишет `assets/2005-release/manifest.toml`. Архивы HRIP распаковываются, правила сборки из исходников сохраняются. В репозитории результат уже лежит, повторный запуск ничего не меняет. Разобрать образ в другую папку: `python tools/scripts/extract.py <образ.trd> <папка>`.
+Команда раскладывает `release/2005-release/3BIT_01.TRD` по `assets/2005-release/` и заново пишет `assets/2005-release/manifest.toml`. Архивы HRIP распаковываются, правила сборки из исходников сохраняются. Рядом с каждым текстом (`.txt`) пишется читаемая копия `<имя>.utf8.txt`: UTF-8, без управляющих кодов Text Maker. В репозитории результат уже лежит, повторный запуск ничего не меняет. Разобрать образ в другую папку: `python tools/scripts/extract.py <образ.trd> <папка>`.
 
 ## Структура репозитория
 
@@ -58,7 +58,7 @@ assets/                файлы, извлечённые с дисков, бе�
       code/            шрифт (плеер PT3 собирается из исходника)
       music/           32 мелодии (.m)
       screen/          обои (.scr)
-      text/            статьи (.txt, CP866) и их заголовки (.spr)
+      text/            статьи (.txt, CP866), их читаемые копии (.utf8.txt) и заголовки (.spr)
     AWANTURA/ GFXcon11/ PT3Find!/ GSAYEm10/ PT3+69gs/
                        софт на диске
     gsayem10.hrp/ PT3x0A.hrp/
@@ -71,7 +71,7 @@ sources/
   bonus/               другие исходники с рабочего диска: плеер PT3, Hrust, CRC16, ранние версии листалки и мыши
 tools/
   FORMATS.md           форматы TRD, HRIP, Hrust 2 и правила сборки
-  scripts/             extract.py, build.py, trdos.py, hrip.py
+  scripts/             extract.py, build.py, trdos.py, hrip.py, textmaker.py
   sjasmplus/           ассемблер Z80 sjasmplus 1.24.1
   hrust/               упаковщик и распаковщик Hrust 2 (порт Hrust Library 2.03), исходники C++
 ```
@@ -122,6 +122,8 @@ tools/
 - [x] Восстановить исходники оболочки, собрать её кросс-ассемблером побайтно
 - [x] Собрать архивы HRIP побайтно (упаковщик Hrust 2)
 - [x] Собрать образ `release/2026-rebuild`, очищенный от мусора
+- [x] Восстановить исходник плеера PT3 (`PT3x0A.H`), собрать `PT3Play!.C` побайтно
+- [x] Перенести демо-версию журнала (2004) на чистый образ `release/2004-demo`
 - [ ] Восстановить исходники остальных бинарных файлов журнала
 
 ## Запуск

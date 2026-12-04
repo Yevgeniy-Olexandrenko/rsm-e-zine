@@ -583,6 +583,7 @@ sectors = 38
 size = 9620
 md5 = "64571a2cd83825a060bdfacee036162d"
 path = "test.hrp/text/intervu0.txt"
+readable = "test.hrp/text/intervu0.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "69 6e 74 65 72 76 75 30 74 78 74 42 01 21 18 26"  # HRIP catalog record, 16 bytes
 slack = "2d 00 00 00 00 00 00 e2 e1 ef 20 a4 a5 e1 ef e2 aa a0 ac a8 20 28 a2 e7 a5 e0 a0 20 a2 20 ac a0 a3 a0 a7 a8 ad 20 af e0 a8 ad a5 e1 0d 32 30 20 2d 20 a0 20 e1 a5 a3 ae a4 ad ef 20 e1 ac ae e2 e0 ee 20 2d 20 ae e1 e2 a0 ab ae e1 ec 20 e8 e2 e3 aa 20 35 29 20 2d 0d a7 ad a0 aa ae ac eb a5 20 20 a8 a7 20 20 10 03 22 84 a5 e2"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 9728, packed = 5870, crc_packed = 0xDCCB, crc_unpacked = 0xA586 }]
@@ -610,6 +611,7 @@ sectors = 40
 size = 10013
 md5 = "77b57f929c9892559027e4f48c555676"
 path = "test.hrp/text/xzone0.txt"
+readable = "test.hrp/text/xzone0.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "78 7a 6f 6e 65 30 20 20 74 78 74 5d 01 8c 16 28"  # HRIP catalog record, 16 bytes
 slack = "a6 00 00 00 00 00 00 a3 ae a2 a0 e0 a8 a2 a0 e2 ec 20 a4 ae 20 a1 a5 a7 2d 0d 0a af e0 a5 a4 a5 ab a0 20 a4 ae ab a3 ae 20 3b 29 0d 0a 0d 0a 20 20 91 af ae e1 ae a1 20 e7 a5 e2 a2 f1 e0 e2 eb a9 20 28 a8 20 af ae aa a0 20 e7 e2 ae 20 af ae e1 ab a5 a4 ad a8 a9 3b 29 0d 0a 0d 0a 20 20 8f ae e7 e2 a8 20 20 e2 ae e7 ad a0 ef 20 20 aa ae af a8 ef 20 af e0 a5 a4 eb a4 e3 e9 a5 a3 ae 2c 20 ad ae 20 e7 e3 2d 0d 0a e2 ae e7 aa e3 20 a2 e1 f1 20 ad e3 a6 ad ae 20 a4 a5 ab a0 e2 ec 20 ad a5 20 e2 a0 aa 2e 20 91 ad a0 e7 a0 ab a0 20 ad e3 2d 0d 0a a6 ad ae 20 ad a0 a1 a8 e0 a0 e2 ec 20 ae a4 a8 ad 20 a8 a7 20 a1 a5 e1 af ab a0 e2 ad eb e5 20 ed aa e1 e2 e0 a5 ad ad eb e5 0d 0a ad ae"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 10240, packed = 5408, crc_packed = 0x6B1D, crc_unpacked = 0xA2B9 }]
@@ -637,6 +639,7 @@ sectors = 96
 size = 24447
 md5 = "594f5715d1e09ec35f884a5551e06c19"
 path = "test.hrp/text/sisadmin.txt"
+readable = "test.hrp/text/sisadmin.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "73 69 73 61 64 6d 69 6e 74 78 74 79 01 1a 35 60"  # HRIP catalog record, 16 bytes
 slack = "20 00 00 00 00 00 00 ad a4 eb 20 2d 20 ae e2 e1 e2 ae a9 20 a4 ab ef 20 a4 e3 e0 a0 aa a0 2c 0d 0a 20 20 20 20 20 20 20 20 20 20 a0 20 a5 e1 ab a8 20 ad a5 20 af e3 e1 e2 a0 20 a1 a0 e8 aa a0 2c 0d 0a 20 20 20 20 20 20 20 20 20 48 e3 a6 ad a0 20 aa ae ac a0 ad a4 ad a0 ef 20 e1 e2 e0 ae aa a0 21 0d 0a 20 20 20 20 20 20 20 20 20 20 20 20 20 20 8f ab a5 e1 ad a8 20 af a8 a2 aa a0 21 0d"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x00, unpacked = 16384, packed = 9095, crc_packed = 0xEAFB, crc_unpacked = 0x59C0 }, { flags = 0x02, unpacked = 8192, packed = 4278, crc_packed = 0xA301, crc_unpacked = 0x8082 }]
@@ -664,6 +667,7 @@ sectors = 11
 size = 2583
 md5 = "31272e7b0d3877b73cb6427f35f8f10f"
 path = "test.hrp/text/dune.txt"
+readable = "test.hrp/text/dune.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "64 75 6e 65 20 20 20 20 74 78 74 b2 01 f3 07 0b"  # HRIP catalog record, 16 bytes
 slack = "3a 00 00 00 00 00 00 ec aa ae 20 95 80 89 85 91 20 ac ae a4 a5 ac 21 0d 0a 18 0b 01 0d 0a 18 0c 01 0d 0a 18 ff 01 0d 0a 18 0e 01 0d 0a 18 0f 01 0d 0a 18 10 01 0d 0a 18 11 01 0d 0a 18 12 01 0d 0a 18 13 01 0d 0a 18 14 01 0d 0a 18 15 01 0d 0a 18 16 01 0d 0a 18 17 01 0d 0a 18 18 01 0d 0a 18 19 01 0d 0a 18 1a 01 0d 0a 18 1b 01 0d 0a 18 1c 01 0d 0a 18 1d 01 0d 0a 18 1e 01 0d 0a 18 1f 01 0d 0a 18 20 01 0d 0a 18 21 01 0d 0a 18 22 01 0d 0a 0d 0a 01 10 07 20 20 20 20 20 20 20 20 20 20 20 20 88 a3 e0 a0 0d 0a 0d 0a 20 20 88 a3 e0 a0 20 a1 e3 a4 a5 e2 20 a2 20 e2 ae e7 ad ae e1 e2 a8 20 28 a8 20 ad a5 ac ad ae a3 ae 20 a1 ae ab a5 a5 29 2c 0d 0a aa a0 aa 20 a8 20 ad a0 20 53 45 47 41 2e 20 82 20 a8 a3"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 2816, packed = 1658, crc_packed = 0x8798, crc_unpacked = 0x2B2A }]
@@ -691,6 +695,7 @@ sectors = 7
 size = 1674
 md5 = "9ad41575acbbc73f44189557b1c95b2c"
 path = "test.hrp/text/wolf.txt"
+readable = "test.hrp/text/wolf.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "77 6f 6c 66 20 20 20 20 74 78 74 da 01 d6 05 07"  # HRIP catalog record, 16 bytes
 slack = "00 00 00 00 00 00 00 00 00 00 40 78 44 44 78 00 00 00 78 04 3c 04 78 00 00 00 48 54 74 54 48 00 00 00 3c 44 3c 24 44 00 00 00 7c 00 7c 00 7c 00 00 00 10 7c 10 00 7c 00 00 20 10 08 10 24 08 10 00 08 10 20 10 48 20 10 30 48 40 40 40 40 40 00 08 08 08 08 08 48 30 00 00 00 10 00 7c 00 10 00 00 00 34 48 00 24 58 00 00 30 48 48 30 00 00 00 00 00 00 38 38 00"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 1792, packed = 1242, crc_packed = 0xF75A, crc_unpacked = 0x3772 }]
@@ -718,6 +723,7 @@ sectors = 12
 size = 3060
 md5 = "55d23bb1c6631a2ac602224f8d4cd5b0"
 path = "test.hrp/text/design.txt"
+readable = "test.hrp/text/design.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "64 65 73 69 67 6e 20 20 74 78 74 eb 01 ed 08 0c"  # HRIP catalog record, 16 bytes
 slack = "2e 00 00 00 00 00 00 a5 aa e1 e2 20"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 3072, packed = 1767, crc_packed = 0xECA6, crc_unpacked = 0x0578 }]
@@ -732,6 +738,7 @@ sectors = 78
 size = 19947
 md5 = "9ead09cc6f5a19ffd9c0f6a9f9cf2f40"
 path = "test.hrp/text/anekdot.txt"
+readable = "test.hrp/text/anekdot.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "61 6e 65 6b 64 6f 74 20 74 78 74 f2 01 f1 2d 4e"  # HRIP catalog record, 16 bytes
 slack = "e7 00 00 00 00 00 00 8e ad 20 ae af ef e2 ec 20 af 70 a8 ad a5"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x00, unpacked = 16384, packed = 9128, crc_packed = 0x1CA4, crc_unpacked = 0x1B01 }, { flags = 0x02, unpacked = 3584, packed = 2164, crc_packed = 0x3E25, crc_unpacked = 0x0E17 }]
@@ -746,6 +753,7 @@ sectors = 56
 size = 14315
 md5 = "b5bbfbdd03c1191e7b40e90c05d41f0f"
 path = "test.hrp/text/printsym.txt"
+readable = "test.hrp/text/printsym.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "70 72 69 6e 74 73 79 6d 74 78 74 1f 02 47 18 38"  # HRIP catalog record, 16 bytes
 slack = "20 00 00 00 00 00 00 e1 a0 20 a2 20 ed aa e0 a0 ad a5 20 a8 e1"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 14336, packed = 5918, crc_packed = 0x78E6, crc_unpacked = 0xD91C }]
@@ -760,6 +768,7 @@ sectors = 21
 size = 5300
 md5 = "45f7e0a8498d697c0de0ab15869538ff"
 path = "test.hrp/text/car.txt"
+readable = "test.hrp/text/car.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "63 61 72 20 20 20 20 20 74 78 74 36 02 82 0c 15"  # HRIP catalog record, 16 bytes
 slack = "a0 00 00 00 00 00 00 ae 3f 0d 20 20 2d 20 82 20 22 91 a2 ae a9 e1 e2 a2 a0 e5 20 ed aa e0 a0 ad a0 22 20 e1 e2 a0 a2 a8 e2 e1 ef 2e 0d 20 20 2d 20 97 e2 ae 20 e1 e2 a0 a2 a8 e2 e1 ef 3f 20 8f a5 e7 a0 e2 ec 3f 0d 20 20 2d 20 8d"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 5376, packed = 3030, crc_packed = 0x119F, crc_unpacked = 0x01C4 }]
@@ -774,6 +783,7 @@ sectors = 15
 size = 3827
 md5 = "36bcac0c2cb43a05b90b0277fb888e42"
 path = "test.hrp/text/pt_play.txt"
+readable = "test.hrp/text/pt_play.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "70 74 5f 70 6c 61 79 20 74 78 74 42 02 75 09 0f"  # HRIP catalog record, 16 bytes
 slack = "33 00 00 00 00 00 00 ac a0 ad a4 a0 20"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 3840, packed = 2181, crc_packed = 0x9A81, crc_unpacked = 0x9091 }]
@@ -788,6 +798,7 @@ sectors = 6
 size = 1283
 md5 = "9f3376715f5335ba3f4c2190aa5ad0fd"
 path = "test.hrp/text/konkurs.txt"
+readable = "test.hrp/text/konkurs.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "6b 6f 6e 6b 75 72 73 20 74 78 74 4b 02 17 04 06"  # HRIP catalog record, 16 bytes
 slack = "28 00 00 00 00 00 00 00 00 00 f8 08 e8 28 28 28 28 28 e8 08 f8 00 00 28 28 28 28 f8 00 00 00 30 30 30 f0 30 f0 00 00 00 00 00 00 f0 30 30 30 30 30 30 30 3c 00 00 00 30 30 30 30 fc 00 00 00 00 00 00 00 fc 30 30 30 30 30 30 30 3c 30 30 30 00 00 00 00 fc 00 00 00 30 30 30 30 fc 30 30 30 30 30 30 3c 30 3c 30 30 28 28 28 28 2c 28 28 28 28 28 28 2c 20 3c 00 00 00 00 00 3c 20 2c 28 28 28 28 28 ec 00 fc 00 00 00 00 00 fc 00 ec 28 28 28 28 28 2c 20 2c 28 28 00 00 00 fc 00 fc 00 00 28 28 28 ec 00 ec 28 28 30 30 30 fc 00 fc 00 00 28 28 28 28 fc 00 00 00 00 00 00 fc 00 fc 30 30 00 00 00 00 fc 28 28 28 28 28 28 28 3c 00 00 00 30 30 30 3c 30 3c 00 00 00 00 00 3c 30 3c 30 30 00 00 00 00 3c 28 28 28 28 28 28 28 ec 28 28 28 30 30 30 fc 30 fc 30 30 30 30 30 30 f0 00"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 1536, packed = 980, crc_packed = 0x9726, crc_unpacked = 0x658B }]
@@ -802,6 +813,7 @@ sectors = 20
 size = 5037
 md5 = "65a04c6fce78f6a48320faaf69426497"
 path = "test.hrp/text/intervu1.txt"
+readable = "test.hrp/text/intervu1.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "69 6e 74 65 72 76 75 31 74 78 74 4f 02 08 0d 14"  # HRIP catalog record, 16 bytes
 slack = "e2 00 00 00 00 00 00 41 3a 20 10 04 8d a0 e0 a8 e1 ae a2 a0 ab 20 20 ad a0 e7 a0 ab ec ad e3 ee 20 a3 e0 a0 e4 a8 aa e3 20 a7 a0 20 ac a5 e1 ef e6 20 a8 0d ad a0 e7 a0 ab 20 20 af a8 e1 a0 e2 ec 20 aa ae a4 2e 20 8d e3 20 a8 20 a7 a0 20 ab a5 8d e2"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 5120, packed = 3256, crc_packed = 0x24DD, crc_unpacked = 0x41F0 }]
@@ -816,6 +828,7 @@ sectors = 27
 size = 6706
 md5 = "a7779519e3318bc85c83b7b9a86d5f4e"
 path = "test.hrp/text/arhivar.txt"
+readable = "test.hrp/text/arhivar.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "61 72 68 69 76 61 72 20 74 78 74 5b 02 dd 11 1b"  # HRIP catalog record, 16 bytes
 slack = "20 00 00 00 00 00 00 a6 a5 2d 0d ad a8 ef 20 a8 e5 20 e1 e3 a1 ac a0 e0 a8 ad 2e 0d 20 20 92 a0 ad aa a8 20 2d 20 a1 e0 ae ad ec 2c 20 e1 aa ae e0 ae e1 e2 ec 20 a8 20 ac ae e9 ec 2e 20 82 20 22 80 a2 a0 ad 2d 0d e2 ee e0 a5 22 20 e2 a0 ad aa a8 20 ef a2 ab ef ee e2 e1 ef 20 ae a4 ad a8 ac a8 20 a8 a7 20 a3 ab a0 a2 ad eb e5 20 a1 ae 2d 0d a5 a2 eb e5 20 20 e1 ae a5 a4 a8 ad a5 ad a8 a9 2e 20 8e ad a8 20 20 af e0 a0 aa e2 a8 e7 a5 e1 aa a8 20 20 a4 a5 ab a0 ee e2 0d a2 e1 ee 20 22 a3 e0 ef a7 ad e3 ee 22 20 e0 a0 a1 ae e2 e3 20 af ae 20 af e0 ae e0 eb a2 e3 20 e1 a2 ef a7 a8 20 e7 a0 e1 2d 0d e2 a5 a9 20 20 af"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 6912, packed = 4100, crc_packed = 0x7371, crc_unpacked = 0xBF24 }]
@@ -830,6 +843,7 @@ sectors = 25
 size = 6255
 md5 = "0ea8fe935b4d9a292efd75d16636c67f"
 path = "test.hrp/text/random.txt"
+readable = "test.hrp/text/random.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "72 61 6e 64 6f 6d 20 20 74 78 74 6b 02 fe 0f 19"  # HRIP catalog record, 16 bytes
 slack = "20 00 00 00 00 00 00 e2 ae a2 2c 20 aa ae e2 ae e0 eb a5 20 af e0 ae a8 a7 ae e8 ab a8 20 ad a0 20 10 07 43 43 30 34 20 10 04 a8 0d e1 a2 a8 a4 a5 e2 a5 ab ef ac a8 20 20 aa ae e2 ae e0 eb e5 20 20 e2 eb 20 20 a1 eb ab 2e 20 8c ae a6 a5 e2 20 ad a0 e0 ae a4 0d ae e0 a3 a0 ad a8 a7 ae a2 eb a2 a0 ab 20 20 10 05 64 72 69 6e 6b 20 20 63 6f 6d 70 6f 20 10 04 a8 ab a8 20 af a5 e0 a5 af e3 e2 a0 ab a8 0d a4 a8 e1 aa 20 20 a8 20 ad a0 20"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 6400, packed = 3634, crc_packed = 0xBA49, crc_unpacked = 0xE6EB }]
@@ -844,6 +858,7 @@ sectors = 35
 size = 8923
 md5 = "99e19851121f08c0d0280ca5531fc3bf"
 path = "test.hrp/text/pcnews.txt"
+readable = "test.hrp/text/pcnews.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "70 63 6e 65 77 73 20 20 74 78 74 7a 02 4d 13 23"  # HRIP catalog record, 16 bytes
 slack = "e5 00 00 00 00 00 00 ae a9 e1 e2 a2 20 20 a8 20 20 e1 a8 e1 e2 a5 ac ad eb a5 20 20 a8 ad e2 a5 a3 e0 a0 e2 ae"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 8960, packed = 4771, crc_packed = 0x29E8, crc_unpacked = 0x6795 }]
@@ -858,6 +873,7 @@ sectors = 26
 size = 6505
 md5 = "d33420b8ea56a0a5ee3840ab0c642283"
 path = "test.hrp/text/spextrem.txt"
+readable = "test.hrp/text/spextrem.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "73 70 65 78 74 72 65 6d 74 78 74 8d 02 0d 10 1a"  # HRIP catalog record, 16 bytes
 slack = "10 00 00 00 00 00 00 10 07 20 58 2d 50 61 72 74 79 20 10 04 af e0 ae a4 ae ab a6 a0 ab ae e1 ec 2c 20 ad ae 20 e3 af e3 2d 0d e1 e2 a8 ac 20 20 ed e2 a8 20 20 ac ae ac a5 ad e2 eb 2c 20 af ae e1 aa ae ab ec aa e3 20 e2 a0 ac 20 a1 eb ab ae 20 e2 a0 aa 0d ac ad ae a3 ae 20 20 e2 a5 ac 2c 20 e7 e2 ae 20 af a0 ac ef e2 a8 20 ad a5 20 e5 a2 a0 e2 a8 e2 20 ed e2 ae 20 a7 a0 e4 a8 2d 0d aa e1 a8 e0 ae a2 a0 e2 ec 2c 20 e5 ae e2 ef 20 ad a0 20 10 07 53 70"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 6656, packed = 3995, crc_packed = 0x3E52, crc_unpacked = 0x3B95 }]
@@ -872,6 +888,7 @@ sectors = 33
 size = 8248
 md5 = "c55f5bc6caa6f8845ef562159b710e74"
 path = "test.hrp/text/icoder.txt"
+readable = "test.hrp/text/icoder.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "69 63 6f 64 65 72 20 20 74 78 74 9c 02 c5 13 21"  # HRIP catalog record, 16 bytes
 slack = "e2 00 00 00 00 00 00 2e 0d 0d 02 10 07 4d 31 20 20 20 20 20 20 4c 44 20 48 4c 2c 30 0d 02 10 07 20 20 20 20 20 20 20 20 4c 44 20 44 45 2c 30 0d 02 10 07 20 20 20 20 20 20 20 20 4c 44 20 42 43 2c 32 35 36 0d 02 10 07 20 20 20 20 20 20 20 20 4c 44 49 52 0d 02 10 07 20 20 20 20 20 20 20 20 4a 4d 50 20 4d 31 0d 0d 20 20 8d e3 20 20 a8 20 20 ad a0 20 af e0 a5 e0 eb a2 a0 ad a8 ef e5 20 af ae a2 a5 e1 ec e2 a5 20 ac e3 a7 eb aa e3 2c 20 a0 0d a8 e1 af ae ab ad ef a5 ac eb a9 20 20 10 05 4c 44 49 52 10 04 20 a2 20 ae a1 ab a0 e1 e2 ec 20 e2 ae e0 ac ae a7 ef e9 a5 a9 20 af a0 2d 0d ac ef e2 a8 2e 20"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 8448, packed = 4778, crc_packed = 0x5309, crc_unpacked = 0x01D9 }]
@@ -886,6 +903,7 @@ sectors = 32
 size = 8058
 md5 = "61efa4b44cce7808cfe0daa7a537e20e"
 path = "test.hrp/text/gasman.txt"
+readable = "test.hrp/text/gasman.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "67 61 73 6d 61 6e 20 20 74 78 74 af 02 8c 13 20"  # HRIP catalog record, 16 bytes
 slack = "ae 00 00 00 00 00 00 10 06 20 77 69 6c 64 0d a8 20 20 e2 ae 2c 20 aa a0 aa 20 a2 e1 a5 20 a2 20 a7 a0 ab a5 20 af ae ad a8 ac a0 ab a8 20 e8 e3 e2 aa a8 2c 20 af e0 a8 2d 0d e7 a5 ac 20 20 ad a5 20 e2 ae ab ec aa ae 20 91 af a5 aa e2 e0 e3 ac ae a2 e1 aa a8 a5 20 e1 e6 a5 ad a5 e0 eb 2e 20 9d e2 ae 0d a7 a0 e1 e2 a0 a2 a8 ab ae 20 ac a5 ad ef 20 ae e1 ae a7 ad a0 e2 ec 20 ad a0 e1 aa ae ab ec aa ae"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 8192, packed = 4817, crc_packed = 0x32FD, crc_unpacked = 0xB4B8 }]
@@ -900,6 +918,7 @@ sectors = 60
 size = 15334
 md5 = "4dbab8ecf4794353f51dee4dba9c9155"
 path = "test.hrp/text/viznut.txt"
+readable = "test.hrp/text/viznut.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "76 69 7a 6e 75 74 20 20 74 78 74 c2 02 7a 21 3c"  # HRIP catalog record, 16 bytes
 slack = "a0 00 00 00 00 00 00 e9 a5 20 ae e7 a5 ad ec 20 ac a0 ab ae 20 a8 a7 a2 a5 e1"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 15360, packed = 8284, crc_packed = 0x9EDE, crc_unpacked = 0x341E }]
@@ -914,6 +933,7 @@ sectors = 40
 size = 9986
 md5 = "2f495b19b621c641bc4a25726d8470c4"
 path = "test.hrp/text/gsayemul.txt"
+readable = "test.hrp/text/gsayemul.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "67 73 61 79 65 6d 75 6c 74 78 74 e2 02 f3 12 28"  # HRIP catalog record, 16 bytes
 slack = "20 00 00 00 00 00 00 4f 55 54 20 20 28 23 42 42 29 2c 41 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 4c 44 20 20 20 41 2c 28 48 4c 29 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 43 50 20 20 20 42 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 52 45 54 20 20 5a 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 4f 55 54 20 20 28 23 42 33 29 2c 41 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 4c 44 20 20 20 28 48 4c 29 2c 30 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 52 45 54 20 0d 02 10 07 20 20 20 20 4f 55 54 41 59 31 20 20 20 49 4e 20 20 20 41 2c 28 23 42 42 29 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 52 4c 43 41 20 0d 02 10 07 20 20 20 20 20 20 20 20 20 20 20 20 20 4a 52 20 20 20 43 2c 4f 55 54 41 59 31 0d 02"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x06, unpacked = 10240, packed = 4446, crc_packed = 0xF8EE, crc_unpacked = 0xB6FE }]

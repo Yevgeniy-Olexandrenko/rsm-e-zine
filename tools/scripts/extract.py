@@ -11,7 +11,9 @@ Layout (see tools/FORMATS.md, section 6):
   * an HRIP archive belongs to no BASIC file: it is unpacked into a
     top-level folder named after it (name.hrp), as a directory of its files;
   * files of some archives are sorted into subfolders by extension
-    (ARCHIVE_SUBFOLDERS).
+    (ARCHIVE_SUBFOLDERS);
+  * next to each text (.txt) a cleaned copy for reading on PC is written
+    (name.utf8.txt, see textmaker.py); the manifest names it in "readable".
 
 Files listed in the old manifest are deleted first. Build rules
 ([file.build], [file.member.build]) of the old manifest are kept, and
@@ -24,6 +26,7 @@ import sys
 import tomllib
 
 import hrip
+import textmaker
 import trdos
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -40,6 +43,9 @@ _MAGAZINE_DATA = {
     'spr': 'text',
     'c': 'code',
 }
+READABLE_EXT = 'txt'            # texts that get a readable copy
+READABLE_SUFFIX = textmaker.READABLE_SUFFIX
+
 ARCHIVE_SUBFOLDERS = {
     '3bitdata': _MAGAZINE_DATA,     # 3BIT_01.TRD
     'test': _MAGAZINE_DATA,         # demo version, 3BIT_DEMO.TRD
@@ -110,6 +116,18 @@ def write_file(out_dir, rel, data):
         f.write(data)
 
 
+def write_readable(out_dir, paths, rel, content, w):
+    """Writes the readable copy of a text next to it, adds "readable" to the manifest."""
+    folder, _, name = rel.rpartition('/')
+    stem, dot, ext = name.rpartition('.')
+    if not dot or ext.lower() != READABLE_EXT:
+        return 0
+    readable = paths.take(folder, stem + READABLE_SUFFIX)
+    write_file(out_dir, readable, textmaker.to_readable(content))
+    w('readable = %s  # cleaned copy for reading, not used by the build' % toml_str(readable))
+    return 1
+
+
 def write_rule(w, table, rule):
     w('')
     w('[%s]' % table)
@@ -136,13 +154,16 @@ def clean_previous(out_dir):
                 continue
             if 'build' in item:
                 rules[item['path']] = item['build']
-            full = os.path.join(out_dir, *item['path'].split('/'))
-            if os.path.isfile(full):
-                os.remove(full)
-            d = os.path.dirname(full)
-            while os.path.normcase(d) != os.path.normcase(os.path.abspath(out_dir)):
-                dirs.add(d)
-                d = os.path.dirname(d)
+            for rel in (item['path'], item.get('readable')):
+                if not rel:
+                    continue
+                full = os.path.join(out_dir, *rel.split('/'))
+                if os.path.isfile(full):
+                    os.remove(full)
+                d = os.path.dirname(full)
+                while os.path.normcase(d) != os.path.normcase(os.path.abspath(out_dir)):
+                    dirs.add(d)
+                    d = os.path.dirname(d)
     for d in sorted(dirs, key=len, reverse=True):
         if os.path.isdir(d) and not os.listdir(d):
             os.rmdir(d)
@@ -150,7 +171,7 @@ def clean_previous(out_dir):
 
 
 def extract(image_path, out_dir):
-    """Returns (files written, build rules kept)."""
+    """Returns (files written, readable copies written, build rules kept)."""
     rules = clean_previous(out_dir)
     img = trdos.Image.load(image_path)
     paths = Paths()
@@ -170,6 +191,7 @@ def extract(image_path, out_dir):
 
     folder = ''
     count_files = 0
+    count_readable = 0
     for group in img.logical_files():
         first = group[0]
         content = img.content(group)
@@ -196,6 +218,7 @@ def extract(image_path, out_dir):
         if not is_hrip:
             rel = paths.take(folder, name)
             w('path = %s' % toml_str(rel))
+            count_readable += write_readable(out_dir, paths, rel, content, w)
             if rel in rules:
                 write_rule(w, 'file.build', rules[rel])
             else:
@@ -248,6 +271,7 @@ def extract(image_path, out_dir):
             w('size = %d' % msize)
             w('md5 = %s' % toml_str(md5(mcontent)))
             w('path = %s' % toml_str(rel))
+            count_readable += write_readable(out_dir, paths, rel, mcontent, w)
             w('catalog = %s  # HRIP catalog record, 16 bytes'
               % toml_str(m.rec.hex(' ')))
             mslack = mdata[msize:]
@@ -265,15 +289,16 @@ def extract(image_path, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, MANIFEST), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
-    return count_files, sum(r in rules for r in paths.all())
+    return count_files, count_readable, sum(r in rules for r in paths.all())
 
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     image = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_IMAGE
     out = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_OUT
-    written, kept = extract(image, out)
-    print('extracted files: %d -> %s; built from sources: %d' % (written, out, kept))
+    written, readable, kept = extract(image, out)
+    print('extracted files: %d -> %s; readable texts: %d; built from sources: %d'
+          % (written, out, readable, kept))
 
 
 if __name__ == '__main__':
