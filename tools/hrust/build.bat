@@ -16,8 +16,7 @@ call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" >nul 2>nul
 :build
 if not exist obj mkdir obj
 cl /nologo /O2 /EHsc /W3 /MT /D_CRT_SECURE_NO_WARNINGS /Foobj\ /Fe:hrust.exe ^
-    src\main.cpp src\hrust203.cpp ^
-    src\optimal\compress.cpp src\optimal\progressReport.cpp
+    src\main.cpp src\hrust203.cpp src\dehrust203.cpp
 set ERR=%errorlevel%
 rmdir /s /q obj
 exit /b %ERR%

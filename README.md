@@ -17,7 +17,7 @@
 
 ## Сборка образа
 
-Нужны Windows и [Python](https://www.python.org/) 3.11 или новее, других зависимостей нет. Ассемблер (`tools/sjasmplus`) и упаковщик архивов (`tools/hrust`) лежат в репозитории готовыми.
+Нужны Windows и [Python](https://www.python.org/) 3.11 или новее, других зависимостей нет. Ассемблер (`tools/sjasmplus`) и упаковщик/распаковщик архивов (`tools/hrust`) лежат в репозитории готовыми.
 
 ```
 build.bat
@@ -65,7 +65,7 @@ tools/
   FORMATS.md           форматы TRD, HRIP, Hrust 2 и правила сборки
   scripts/             extract.py, build.py, trdos.py, hrip.py
   sjasmplus/           ассемблер Z80 sjasmplus 1.24.1
-  hrust/               упаковщик Hrust 2 (порт Hrust Library 2.03), исходники C++
+  hrust/               упаковщик и распаковщик Hrust 2 (порт Hrust Library 2.03), исходники C++
 ```
 
 Каждый BASIC-файл диска открывает папку `assets/`, следующие за ним файлы лежат в ней же. Порядок файлов на диске задаёт манифест, а не имена. Тексты на диске в кодировке CP866 с переводами строк CR, и git их не трогает (`.gitattributes`).
@@ -117,8 +117,7 @@ tools/
 В репозитории используются:
 
 - [sjasmplus](https://github.com/z00m128/sjasmplus) — BSD-3 (`tools/sjasmplus/LICENSE.md`);
-- Hrust Library 2.03 © Dmitry Pyankov (Hrumer) — порт упаковщика в `tools/hrust`;
-- Optimal Hrust © Eugene Larchenko — MIT (`tools/hrust/src/optimal/LICENSE`).
+- Hrust Library 2.03 © Dmitry Pyankov (Hrumer) — порт упаковщика и распаковщика в `tools/hrust`.
 
 ## Лицензия
 

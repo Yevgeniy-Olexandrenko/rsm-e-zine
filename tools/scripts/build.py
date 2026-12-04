@@ -6,8 +6,8 @@ The image goes to release/2026-rebuild/3BIT_01.TRD by default.
 
 1. A file with a [file.build] / [file.member.build] rule is built into
    build/<path>, the others are taken from assets/<path>.
-2. HRIP archives are built from their files: compression by
-   tools/hrust/hrust.exe, headers and catalog by tools/scripts/hrip.py.
+2. HRIP archives are built from their files (tools/scripts/hrip.py,
+   compression by tools/hrust/hrust.exe).
 3. The TRD image is built from the disk files (tools/scripts/trdos.py).
 
 Size and md5 of every file and archive are checked against the manifest.
@@ -33,7 +33,6 @@ ASSETS = os.path.join(ROOT, 'assets')
 BUILD = os.path.join(ROOT, 'build')
 MANIFEST = os.path.join(ASSETS, 'manifest.toml')
 SJASMPLUS = os.path.join(ROOT, 'tools', 'sjasmplus', 'sjasmplus.exe')
-HRUST = os.path.join(ROOT, 'tools', 'hrust', 'hrust.exe')
 ORIGINAL = os.path.join(ROOT, 'release', '2005-original', '3BIT_01.TRD')
 DEFAULT_IMAGE = os.path.join(ROOT, 'release', '2026-rebuild', '3BIT_01.TRD')
 
@@ -111,30 +110,11 @@ def check(entry, data, what):
                          % (what, len(data), digest, entry['size'], entry['md5']))
 
 
-def pack_hrust(data):
-    """Packs one block as HRiP does: (Hrust 2 stream, stored)."""
-    with tempfile.TemporaryDirectory(prefix='rsm-hrust-') as tmp:
-        src = os.path.join(tmp, 'in.bin')
-        dst = os.path.join(tmp, 'out.bin')
-        with open(src, 'wb') as f:
-            f.write(data)
-        proc = subprocess.run([HRUST, '-q', src, dst], capture_output=True)
-        if proc.returncode != 0:
-            log = (proc.stdout + proc.stderr).decode('cp866', 'replace').strip()
-            raise BuildError('hrust: %s' % log)
-        with open(dst, 'rb') as f:
-            stream = f.read()
-    # a packed stream is always shorter than the input, otherwise the block is stored
-    return stream, len(stream) == len(data)
-
-
 def build_hrip(entry, contents):
     """Builds an HRIP archive from its files and checks it against the manifest.
 
     Returns (archive, block count).
     """
-    if not os.path.isfile(HRUST):
-        raise BuildError('%s not found (build it: tools/hrust/build.bat)' % os.path.relpath(HRUST, ROOT))
     meta = entry['hrip']
     sources = []
     for m, data in zip(entry['member'], contents):
@@ -149,7 +129,7 @@ def build_hrip(entry, contents):
         raise BuildError('non-zero bytes after the catalog (tail_bytes) are not supported')
     gap = bytes.fromhex(meta['gap_bytes']) if 'gap_bytes' in meta else None
     try:
-        archive, blocks = hrip.build(sources, pack_hrust, gap)
+        archive, blocks = hrip.build(sources, hrip.pack, gap)
     except hrip.HripError as err:
         raise BuildError(str(err))
 

@@ -82,13 +82,11 @@
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\hrust203.cpp" />
-    <ClCompile Include="src\optimal\compress.cpp" />
-    <ClCompile Include="src\optimal\progressReport.cpp" />
+    <ClCompile Include="src\dehrust203.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\hrust203.h" />
-    <ClInclude Include="src\optimal\compress.h" />
-    <ClInclude Include="src\optimal\progressReport.h" />
+    <ClInclude Include="src\dehrust203.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />

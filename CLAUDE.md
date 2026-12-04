@@ -28,7 +28,7 @@
 - `tools/` — внутренняя документация (`FORMATS.md`), `scripts/` — скрипты (`trdos.py`, `hrip.py`, `extract.py`, `build.py`).
 - `build.bat` в корне (или `python tools/scripts/build.py`) собирает всё: файлы по правилам `[file.build]` (в `build/`, в git не хранится), архивы HRIP через `tools/hrust/hrust.exe` и образ `release/2026-rebuild/3BIT_01.TRD`.
 - `tools/sjasmplus/` — ассемблер sjasmplus 1.24.1 для Windows (`sjasmplus.exe`, лицензия BSD-3, документация в `docs/`). Им собираются исходники из `sources/restored/`.
-- `tools/hrust/` — упаковщик Hrust 2 `hrust.exe` (исходники C++ в `src/`, проект Visual Studio `hrust.sln` или `build.bat`). Режим `hrip` — точный порт Hrust Library 2.03, даёт блоки HRiP побайтно; `optimal` — Optimal Hrust 2.1 (MIT). В `docs/` — исходники Hrust Library 2.03 и формат HRiP.
+- `tools/hrust/` — упаковщик и распаковщик Hrust 2 `hrust.exe`, порт Hrust Library 2.03: пакует побайтно как HRiP, распаковкой пользуется `extract.py` (исходники C++ в `src/`, проект Visual Studio `hrust.sln` или `build.bat`). В `docs/` — исходники Hrust Library 2.03 и формат HRiP.
 - `release/` — оригинальный и пересобранный образы.
 
 ## Окружение

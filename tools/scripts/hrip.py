@@ -1,12 +1,19 @@
-"""Reading and building HRIP archives, unpacking Hrust 2 blocks.
+"""Reading and building HRIP archives.
 
-Reading is a port of OpenHrp / DeHrip / DeHrust from
-sources/found/DeHripV1.H (Dr.Lion/RSM). Building follows the HRiP 1.05
-archiver; compression is done by an external packer (tools/hrust/hrust.exe).
+Reading follows OpenHrp / DeHrip from sources/found/DeHripV1.H (Dr.Lion/RSM),
+building follows the HRiP 1.05 archiver. Hrust 2 packing and unpacking is
+done by tools/hrust/hrust.exe (a port of Hrust Library 2.03).
 The format is described in tools/FORMATS.md, section 3.
 """
 
+import os
+import subprocess
+import tempfile
+
 import trdos
+
+HRUST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     'hrust', 'hrust.exe')
 
 SECTOR = 256
 BLOCK_HEADER = 29
@@ -21,119 +28,28 @@ class HripError(Exception):
     pass
 
 
-class _Bits:
-    """Bit reader for a Hrust 2 stream: MSB first, flag bytes fetched on
-    demand, interleaved with whole bytes."""
-
-    def __init__(self, data, pos):
-        self.data = data
-        self.pos = pos
-        self.c = 0x80
-
-    def byte(self):
-        b = self.data[self.pos]
-        self.pos += 1
-        return b
-
-    def bit(self):
-        # SLA C; JR NZ,$+6; LD C,(HL); INC HL; RL C
-        carry = self.c >> 7
-        self.c = (self.c << 1) & 0xFF
-        if self.c == 0:
-            b = self.byte()
-            carry = b >> 7
-            self.c = ((b << 1) | 1) & 0xFF
-        return carry
-
-    def bits_until_carry(self, a):
-        """Shifts bits into A until a 1 comes out of A (RLA, JR NC)."""
-        while True:
-            carry = a >> 7
-            a = ((a << 1) | self.bit()) & 0xFF
-            if carry:
-                return a
+def run_hrust(args, data):
+    """Runs hrust.exe on data, returns its output."""
+    if not os.path.isfile(HRUST):
+        raise HripError('%s not found (build it: tools/hrust/build.bat)' % HRUST)
+    with tempfile.TemporaryDirectory(prefix='rsm-hrust-') as tmp:
+        src = os.path.join(tmp, 'in.bin')
+        dst = os.path.join(tmp, 'out.bin')
+        with open(src, 'wb') as f:
+            f.write(data)
+        proc = subprocess.run([HRUST, '-q'] + args + [src, dst], capture_output=True)
+        if proc.returncode != 0:
+            log = (proc.stdout + proc.stderr).decode('cp866', 'replace').strip()
+            raise HripError('hrust: %s' % log.replace(src, 'input'))
+        with open(dst, 'rb') as f:
+            return f.read()
 
 
-def dehrust2(packed, unpacked_len):
-    """Unpacks a Hrust 2 stream (block data without the 29-byte header).
-
-    The first 6 bytes of the stream are the last 6 bytes of the result.
-    """
-    tail = packed[:6]
-    src = _Bits(packed, 6)
-    out = bytearray()
-
-    def copy(offset, count):
-        pos = len(out) + offset
-        if pos < 0:
-            raise HripError('reference before the start of data')
-        for k in range(count):
-            out.append(out[pos + k])
-
-    out.append(src.byte())                        # DPC1: first byte is a literal
-    while True:
-        if src.bit():                             # DPC0A
-            out.append(src.byte())                # DPC1
-            continue
-        b = 1                                     # LD B,#01
-        while True:                               # DPC4
-            a = src.bits_until_carry(0x40)        # 2 bits
-            if a < 3:
-                a += b
-                break
-            b += 3
-            if b == 0x10:
-                a = b
-                break
-        if a == 4:                                # DPC5
-            if not src.bit():
-                n = src.bits_until_carry(0x10)    # 4 bits
-                count = (n + 6) * 2               # DPC5A2: literal run
-                for _ in range(count):
-                    out.append(src.byte())
-                continue
-            a = src.byte()
-            if a == 0:                            # DPC6: end of stream
-                break
-            if a < 0x10:
-                length = a << 8 | src.byte()
-                is_short = False
-            else:
-                length = a
-                is_short = None
-        else:
-            length = a if a < 4 else a - 1        # ADC A,#FF
-            is_short = None
-
-        # DPC8: offset form
-        if length == 1:                           # DPC9: offset -8..-1
-            lo = src.bits_until_carry(0x3F)
-            copy(lo - 256, 1)
-            continue
-        if length == 2 and is_short is None:      # DPC12: offset -256..-1
-            copy(src.byte() - 256, 2)
-            continue
-        if src.bit():                             # DPC12
-            copy(src.byte() - 256, length)
-            continue
-        a = src.bits_until_carry(0x7F)            # 2 bits -> B
-        b = a
-        a = 0xFF
-        while True:                               # DPC9B: high byte
-            a = (((a << 1) | src.bit()) - 1) & 0xFF
-            b = (b + 1) & 0xFF
-            if b == 0:
-                break
-        if a == 0xFF - 30:
-            a = src.byte()
-        hi = a
-        lo = src.byte()
-        copy(((hi << 8) | lo) - 0x10000, length)
-
-    out += tail
-    if len(out) != unpacked_len:
-        raise HripError('unpacked %d bytes, expected %d' % (len(out), unpacked_len))
-    return bytes(out)
+def pack(data):
+    """Packs one block as HRiP does: (Hrust 2 stream, stored)."""
+    stream = run_hrust([], data)
+    # a packed stream is always shorter than the input, otherwise the block is stored
+    return stream, len(stream) == len(data)
 
 
 class Block:
@@ -155,18 +71,13 @@ class Block:
     def end(self):
         return self.pos + BLOCK_HEADER + self.packed_len
 
-    def unpack(self):
-        if self.flags & FLAG_STORED:
-            if self.packed_len != self.unpacked_len:
-                raise HripError('stored block: lengths differ')
-            return bytes(self.packed)
-        return dehrust2(self.packed, self.unpacked_len)
 
 
 class Member:
     """File in an archive: catalog record + chain of blocks."""
 
     def __init__(self, archive, index, rec):
+        self.archive = archive
         self.index = index
         self.rec = rec
         self.name = rec[0:8].decode('cp866').rstrip(' ')
@@ -191,7 +102,9 @@ class Member:
             raise HripError('sector count in catalog and block differ: %r' % self.name)
 
     def unpack(self):
-        return b''.join(b.unpack() for b in self.blocks)
+        """Unpacks the block chain; hrust.exe checks lengths and CRC16."""
+        chain = self.archive.data[self.blocks[0].pos:self.blocks[-1].end]
+        return run_hrust(['-d', '-f', 'block'], chain)
 
 
 class Archive:
