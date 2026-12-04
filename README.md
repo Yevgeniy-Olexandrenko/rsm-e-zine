@@ -64,12 +64,11 @@ assets/                файлы, извлечённые с дисков, бе�
     gsayem10.hrp/ PT3x0A.hrp/
                        архивы софта
   2004-demo/           демо-версия: 3BITdemo/, test.hrp/ и manifest.toml
+  unpublished/         статьи, не вошедшие в номер (Text Maker + читаемые копии)
 sources/
   found/               уцелевшие исходники оболочки (2004)
   restored/            восстановленные исходники, из них собираются оболочка и плеер PT3
   bonus/               другие исходники с рабочего диска: плеер PT3, Hrust, CRC16, ранние версии листалки и мыши
-extras/
-  articles/            статьи, не вошедшие в номер
 tools/
   FORMATS.md           форматы TRD, HRIP, Hrust 2 и правила сборки
   scripts/             extract.py, build.py, trdos.py, hrip.py

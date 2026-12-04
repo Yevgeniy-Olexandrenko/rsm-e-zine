@@ -25,7 +25,7 @@
 - Внутри папки образа: `<BASIC-файл>/` — BASIC-файл и все файлы после него до следующего BASIC, кроме архивов; HRIP-архивы не относятся ни к какому BASIC и распакованы в папки верхнего уровня `<имя>.hrp/`. Содержимое `3bitdata.hrp` и `test.hrp` разложено по `music/`, `screen/`, `text/`, `code/`.
 - `sources/found/` — уцелевшие исходники оболочки (Alasm → текст UTF-8).
 - `sources/bonus/` — прочие исходники Alasm с рабочего диска `E_ZINE.TRD` (UTF-8), в сборку не входят.
-- `extras/articles/` — статьи Text Maker, не вошедшие в номер (сырые `.C`/`.$` + читаемые `.utf8.txt`).
+- `assets/unpublished/` — статьи Text Maker, не вошедшие в номер (сырые `.C`/`.$` + читаемые `.utf8.txt`); к образам не относится, в сборку не входит.
 - `sources/restored/` — восстановленные исходники (UTF-8, CRLF), расширение `.H`. `3BIT_01.H` собирает файл `3BIT #01.B` целиком (загрузчик + `mMAIN!.H`). `PT3x0A.H` собирает `PT3Play!.C` из `3bitdata.hrp` (плеер + модуль `dark.m`, вырезанный из оригинала). Ассемблер выводит строки побайтно, поэтому сборка перекодирует их в CP866 во временную папку. В репозитории файлы остаются в UTF-8.
 - `tools/` — внутренняя документация (`FORMATS.md`), `scripts/` — скрипты (`trdos.py`, `hrip.py`, `extract.py`, `build.py`).
 - `build.bat` в корне (или `python tools/scripts/build.py`) собирает всё: файлы по правилам `[file.build]` (в `build/<папка образа>/`, в git не хранится), архивы HRIP через `tools/hrust/hrust.exe` и образы `release/2026-rebuild/3BIT_01.TRD` и `release/2004-demo/3BIT_DEMO.TRD` (цели `3bit01`, `demo`).

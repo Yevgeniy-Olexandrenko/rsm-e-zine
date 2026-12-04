@@ -1,8 +1,6 @@
 # ZX Spectrum files: git must not touch line endings or encoding.
 assets/** -text
 release/** -text
-extras/**/*.C -text
-extras/**/*.$ -text
 sources/restored/*.m -text
 tools/textmaker/help.txt -text
 tools/textmaker/help.spr -text
