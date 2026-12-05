@@ -13,7 +13,11 @@ Layout (see tools/FORMATS.md, section 6):
   * files of some archives are sorted into subfolders by extension
     (ARCHIVE_SUBFOLDERS);
   * next to each text (.txt) a cleaned copy for reading on PC is written
-    (name.utf8.txt, see textmaker.py); the manifest names it in "readable".
+    (name.utf8.txt, see textmaker.py); the manifest names it in "readable";
+  * next to each file that looks like a screen (6912 or 6913 bytes) its
+    picture is written: name + ".png", scaled by PICTURE_SCALE, with the
+    screen inside, so png2scr.py converts it back (zxscreen.py); the
+    manifest names it in "picture".
 
 Files listed in the old manifest are deleted first. Build rules
 ([file.build], [file.member.build]) of the old manifest are kept, and
@@ -28,6 +32,7 @@ import tomllib
 import hrip
 import textmaker
 import trdos
+import zxscreen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_IMAGE = os.path.join(ROOT, 'release', '2005-release', '3BIT_01.TRD')
@@ -45,6 +50,9 @@ _MAGAZINE_DATA = {
 }
 READABLE_EXT = 'txt'            # texts that get a readable copy
 READABLE_SUFFIX = textmaker.READABLE_SUFFIX
+PICTURE_SIZES = (zxscreen.SCREEN, zxscreen.SCREEN_BORDER)   # 6144 is not taken: FntNabor.C
+PICTURE_SUFFIX = '.png'
+PICTURE_SCALE = 3               # 768 x 576
 
 ARCHIVE_SUBFOLDERS = {
     '3bitdata': _MAGAZINE_DATA,     # 3BIT_01.TRD
@@ -128,6 +136,20 @@ def write_readable(out_dir, paths, rel, content, w):
     return 1
 
 
+def write_picture(out_dir, paths, rel, content, w):
+    """Writes the PNG of a screen next to it, adds "picture" to the manifest."""
+    if len(content) not in PICTURE_SIZES:
+        return 0
+    folder, _, name = rel.rpartition('/')
+    picture = paths.take(folder, name + PICTURE_SUFFIX)
+    border = content[zxscreen.SCREEN] if len(content) == zxscreen.SCREEN_BORDER else 0
+    write_file(out_dir, picture, zxscreen.to_png(content[:zxscreen.SCREEN], PICTURE_SCALE,
+                                                 border_colour=border, length=len(content)))
+    w('picture = %s  # PNG of the screen (png2scr.py converts it back), not used by the build'
+      % toml_str(picture))
+    return 1
+
+
 def write_rule(w, table, rule):
     w('')
     w('[%s]' % table)
@@ -154,7 +176,7 @@ def clean_previous(out_dir):
                 continue
             if 'build' in item:
                 rules[item['path']] = item['build']
-            for rel in (item['path'], item.get('readable')):
+            for rel in (item['path'], item.get('readable'), item.get('picture')):
                 if not rel:
                     continue
                 full = os.path.join(out_dir, *rel.split('/'))
@@ -171,7 +193,7 @@ def clean_previous(out_dir):
 
 
 def extract(image_path, out_dir):
-    """Returns (files written, readable copies written, build rules kept)."""
+    """Returns (files written, readable copies, pictures, build rules kept)."""
     rules = clean_previous(out_dir)
     img = trdos.Image.load(image_path)
     paths = Paths()
@@ -192,6 +214,7 @@ def extract(image_path, out_dir):
     folder = ''
     count_files = 0
     count_readable = 0
+    count_pictures = 0
     for group in img.logical_files():
         first = group[0]
         content = img.content(group)
@@ -219,6 +242,7 @@ def extract(image_path, out_dir):
             rel = paths.take(folder, name)
             w('path = %s' % toml_str(rel))
             count_readable += write_readable(out_dir, paths, rel, content, w)
+            count_pictures += write_picture(out_dir, paths, rel, content, w)
             if rel in rules:
                 write_rule(w, 'file.build', rules[rel])
             else:
@@ -272,6 +296,7 @@ def extract(image_path, out_dir):
             w('md5 = %s' % toml_str(md5(mcontent)))
             w('path = %s' % toml_str(rel))
             count_readable += write_readable(out_dir, paths, rel, mcontent, w)
+            count_pictures += write_picture(out_dir, paths, rel, mcontent, w)
             w('catalog = %s  # HRIP catalog record, 16 bytes'
               % toml_str(m.rec.hex(' ')))
             mslack = mdata[msize:]
@@ -289,16 +314,16 @@ def extract(image_path, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, MANIFEST), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
-    return count_files, count_readable, sum(r in rules for r in paths.all())
+    return count_files, count_readable, count_pictures, sum(r in rules for r in paths.all())
 
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     image = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_IMAGE
     out = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_OUT
-    written, readable, kept = extract(image, out)
-    print('extracted files: %d -> %s; readable texts: %d; built from sources: %d'
-          % (written, out, readable, kept))
+    written, readable, pictures, kept = extract(image, out)
+    print('extracted files: %d -> %s; readable texts: %d; pictures: %d; built from sources: %d'
+          % (written, out, readable, pictures, kept))
 
 
 if __name__ == '__main__':

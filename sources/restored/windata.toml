@@ -1,0 +1,223 @@
+# Меню оболочки «3BiT» №01: таблица статей и окна-меню.
+#
+# При сборке tools/scripts/windata.py пишет из этого файла mWinData.H
+# (его включает mMAIN!.H). Данные восстановлены по коду с диска «3BiT» №01
+# (2005); версия 2004 года — sources/found/mWinData.H.
+# Формат окна, объекта и таблицы статей, ограничения — tools/FORMATS.md,
+# раздел 4.4. Порядок записей и окон задаёт размещение в памяти: менять его
+# можно, но тогда оболочка перестанет совпадать с оригиналом.
+
+archive = "3bitdata"      # архив данных (HrpName в mMAIN!.H): в нём должны быть тексты
+
+# Таблица TxtDATA, в порядке записей.
+# id    — байт, по которому ReadTXT ищет статью (CPIR по всей таблице): он не
+#         должен встречаться в таблице раньше своей записи. Поэтому после 31
+#         идут #B0…: байты #20 и выше уже есть в именах и заголовках, а
+#         псевдографики в них нет. #00 и #FF запрещены.
+# file  — имя файлов статьи в архиве (до 8 символов): текст «t», спрайты «s».
+# title — заголовок листалки, до 20 символов.
+articles = [
+  { id = 1,    file = "intervu0", title = "Desalex/XPJ" },
+  { id = 2,    file = "xzone0",   title = "Халява FOREVER!!!" },
+  { id = 3,    file = "sisadmin", title = "Сисадминов день" },
+  { id = 4,    file = "design",   title = "Дизайн исходников" },
+  { id = 5,    file = "printsym", title = "Print symbols..." },
+  { id = 6,    file = "anekdot",  title = "Анекдотики :)" },
+  { id = 7,    file = "pt_play",  title = "Могучий коротышка" },
+  { id = 8,    file = "car",      title = "Машина" },
+  { id = 9,    file = "konkurs",  title = "Конкурс от P7S" },
+  { id = 10,   file = "dune",     title = "Dune на Speccy" },
+  { id = 11,   file = "intervu1", title = "Asman" },
+  { id = 12,   file = "random",   title = "Random/CC'04" },
+  { id = 13,   file = "arhivar",  title = "Последняя авантюра" },
+  { id = 14,   file = "wolf",     title = "Wolfenstein 2004" },
+  { id = 15,   file = "pcnews",   title = "Новости PC мира" },
+  { id = 16,   file = "spextrem", title = "Украинское Party" },
+  { id = 17,   file = "icoder",   title = "Совершенство кодинга" },
+  { id = 18,   file = "gasman",   title = "Gasman/CC'04" },
+  { id = 19,   file = "viznut",   title = "Viznut/CC'04" },
+  { id = 20,   file = "gsayemul", title = "Новая роль GS" },
+  { id = 21,   file = "mnenie",   title = "Есть мнение" },
+  { id = 22,   file = "coding",   title = "Кодинг..." },
+  { id = 23,   file = "rabstol",  title = "Конвертер графики" },
+  { id = 24,   file = "hardware", title = "Опять CMOS часы" },
+  { id = 25,   file = "otredakt", title = "От нас, любимых" },
+  { id = 26,   file = "axor41",   title = "Контроллеры В.Н.И." },
+  { id = 27,   file = "reklama",  title = "Реклама" },
+  { id = 28,   file = "credits",  title = "Авторы проэкта" },
+  { id = 29,   file = "gamemak1", title = "Игроделье" },
+  { id = 30,   file = "starosti", title = "Старости" },
+  { id = 31,   file = "mail",     title = "Финальная переписка" },
+  { id = 0xB0, file = "ptfinder", title = "PT 3.x Mod Finder" },
+  { id = 0xB1, file = "gsprog",   title = "Программирование GS" },
+  { id = 0xB2, file = "news",     title = "Speccy новости" },
+]
+
+# Цвета пунктов меню, общие для всех окон.
+[style]
+text_attr = 0b00000111    # цвет текста пунктов
+read_attr = 0b01000111    # подсветка под стрелкой: пункт со статьёй
+open_attr = 0b11000111    # подсветка под стрелкой: пункт, открывающий окно (мигает)
+
+# Окна в порядке размещения в памяти; первое — корневое «Содержание» (MainWIN).
+# label     — префикс меток (MainWIN, MainOBJ…), у корневого окна — Main.
+# x, y      — левый верхний угол в знакоместах. Высота окна = число пунктов + 2
+#             (рамка), над ним заголовок высотой 2 строки. Пункт — одна строка
+#             шириной width - 2.
+# head_attr, body_attr — цвет заголовка и рабочей области.
+# title     — заголовок окна; title_tab — отступ заголовка в знакоместах
+#             (без него заголовок печатается с левого края).
+# opens     — окна, которые открываются отсюда; их порядок задаёт номера
+#             обработчиков 2, 3… (1 — всегда ReadTXT).
+# items     — пункты: read = статья (file из articles), open = окно (label).
+
+[[window]]
+label = "Main"
+x = 2                     # при старте заменяется случайным 1..16 (StartEZ)
+y = 4
+width = 14
+head_attr = 0b01000110
+body_attr = 0b01000001
+title = "Содержание"
+title_tab = 1
+opens = ["Razn", "COD", "Umor", "Game", "Stol", "Hard", "Reda"]
+items = [
+  { text = "От редакции", open = "Reda" },
+  { text = "Speccy News", read = "news" },
+  { text = "Программинг", open = "COD" },
+  { text = "Hacker Zone", read = "xzone0" },
+  { text = "Перспектива", read = "dune" },
+  { text = "Есть мнение", read = "mnenie" },
+  { text = "Work Table",  open = "Stol" },
+  { text = "Игромания",   open = "Game" },
+  { text = "Железячки",   open = "Hard" },
+  { text = "Веселуха",    open = "Umor" },
+  { text = "Иной мир",    read = "pcnews" },
+  { text = "Разное",      open = "Razn" },
+]
+
+[[window]]
+label = "Reda"
+x = 11
+y = 4
+width = 13
+head_attr = 0b01000011
+body_attr = 0b00000100
+title = "От редакции"     # без отступа: так на диске
+items = [
+  { text = "От редакции", read = "otredakt" },
+  { text = "Накануне",    read = "mail" },
+  { text = "Credits",     read = "credits" },
+]
+
+[[window]]
+label = "Hard"
+x = 10
+y = 12
+width = 18
+head_attr = 0b01000101
+body_attr = 0b01000011
+title = "Железяки"
+title_tab = 4
+items = [
+  { text = "Заметки про часы", read = "hardware" },
+  { text = "ZX-Контроллеры",   read = "axor41" },
+]
+
+[[window]]
+label = "Stol"
+x = 4
+y = 10
+width = 24
+head_attr = 0b01000001
+body_attr = 0b00000010
+title = "Рабочий стол"
+title_tab = 5
+items = [
+  { text = "Pro Tracker 3.x Finder", read = "ptfinder" },
+  { text = "General Sound AY Emul",  read = "gsayemul" },
+  { text = "JPEG/GIF laboratory",    read = "rabstol" },
+]
+
+[[window]]
+label = "Game"
+x = 8
+y = 11
+width = 13
+head_attr = 0b01000101
+body_attr = 0b01000100
+title = "Игромания"
+title_tab = 1
+items = [
+  { text = "Архивариус", read = "arhivar" },
+  { text = "WOLF 2004",  read = "wolf" },
+]
+
+[[window]]
+label = "Razn"
+x = 3
+y = 15
+width = 16
+head_attr = 0b01000011
+body_attr = 0b00000110
+title = "Разное"
+title_tab = 4
+opens = ["Inte"]
+items = [
+  { text = "Конкурс от P7S", read = "konkurs" },
+  { text = "SpeXtream'04",   read = "spextrem" },
+  { text = "Интервью",       open = "Inte" },
+  { text = "Старости",       read = "starosti" },
+  { text = "Реклама",        read = "reklama" },
+]
+
+[[window]]
+label = "Inte"
+x = 7
+y = 13
+width = 14
+head_attr = 0b01000110
+body_attr = 0b01000101
+title = "Интервью"
+title_tab = 2
+items = [
+  { text = "Random/CC'04", read = "random" },
+  { text = "Viznut/CC'04", read = "viznut" },
+  { text = "Gasman/CC'04", read = "gasman" },
+  { text = "Desalex/XPJ",  read = "intervu0" },
+  { text = "Asman",        read = "intervu1" },
+]
+
+[[window]]
+label = "COD"
+x = 3
+y = 6
+width = 20
+head_attr = 0b01000100
+body_attr = 0b01000110
+title = "Программирование"
+title_tab = 1
+items = [
+  { text = "Могучий коротышка", read = "pt_play" },
+  { text = "Дизайн исходников", read = "design" },
+  { text = "Печатаем символы",  read = "printsym" },
+  { text = "Истинный кодер",    read = "icoder" },
+  { text = "Сборник кодов",     read = "coding" },
+  { text = "Game Making",       read = "gamemak1" },
+  { text = "GS Coding",         read = "gsprog" },
+]
+
+[[window]]
+label = "Umor"
+x = 5
+y = 11
+width = 16
+head_attr = 0b01000110
+body_attr = 0b01000101
+title = "Веселуха:)"
+title_tab = 2
+items = [
+  { text = "Тридцатое июля", read = "sisadmin" },
+  { text = "Анекдоты",       read = "anekdot" },
+  { text = "Машина",         read = "car" },
+]

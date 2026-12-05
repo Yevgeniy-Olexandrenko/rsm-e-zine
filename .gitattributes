@@ -1,8 +1,35 @@
-# ZX Spectrum files: git must not touch line endings or encoding.
+# Line endings and binary files are set here, whatever core.autocrlf is on
+# the machine: git converts only what these rules allow.
+# -text: stored and checked out byte for byte, never converted.
+
+# Text by default: LF in the repository and in the working tree.
+* text=auto eol=lf
+
+# Disk data: bytes as on the disks (CP866 texts with CR, binaries) and the
+# readable copies and pictures extract.py writes next to them.
 assets/** -text
 release/** -text
-sources/restored/*.m -text
+# Manifests: written by extract.py with LF.
+assets/*/manifest.toml text eol=lf
+
+# Sources: Alasm texts (UTF-8, CRLF), windata.toml (CRLF), binary blocks.
+sources/** -text
+
+# Text Maker help: original and sprites as taken from the disk.
 tools/textmaker/help.txt -text
 tools/textmaker/help.spr -text
-assets/*/manifest.toml text eol=lf
+# Its readable copy: CRLF, as textmaker.py writes it.
+tools/textmaker/help.utf8.txt text eol=crlf
+
+# Hrust Library documents as converted from the HRiP distribution (CRLF).
+tools/hrust/docs/** -text
+
+# Windows: batch files need CRLF; Visual Studio files are kept as they are (CRLF).
 *.bat text eol=crlf
+*.sln -text
+*.vcxproj -text
+
+# Binaries.
+*.exe binary
+*.png binary
+*.gif binary
