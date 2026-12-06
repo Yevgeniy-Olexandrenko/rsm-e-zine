@@ -182,7 +182,8 @@ def write_page(out_dir, paths, rel, content, article, w):
     manifest. article: sprites, font, title and source line of the page."""
     folder, _, name = rel.rpartition('/')
     page = paths.take(folder, name.rpartition('.')[0] + PAGE_SUFFIX)
-    write_file(out_dir, page, textmaker.to_html(content, **article))
+    home = textmaker.home_url(os.path.join(out_dir, *page.split('/')))
+    write_file(out_dir, page, textmaker.to_html(content, home=home, **article))
     w('html = %s  # article page for viewing, not used by the build' % toml_str(page))
     return page
 

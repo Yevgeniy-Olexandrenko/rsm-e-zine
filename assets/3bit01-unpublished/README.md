@@ -6,7 +6,6 @@
 
 ```
 python tools/scripts/textmaker.py assets/3bit01-unpublished/CONVERT.C assets/3bit01-unpublished/im3.C assets/3bit01-unpublished/512.C
-python tools/scripts/textmaker.py assets/3bit01-unpublished/coding.C --sprites assets/2005-release/3bitdata.hrp/text/coding.spr
 ```
 
 | Файл | TR-DOS | Спрайты | Содержание |
@@ -14,6 +13,3 @@ python tools/scripts/textmaker.py assets/3bit01-unpublished/coding.C --sprites a
 | `CONVERT.C` | `CONVERT.C`, START `#813D`, 8620 байт | `CONVERT.$` (5 спрайтов) | (C) PIcon. Как перевести картинку с PC на ZX Spectrum с помощью Photoshop |
 | `im3.C` | `im3.C`, START `#813D`, 3730 байт | — | «Перехват прерываний 1-го рода», Dr.Lion/RSM, 19.02.2000 |
 | `512.C` | `512.C`, START `#813D`, 3947 байт | — | (C) V.M.G., Харьков. Доработка: графический режим 512×192 точек, со схемой |
-| `coding.C` | `coding.C`, START `#813D`, 5292 байта | `coding.spr` из номера | «Рисование окна с рамкой в цвете», (c) Иван Рощин, Cooper/RSM/P7S. Ранняя версия первой части `coding.txt` из №01 |
-
-У `coding.C` на диске есть файл спрайтов `CODING.$`. Он побайтно совпадает с `assets/2005-release/3bitdata.hrp/text/coding.spr`, поэтому отдельно не хранится.

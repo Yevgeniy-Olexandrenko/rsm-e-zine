@@ -44,6 +44,8 @@ BUTTONS = os.path.join(ROOT, 'sources', 'restored', 'Buttons.C')
 BUTTONS_SIZE = 6 * 32
 STATUS = os.path.join(ROOT, 'sources', 'restored', '4bitspr1.C')
 STATUS_SIZE = 8 * 32 + 32
+FRAME = os.path.join(ROOT, 'sources', 'restored', 'menu2.C')    # frame of the windows
+FRAME_SIZE = 4 * 72 + 4 * 8
 # Ticker of the bottom line (in the magazine: music and the keys of the shell).
 TICKER = ('%(title)s. %(source)s. Листание: колесо мыши, курсорные клавиши, '
           'PgUp/PgDn, кнопки вверху. C - цвет текста, +/- - масштаб.   ')
@@ -53,6 +55,8 @@ INDEX_NAME = 'index.html'
 PAGE_GENERATOR = '<meta name="generator" content="tools/scripts/textmaker.py">'
 INDEX_GENERATOR = 'tools/scripts/textmaker.py index'
 INDEX_ATTR = 0x46     # menu title: bright yellow, as the title of the window "Содержание"
+# Main page of the site: the exit button of an article leads there.
+HOME_PAGE = os.path.join(ROOT, 'index.html')
 SPRITE_EXTENSIONS = ('.spr', '.$', '.$pr')
 EXTRA_EXTENSIONS = ('.add',)
 
@@ -212,14 +216,17 @@ def _charmap_js():
     return json.dumps(CHARMAP).replace('<', '\\u003c')
 
 
-def to_html(text, sprites=b'', font=None, title='', source='', extra=b''):
+def to_html(text, sprites=b'', font=None, title='', source='', extra=b'', home=''):
     """The page of an article: UTF-8 bytes of an HTML file.
 
     text, sprites, font, extra — bytes of the files (font: 6144 bytes,
     FntNabor.C; extra: the additional text); title — the title of the viewer
     (TxtDATA), its bar shows up to 20 characters; source — a line about the
     files for the ticker of the bottom line. The buttons and the bottom line
-    of the viewer are taken from sources/restored (Buttons.C, 4bitspr1.C).
+    of the viewer and the frame of its menu are taken from sources/restored
+    (Buttons.C, 4bitspr1.C, menu2.C).
+    home — URL of the main page of the site relative to the page (home_url),
+    for the exit button; empty — the button does nothing.
     """
     font = _read(DEFAULT_FONT, FONT_SIZE) if font is None else font
     if len(font) != FONT_SIZE:
@@ -236,6 +243,7 @@ def to_html(text, sprites=b'', font=None, title='', source='', extra=b''):
     ticker = TICKER % {'title': title, 'source': source}
     return _fill(TEMPLATE, {
         'TITLE': html.escape(title),
+        'HOME': html.escape(home),
         'HEIGHT': str(8 * len(rows)),
         'LINES': '\n'.join(rows),
         'TICKER': html.escape(ticker),
@@ -243,8 +251,19 @@ def to_html(text, sprites=b'', font=None, title='', source='', extra=b''):
         'SPRITES': _b64(sprites),
         'BUTTONS': _b64(_read(BUTTONS, BUTTONS_SIZE)),
         'STATUS': _b64(_read(STATUS, STATUS_SIZE)),
+        'FRAME': _b64(_read(FRAME, FRAME_SIZE)),
         'CHARMAP': _charmap_js(),
     })
+
+
+def home_url(page_path):
+    """URL of the main page of the site (index.html in the root of the
+    repository) relative to a page; '' if they are on different drives."""
+    try:
+        rel = os.path.relpath(HOME_PAGE, os.path.dirname(os.path.abspath(page_path)))
+    except ValueError:
+        return ''
+    return rel.replace(os.sep, '/')
 
 
 # ------ Index of a folder ------
@@ -417,7 +436,7 @@ def main():
         title = args.title or os.path.splitext(os.path.basename(path))[0]
         out = args.output or page_name(path)
         page = to_html(read(path), read(spr_path) if spr_path else b'', font, title, source,
-                       read(extra_path) if extra_path else b'')
+                       read(extra_path) if extra_path else b'', home_url(out))
         with open(out, 'wb') as f:
             f.write(page)
         print('%s -> %s' % (source, out))
