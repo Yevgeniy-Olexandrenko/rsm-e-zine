@@ -1,6 +1,6 @@
 # 3BIT #01: found footage
 
-![Заставка журнала «3BiT» №01: логотип 3BIT MAGAZINE, (C) 2004 by P7S](assets/2005-release/boot/!screen!.%23.png)
+![Заставка журнала «3BiT» №01: логотип 3BIT MAGAZINE, (C) 2004 by P7S](assets/logo.png)
 
 Восстановление электронного журнала **«3BiT» №01** для ZX Spectrum, выпущенного группой **Real Soft Makers (RSM)** в начале 2005 года.
 
@@ -63,6 +63,7 @@ release/
   2026-rebuild/        образ, собранный build.bat
   2004-demo/           демо-версия журнала 3BIT_DEMO.TRD (2004), готовый образ
 assets/
+  logo.png             заставка журнала для README и сайта (копия boot/!screen!.#.png)
   2005-release/        файлы журнала, извлечённые с диска без изменений
     manifest.toml      порядок файлов, атрибуты TR-DOS, md5, параметры архивов
     boot/              загрузчик, заставка и музыка
