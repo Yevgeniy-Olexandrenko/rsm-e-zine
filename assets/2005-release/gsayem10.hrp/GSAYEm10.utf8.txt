@@ -1,0 +1,624 @@
+;$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;$                                                             $
+;$  Эмулатор AY на апаратуте GENERAL SOUND (загрузка и запуск) $
+;$                                                             $
+;$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;Редактирование:14.09.2004-28.09.2004 версия 1.0
+        ORG  #8000
+GS_Comm EQU  #BB
+GS_Data EQU  #B3
+EmGSAdr EQU  #8000              ;Адрес кода эмулятора в GS
+EmFDAdr EQU  #C000
+EmFDPag EQU  #02                ;May be #03,#04 for GS128K
+
+Emul_AY LD   HL,#4000           ;Начало инсталляции
+        LD   DE,#4001
+        LD   BC,6144
+        LD   (HL),L
+        LDIR 
+        XOR  A
+        OUT  (#FE),A
+        LD   BC,767
+        LD   (HL),#46
+        LDIR 
+        LD   HL,Messag0
+        CALL PriMess
+
+        LD   HL,EmZXAdr         ;Адрес кода эмулятора в ZX
+        LD   BC,EmZXLen         ;Длина кода эмулятора
+        LD   DE,EmGSAdr
+        LD   A,#F4              ;Полный перезапуск GS
+        CALL SendCom
+        LD   A,EmFDPag          ;Подключение банка памяти
+        CALL SetData
+        LD   A,#12
+        CALL SendCom
+        PUSH DE
+        CALL Move2GS            ;Загрузка в GS кода эмулятора
+        LD   HL,EmFData
+        LD   DE,EmFDAdr
+        LD   BC,#4000
+        CALL Move2GS
+        POP  DE
+        LD   A,E                ;Запуск программы эмулятора
+        CALL SetData
+        LD   A,#13
+        CALL SendCom
+        LD   A,D
+        CALL OutData
+
+        LD   HL,Messag1         ;Конец имсталляции
+        CALL PriMess
+        LD   B,100
+WaitRes EI 
+        HALT 
+        DJNZ WaitRes
+        LD   HL,0
+        PUSH HL
+        JP   #3D2F
+
+;------ Подпрограммы обращения к GS (до запуска эмулятора) -----
+SendCom OUT  (GS_Comm),A        ;послать команду
+WaitCom IN   A,(GS_Comm)
+        RRCA 
+        JR   C,WaitCom
+        RET 
+SetData OUT  (GS_Data),A        ;установить начальные данные
+        RET 
+OutData OUT (GS_Data),A         ;послать данные
+WaitDat IN   A,(GS_Comm)
+        RLCA 
+        JR   C,WaitDat
+        RET 
+Move2GS LD   A,E                ;Загрузка блока данных в GS
+        CALL SetData
+        LD   A,#18
+        CALL SendCom
+        LD   A,D
+        CALL OutData
+Transp  LD   A,(HL)
+        CALL SetData
+        LD   A,#19
+        CALL SendCom
+        LD   A,#1B
+        CALL SendCom
+        INC  HL
+        DEC  BC
+        LD   A,B
+        OR   C
+        JR   NZ,Transp
+        RET 
+
+;------ Подпрограмма вывода сообщения ------
+PriMess LD   DE,#4800
+PriMesL LD   A,(HL)
+        INC  HL
+        AND  A
+        RET  Z
+        CP   32
+        JR   NC,PriMSym
+        LD   E,A
+        JR   PriMesL
+PriMSym PUSH HL
+        LD   BC,#3C00
+        LD   L,A
+        LD   H,C
+        ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,BC
+        LD   C,D
+        LD   B,8
+PriSymL LD   A,(HL)
+        RLCA 
+        AND  #F0
+        OR   (HL)
+        LD   (DE),A
+        INC  HL
+        INC  D
+        DJNZ PriSymL
+        LD   D,C
+        INC  E
+        POP  HL
+        JR   PriMesL
+
+Messag0 DB   10,"Please wait!",0
+Messag1 DB   05,"GSAYEm v1.0 Installed!",0
+
+;$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+;$                                                             $
+;$     Эмулятор AY на апаратуте GENERAL SOUND (внутри GS)      $
+;$                                                             $
+;$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+EmZXAdr DISP EmGSAdr
+        DI 
+        LD   SP,#6000
+        LD   HL,GS_INT          ;Установка собственного обработ-
+        LD   A,#C3              ;чика прерываний
+        LD   (#4040),A
+        LD   (#4041),HL
+        LD   A,#17              ;Вектор из ROM GS
+        LD   I,A
+        IM   2
+        LD   A,#0F
+        CALL VOL_Set
+        LD   A,#02              ;Шкала громкости поумолчанию
+        CALL VOL_Sel
+ResetAY LD   HL,#0026           ;Отключение генерации звука
+        LD   (XAEnFla),HL
+        LD   (XBEnFla),HL
+        LD   (XCEnFla),HL
+        LD   A,H
+        LD   (XMixVal+1),A
+        EXX 
+        LD   C,A
+        LD   B,A
+        EXX 
+        LD   A,0
+AYYMfm0 EQU  $-1
+        LD   (XE_Form+1),A
+        LD   DE,EmFDAdr         ;Вспомагательные константы
+        EI 
+;------ Главный цикл обработки значений регистров AY ------
+AY_LOOP CALL AY_WAIT            ;Ожидание поступления данных ZX
+        JR   NC,XA_SetA
+AY_NEWD IN   A,(#01)            ;Преобразование новых данных ZX
+        CP   #10                ;и помещение их в буфер быстро-
+        JP   NC,ResetAY         ;го обновления параметров гене-
+        ADD  A,A                ;рации звука
+        LD   L,A
+        LD   H,'RegPTab
+        LD   A,(HL)
+        INC  L
+        LD   H,(HL)
+        LD   L,A                ;HL-адрес процедуры регистра
+        IN   A,(#02)            ;Данные, записаные в регистр
+        JP   (HL)               ;Перенастроить эмулятор
+
+XA_SetA LD   HL,#0              ;Обновление параметров генерации
+        LD   (A_SetA+1),HL
+XA_SetB LD   A,#00
+        LD   (A_SetB+1),A
+XB_SetA LD   HL,#0
+        LD   (B_SetA+1),HL
+XB_SetB LD   A,#00
+        LD   (B_SetB+1),A
+XC_SetA LD   HL,#0
+        LD   (C_SetA+1),HL
+XC_SetB LD   A,#00
+        LD   (C_SetB+1),A
+XN_SetA LD   HL,#0
+        LD   (N_SetA+1),HL
+XN_SetB LD   A,#00
+        LD   (N_SetB+1),A
+XMixVal LD   A,#00
+        LD   (MixVal+1),A
+        LD   HL,#0
+XAEnFla EQU  $-#02
+        LD   (AEnFlag),HL
+        LD   HL,#0
+XBEnFla EQU  $-#02
+        LD   (BEnFlag),HL
+        LD   HL,#0
+XCEnFla EQU  $-#02
+        LD   (CEnFlag),HL
+XE_SetA LD   HL,#0
+        LD   (E_SetA+1),HL
+XE_SetB LD   A,#00
+        LD   (E_SetB+1),A
+XE_Form LD   A,#00
+        AND  A
+        JR   Z,AY_MUTE
+        LD   HX,A
+        XOR  A
+        LD   LX,A
+        LD   (XE_Form+1),A
+AY_MUTE LD   C,4
+Mute_AY CALL AY_WAIT
+        JR   C,AY_NEWD
+        DEC  C
+        JR   NZ,Mute_AY
+        JP   ResetAY
+
+AY_WAIT LD   B,0
+Wait_AY IN   A,(#04)
+        RLCA 
+        RET  C
+        DJNZ Wait_AY
+        RET 
+
+;------ Настройка тона каналов A,B,C ------
+Set_R00 LD   (R00_Sav),A
+        JP   AY_LOOP
+Set_R01 AND  #0F
+        LD   H,A
+        LD   L,0
+R00_Sav EQU  $-1
+        ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,DE
+        LD   C,(HL)
+        INC  L
+        LD   B,(HL)
+        INC  L
+        LD   A,(HL)
+        LD   (XA_SetA+1),BC
+        LD   (XA_SetB+1),A
+        JP   AY_LOOP
+Set_R02 LD   (R02_Sav),A
+        JP   AY_LOOP
+Set_R03 AND  #0F
+        LD   H,A
+        LD   L,0
+R02_Sav EQU  $-1
+        ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,DE
+        LD   C,(HL)
+        INC  L
+        LD   B,(HL)
+        INC  L
+        LD   A,(HL)
+        LD   (XB_SetA+1),BC
+        LD   (XB_SetB+1),A
+        JP   AY_LOOP
+Set_R04 LD   (R04_Sav),A
+        JP   AY_LOOP
+Set_R05 AND  #0F
+        LD   H,A
+        LD   L,0
+R04_Sav EQU  $-1
+        ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,DE
+        LD   C,(HL)
+        INC  L
+        LD   B,(HL)
+        INC  L
+        LD   A,(HL)
+        LD   (XC_SetA+1),BC
+        LD   (XC_SetB+1),A
+        JP   AY_LOOP
+
+;------ Настройка частоты генератора шума и миксера -------
+Set_R06 AND  #1F
+        LD   L,A
+        LD   H,0
+        ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,DE
+        LD   C,(HL)
+        INC  L
+        LD   B,(HL)
+        INC  L
+        LD   A,(HL)
+        LD   (XN_SetA+1),BC
+        LD   (XN_SetB+1),A
+        JP   AY_LOOP
+Set_R07 LD   (XMixVal+1),A
+        JP   AY_LOOP
+
+;------ Настройка громкости каналов A,B,C ------
+Set_R08 LD   HL,#0060
+        BIT  4,A
+        JR   NZ,A_Cont1
+        LD   L,A
+        LD   H,0
+VolATab EQU  $-1
+        LD   H,(HL)
+        LD   L,#26
+A_Cont1 LD   (XAEnFla),HL
+        JP   AY_LOOP
+Set_R09 LD   HL,#0060
+        BIT  4,A
+        JR   NZ,B_Cont1
+        LD   L,A
+        LD   H,0
+VolBTab EQU  $-1
+        LD   H,(HL)
+        LD   L,#26
+B_Cont1 LD   (XBEnFla),HL
+        JP   AY_LOOP
+Set_R10 LD   HL,#0060
+        BIT  4,A
+        JR   NZ,C_Cont1
+        LD   L,A
+        LD   H,0
+VolCTab EQU  $-1
+        LD   H,(HL)
+        LD   L,#26
+C_Cont1 LD   (XCEnFla),HL
+        JP   AY_LOOP
+
+;------ Настройка частоты и формы огибающей ------
+Set_R11 LD   (R11_Sav),A
+        JP   AY_LOOP
+Set_R12 CP   #04
+AYYMfb1 EQU  $-1
+        JR   C,R12_Set
+        LD   A,#03
+AYYMfb0 EQU  $-1
+R12_Set LD   H,A
+        LD   L,0
+R11_Sav EQU  $-1
+AYYMfrq ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,HL
+        ADD  HL,DE
+        LD   C,(HL)
+        INC  L
+        LD   B,(HL)
+        INC  L
+        LD   A,(HL)
+        LD   (XE_SetA+1),BC
+        LD   (XE_SetB+1),A
+        JP   AY_LOOP
+Set_R13 AND  %00000110
+        RRA 
+        ADD  A,0
+AYYMfm1 EQU  $-1
+        LD   (XE_Form+1),A
+SKIP    JP   AY_LOOP
+
+;-----  Установка общей громкости эмулятора ------
+Set_VOL CALL VOL_Set
+        JP   AY_LOOP
+VOL_Set LD   HL,VOL_Tab
+        LD   B,0
+        LD   C,A
+        ADD  HL,BC
+        LD   A,(HL)
+        OUT  (#06),A
+        OUT  (#09),A
+        RRA 
+        OUT  (#07),A
+        OUT  (#08),A
+        RET 
+VOL_Tab DB   00,00,01,01,01,02,02,04,05,07,10,15,21,31,44,63
+
+;------ Выбор шкалы громкости для GS DAC (0-3) ------
+Sel_VOL CALL VOL_Sel
+        JP   AY_LOOP
+VOL_Sel PUSH AF
+        ADD  A,'AYVol_0
+        LD   (VolATab),A
+        LD   (VolBTab),A
+        LD   (VolCTab),A
+        POP  AF
+        ADD  A,A
+        ADD  A,A
+        ADD  A,'AYEnv_0
+        LD   (AYYMfm0),A
+        LD   (AYYMfm1),A
+        RET 
+
+;------ Процедура генерации работы AY (обработчик INT в GS) ----
+GS_INT  EXA                     ;4      OUT to DAC
+        EXX                     ;4
+        LD   A,(#6000)          ;13
+        LD   A,(#6100)          ;13
+        LD   A,(#6200)          ;13
+        LD   A,(#6300)          ;13     WorkTime=60
+
+A_SetA  LD   DE,#0000           ;10     TONE A
+A_NumA  LD   HL,#0000           ;10
+        ADD  HL,DE              ;11
+        LD   (A_NumA+1),HL      ;16
+A_NumB  LD   A,#00              ;7
+A_SetB  ADC  A,#00              ;7
+        LD   (A_NumB+1),A       ;13
+        JR   NC,B_SetA          ;7/12
+        LD   A,C                ;4
+        XOR  %00000001          ;7      MinTime=86
+        LD   C,A                ;4      MaxTime=96
+
+B_SetA  LD   DE,#0000           ;10     TONE B
+B_NumA  LD   HL,#0000           ;10
+        ADD  HL,DE              ;11
+        LD   (B_NumA+1),HL      ;16
+B_NumB  LD   A,#00              ;7
+B_SetB  ADC  A,#00              ;7
+        LD   (B_NumB+1),A       ;13
+        JR   NC,C_SetA          ;7/12
+        LD   A,C                ;4
+        XOR  %00000010          ;7      MinTime=86
+        LD   C,A                ;4      MaxTime=96
+
+C_SetA  LD   DE,#0000           ;10     TONE C
+C_NumA  LD   HL,#0000           ;10
+        ADD  HL,DE              ;11
+        LD   (C_NumA+1),HL      ;16
+C_NumB  LD   A,#00              ;7
+C_SetB  ADC  A,#00              ;7
+        LD   (C_NumB+1),A       ;13
+        JR   NC,E_SetA          ;7/12
+        LD   A,C                ;4
+        XOR  %00000100          ;7      MinTime=86
+        LD   C,A                ;4      MaxTime=96
+
+E_SetA  LD   DE,#0000           ;10     ENVELOP
+E_NumA  LD   HL,#0000           ;10
+        ADD  HL,DE              ;11
+        LD   (E_NumA+1),HL      ;16
+E_NumB  LD   A,#00              ;7
+E_SetB  ADC  A,#00              ;7
+        LD   (E_NumB+1),A       ;13
+        JR   NC,N_SetA          ;7/12
+        LD   B,(IX)             ;19     MinTime=86
+        INC  LX                 ;8      MaxTime=108
+
+N_SetA  LD   DE,#0000           ;10     NOISE
+N_NumA  LD   HL,#0000           ;10
+        ADD  HL,DE              ;11
+        LD   (N_NumA+1),HL      ;16
+N_NumB  LD   A,#00              ;7
+N_SetB  ADC  A,#00              ;7
+        LD   (N_NumB+1),A       ;13
+        JR   NC,Mixer           ;7/12
+        LD   A,R                ;9
+        RRCA                    ;4
+        LD   R,A                ;9
+        JR   NC,Mixer           ;7/12
+        LD   A,C                ;4
+        XOR  %00111000          ;4      MinTime=86
+        LD   C,A                ;4      MaxTime=122
+
+Mixer   LD   A,C                ;4      MIXER
+MixVal  OR   0                  ;7
+        LD   L,A                ;4      WorkTime=15
+
+AEnFlag LD   H,B                ;4/7    DAC A VALUE
+        NOP                     ;4/0
+        LD   A,H                ;4
+        BIT  0,L                ;8
+        JR   NZ,ASetVo0         ;7/12
+        ADD  A,H                ;4
+ASetVo0 BIT  3,L                ;8
+        JR   NZ,ASetVo1         ;7/12
+        ADD  A,H                ;4      MinTime=64
+ASetVo1 LD   (#6000),A          ;13     MaxTime=63
+
+BEnFlag LD   H,B                ;4/7    DAC B VALUE
+        NOP                     ;4/0
+        LD   A,H                ;4
+        BIT  1,L                ;8
+        JR   NZ,BSetVo0         ;7/12
+        ADD  A,H                ;4
+BSetVo0 BIT  4,L                ;8
+        JR   NZ,BSetVo1         ;7/12
+        ADD  A,H                ;4
+BSetVo1 LD   (#6100),A          ;13     MinTime=77
+        LD   (#6200),A          ;13     MaxTime=76
+
+CEnFlag LD   H,B                ;4/7    DAC C VALUE
+        NOP                     ;4/0
+        LD   A,H                ;4
+        BIT  2,L                ;8
+        JR   NZ,CSetVo0         ;7/12
+        ADD  A,H                ;4
+CSetVo0 BIT  5,L                ;8
+        JR   NZ,CSetVo1         ;7/12
+        ADD  A,H                ;4      MinTime=64
+CSetVo1 LD   (#6300),A          ;13     MaxTime=63
+
+        EXX                     ;4      OTHER
+        EXA                     ;4
+        EI                      ;4
+        RET                     ;10     WorkTime=22
+
+;MinWorkTime=732 MaxWorkTime=817 MidWorkTime=775 Free=143-10
+
+;------ Таблицы громкости и эмулируемых форм огибающей ------
+        DEFS (256*('$+1))-$
+AYVol_0 ;--- Линейная шкала громкости ---
+        DUP  16
+        DB   00,06,11,17,23,28,34,40,45,51,57,62,68,74,79,85
+        EDUP 
+AYVol_1 ;--- Квадратная шкала громкости ---
+        DUP  16
+        DB   00,00,02,03,06,09,14,19,24,31,38,46,54,64,74,85
+        EDUP 
+AYVol_2 ;--- Экспоненциальная шкала громкости -
+        DUP  16
+        DB   00,01,01,01,02,02,03,05,07,10,14,20,29,41,59,85
+        EDUP 
+AYVol_3 ;--- Гиперболическая шкала громкости --
+        DUP  16
+        DB   00,00,01,01,02,03,03,04,06,07,09,12,17,25,40,85
+        EDUP 
+AYEnv_0 ;--- Линейная шкала форм огибающей ---
+        DUP  8
+        DB   85,79,74,68,62,57,51,45,40,34,28,23,17,11,06,00
+        DB   85,79,74,68,62,57,51,45,40,34,28,23,17,11,06,00
+        EDUP 
+        DUP  8
+        DB   85,79,74,68,62,57,51,45,40,34,28,23,17,11,06,00
+        DB   00,06,11,17,23,28,34,40,45,51,57,62,68,74,79,85
+        EDUP 
+        DUP  8
+        DB   00,06,11,17,23,28,34,40,45,51,57,62,68,74,79,85
+        DB   00,06,11,17,23,28,34,40,45,51,57,62,68,74,79,85
+        EDUP 
+        DUP  8
+        DB   00,06,11,17,23,28,34,40,45,51,57,62,68,74,79,85
+        DB   85,79,74,68,62,57,51,45,40,34,28,23,17,11,06,00
+        EDUP 
+AYEnv_1 ;--- Квадратная шкала форм огибающей ---
+        DUP  8
+        DB   85,74,64,54,46,38,31,24,19,14,09,06,03,02,00,00
+        DB   85,74,64,54,46,38,31,24,19,14,09,06,03,02,00,00
+        EDUP 
+        DUP  8
+        DB   85,74,64,54,46,38,31,24,19,14,09,06,03,02,00,00
+        DB   00,00,02,03,06,09,14,19,24,31,38,46,54,64,74,85
+        EDUP 
+        DUP  8
+        DB   00,00,02,03,06,09,14,19,24,31,38,46,54,64,74,85
+        DB   00,00,02,03,06,09,14,19,24,31,38,46,54,64,74,85
+        EDUP 
+        DUP  8
+        DB   00,00,02,03,06,09,14,19,24,31,38,46,54,64,74,85
+        DB   85,74,64,54,46,38,31,24,19,14,09,06,03,02,00,00
+        EDUP 
+AYEnv_2 ;--- Экспоненциальная шкала форм огибающей ---
+        DUP  8
+        DB   85,59,41,29,20,14,10,07,05,03,02,02,01,01,01,00
+        DB   85,59,41,29,20,14,10,07,05,03,02,02,01,01,01,00
+        EDUP 
+        DUP  8
+        DB   85,59,41,29,20,14,10,07,05,03,02,02,01,01,01,00
+        DB   00,01,01,01,02,02,03,05,07,10,14,20,29,41,59,85
+        EDUP 
+        DUP  8
+        DB   00,01,01,01,02,02,03,05,07,10,14,20,29,41,59,85
+        DB   00,01,01,01,02,02,03,05,07,10,14,20,29,41,59,85
+        EDUP 
+        DUP  8
+        DB   00,01,01,01,02,02,03,05,07,10,14,20,29,41,59,85
+        DB   85,59,41,29,20,14,10,07,05,03,02,02,01,01,01,00
+        EDUP 
+AYEnv_3 ;--- Гиперболическая шкала форм огибающей ---
+        DUP  8
+        DB   85,40,25,17,12,09,07,06,04,03,03,02,01,01,00,00
+        DB   85,40,25,17,12,09,07,06,04,03,03,02,01,01,00,00
+        EDUP 
+        DUP  8
+        DB   85,40,25,17,12,09,07,06,04,03,03,02,01,01,00,00
+        DB   00,00,01,01,02,03,03,04,06,07,09,12,17,25,40,85
+        EDUP 
+        DUP  8
+        DB   00,00,01,01,02,03,03,04,06,07,09,12,17,25,40,85
+        DB   00,00,01,01,02,03,03,04,06,07,09,12,17,25,40,85
+        EDUP 
+        DUP  8
+        DB   00,00,01,01,02,03,03,04,06,07,09,12,17,25,40,85
+        DB   85,40,25,17,12,09,07,06,04,03,03,02,01,01,00,00
+        EDUP 
+
+;------ Таблица процедур обработки регистров AY ------
+RegPTab DW   Set_R00
+        DW   Set_R01
+        DW   Set_R02
+        DW   Set_R03
+        DW   Set_R04
+        DW   Set_R05
+        DW   Set_R06
+        DW   Set_R07
+        DW   Set_R08
+        DW   Set_R09
+        DW   Set_R10
+        DW   Set_R11
+        DW   Set_R12
+        DW   Set_R13
+        DW   Set_VOL
+        DW   Sel_VOL
+        ENT 
+
+;------ Таблица коэффициентов для генераторов ------
+EmFData INCBIN "f1750000"       ;Таблица частот генераторов
+EmZXLen EQU    $-EmZXAdr
+DISPLAY "EmZXAdr:",EmZXAdr
+DISPLAY "EmZXLen:",EmZXLen
+DISPLAY "START:",Emul_AY," LEN:",$-Emul_AY
+

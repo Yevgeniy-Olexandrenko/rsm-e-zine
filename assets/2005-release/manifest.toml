@@ -30,7 +30,7 @@ sectors = 27
 size = 6912
 md5 = "e6403e2de7fa7edd66e9664d4ed53a82"
 path = "boot/!screen!.#"
-picture = "boot/!screen!.#.png"  # PNG of the screen (png2scr.py converts it back), not used by the build
+picture = "boot/!screen!.#.png"  # PNG for viewing, not used by the build
 
 [[file]]
 index = 2
@@ -261,6 +261,7 @@ sectors = 42
 size = 10718
 md5 = "476c7d5e9f80c535a4a7a63ec93a7c45"
 path = "gsayem10.hrp/GSAYEm10.H"
+readable = "gsayem10.hrp/GSAYEm10.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "47 53 41 59 45 6d 31 30 48 00 00 00 00 08 10 2a"  # HRIP catalog record, 16 bytes
 slack = "59 2c 22 20 4c 45 4e 3a 22 2c 24 2d 45 6d 75 6c 5f 41 59 ff 01 00 04 a6 01 f4 02 b4 01 41 3b 2d 2d 2d"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x02, unpacked = 10752, packed = 3953, crc_packed = 0x21A8, crc_unpacked = 0x332B }]
@@ -399,6 +400,7 @@ sectors = 48
 size = 12144
 md5 = "9ebd65623e10e08f3918a1112de932dc"
 path = "PT3x0A.hrp/PT3x0A.H"
+readable = "PT3x0A.hrp/PT3x0A.utf8.txt"  # cleaned copy for reading, not used by the build
 catalog = "50 54 33 78 30 41 20 20 48 00 00 18 00 b4 18 30"  # HRIP catalog record, 16 bytes
 slack = "2b 38 01 00 6f 6d 70 69 6c 65 2b 38 01 00 01 00 d6 02 43 6f 6d 70 69 6c 65 2b 38 01 00 02 43 6f 6d 70 69 6c 65 2b 38 01 00 6c 65 2b 38 01 00 02 43 6f 6d 70 69 6c 65 2b 38 01 00 01 00 6d 70 69 6c 65 2b 38 01 00 6d 70 69 6c 65 2b 38 01 00 02 43 6f 6d 70 69 6c 65 2b 38 01 00 01 00 01 00 6d 70 69 6c 65 2b 38 01 00 6d 70 69 6c 65 2b 38 01 00 02 43 6f 6d 70 69 6c 65 2b 38 01 00 01 00 01 00 01 00 6d 70 69 6c 65 2b 38 01 00 00 00 01 00"  # rest of the last sector after the content, packed into the archive
 blocks = [{ flags = 0x06, unpacked = 12288, packed = 5936, crc_packed = 0x45EA, crc_unpacked = 0x3B1C }]
@@ -467,6 +469,7 @@ sectors = 24
 size = 6144
 md5 = "c320592b909a36bbda414439d29b7a1a"
 path = "3bitdata.hrp/code/FntNabor.C"
+picture = "3bitdata.hrp/code/FntNabor.C.png"  # PNG for viewing, not used by the build
 catalog = "46 6e 74 4e 61 62 6f 72 43 00 c0 07 00 bd 0c 18"  # HRIP catalog record, 16 bytes
 blocks = [{ flags = 0x02, unpacked = 6144, packed = 2878, crc_packed = 0xD0F4, crc_unpacked = 0x03F5 }]
 
@@ -480,7 +483,7 @@ sectors = 27
 size = 6912
 md5 = "e50006486f0a274a3b54bc56ef82e706"
 path = "3bitdata.hrp/screen/wallpap0.scr"
-picture = "3bitdata.hrp/screen/wallpap0.scr.png"  # PNG of the screen (png2scr.py converts it back), not used by the build
+picture = "3bitdata.hrp/screen/wallpap0.scr.png"  # PNG for viewing, not used by the build
 catalog = "77 61 6c 6c 70 61 70 30 73 63 72 13 00 18 16 1b"  # HRIP catalog record, 16 bytes
 blocks = [{ flags = 0x02, unpacked = 6912, packed = 5348, crc_packed = 0x3109, crc_unpacked = 0xBCF6 }]
 
@@ -494,7 +497,7 @@ sectors = 27
 size = 6912
 md5 = "7d5bf86ff80176f626e70f2f13211aa6"
 path = "3bitdata.hrp/screen/wallpap1.scr"
-picture = "3bitdata.hrp/screen/wallpap1.scr.png"  # PNG of the screen (png2scr.py converts it back), not used by the build
+picture = "3bitdata.hrp/screen/wallpap1.scr.png"  # PNG for viewing, not used by the build
 catalog = "77 61 6c 6c 70 61 70 31 73 63 72 28 00 19 11 1b"  # HRIP catalog record, 16 bytes
 blocks = [{ flags = 0x02, unpacked = 6912, packed = 4213, crc_packed = 0x2A96, crc_unpacked = 0x3844 }]
 
@@ -508,7 +511,7 @@ sectors = 27
 size = 6912
 md5 = "2fa316b390906813202b67f750f7769e"
 path = "3bitdata.hrp/screen/wallpap2.scr"
-picture = "3bitdata.hrp/screen/wallpap2.scr.png"  # PNG of the screen (png2scr.py converts it back), not used by the build
+picture = "3bitdata.hrp/screen/wallpap2.scr.png"  # PNG for viewing, not used by the build
 catalog = "77 61 6c 6c 70 61 70 32 73 63 72 38 00 ab 13 1b"  # HRIP catalog record, 16 bytes
 blocks = [{ flags = 0x02, unpacked = 6912, packed = 4769, crc_packed = 0x90BD, crc_unpacked = 0xD78D }]
 
@@ -522,7 +525,7 @@ sectors = 27
 size = 6912
 md5 = "954f0a82ededa85b2b5dad4a1381e579"
 path = "3bitdata.hrp/screen/wallpap3.scr"
-picture = "3bitdata.hrp/screen/wallpap3.scr.png"  # PNG of the screen (png2scr.py converts it back), not used by the build
+picture = "3bitdata.hrp/screen/wallpap3.scr.png"  # PNG for viewing, not used by the build
 catalog = "77 61 6c 6c 70 61 70 33 73 63 72 4b 00 69 10 1b"  # HRIP catalog record, 16 bytes
 blocks = [{ flags = 0x02, unpacked = 6912, packed = 3832, crc_packed = 0x779F, crc_unpacked = 0x708B }]
 

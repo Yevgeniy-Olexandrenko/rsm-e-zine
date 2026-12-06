@@ -10,14 +10,14 @@ Layout (see tools/FORMATS.md, section 6):
   * the files after it, up to the next BASIC, go to the same folder;
   * an HRIP archive belongs to no BASIC file: it is unpacked into a
     top-level folder named after it (name.hrp), as a directory of its files;
-  * files of some archives are sorted into subfolders by extension
+  * files of 3bitdata.hrp are sorted into subfolders by extension
     (ARCHIVE_SUBFOLDERS);
   * next to each text (.txt) a cleaned copy for reading on PC is written
-    (name.utf8.txt, see textmaker.py); the manifest names it in "readable";
-  * next to each file that looks like a screen (6912 or 6913 bytes) its
-    picture is written: name + ".png", scaled by PICTURE_SCALE, with the
-    screen inside, so png2scr.py converts it back (zxscreen.py); the
-    manifest names it in "picture".
+    (name.utf8.txt, see textmaker.py), next to each ALASM source (.H) its
+    text (name.utf8.txt, see alasm.py); the manifest names it in "readable";
+  * next to each file of a screen size (6912 or 6144 bytes) its picture
+    for viewing is written: name + ".png" (scr2png.py); the manifest names
+    it in "picture".
 
 Files listed in the old manifest are deleted first. Build rules
 ([file.build], [file.member.build]) of the old manifest are kept, and
@@ -29,10 +29,11 @@ import os
 import sys
 import tomllib
 
+import alasm
 import hrip
 import textmaker
 import trdos
-import zxscreen
+import scr2png
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_IMAGE = os.path.join(ROOT, 'release', '2005-release', '3BIT_01.TRD')
@@ -41,23 +42,12 @@ MANIFEST = 'manifest.toml'
 
 # Archive name (TR-DOS) -> {extension: subfolder}, extension case-insensitive.
 # Files with other extensions stay in the archive folder itself.
-_MAGAZINE_DATA = {
-    'm': 'music',
-    'scr': 'screen',
-    'txt': 'text',
-    'spr': 'text',
-    'c': 'code',
+ARCHIVE_SUBFOLDERS = {
+    '3bitdata': {'m': 'music', 'scr': 'screen', 'txt': 'text', 'spr': 'text', 'c': 'code'},
 }
 READABLE_EXT = 'txt'            # texts that get a readable copy
 READABLE_SUFFIX = textmaker.READABLE_SUFFIX
-PICTURE_SIZES = (zxscreen.SCREEN, zxscreen.SCREEN_BORDER)   # 6144 is not taken: FntNabor.C
 PICTURE_SUFFIX = '.png'
-PICTURE_SCALE = 3               # 768 x 576
-
-ARCHIVE_SUBFOLDERS = {
-    '3bitdata': _MAGAZINE_DATA,     # 3BIT_01.TRD
-    'test': _MAGAZINE_DATA,         # demo version, 3BIT_DEMO.TRD
-}
 
 
 def display_path(path):
@@ -125,28 +115,30 @@ def write_file(out_dir, rel, data):
 
 
 def write_readable(out_dir, paths, rel, content, w):
-    """Writes the readable copy of a text next to it, adds "readable" to the manifest."""
+    """Writes the readable copy of a text or an ALASM source next to it,
+    adds "readable" to the manifest."""
     folder, _, name = rel.rpartition('/')
     stem, dot, ext = name.rpartition('.')
-    if not dot or ext.lower() != READABLE_EXT:
+    if dot and ext.lower() == READABLE_EXT:
+        text = textmaker.to_readable(content)
+    elif dot and ext.lower() == 'h' and alasm.is_source(content):
+        text = alasm.to_text(content)
+    else:
         return 0
     readable = paths.take(folder, stem + READABLE_SUFFIX)
-    write_file(out_dir, readable, textmaker.to_readable(content))
+    write_file(out_dir, readable, text)
     w('readable = %s  # cleaned copy for reading, not used by the build' % toml_str(readable))
     return 1
 
 
 def write_picture(out_dir, paths, rel, content, w):
     """Writes the PNG of a screen next to it, adds "picture" to the manifest."""
-    if len(content) not in PICTURE_SIZES:
+    if len(content) not in scr2png.SIZES:
         return 0
     folder, _, name = rel.rpartition('/')
     picture = paths.take(folder, name + PICTURE_SUFFIX)
-    border = content[zxscreen.SCREEN] if len(content) == zxscreen.SCREEN_BORDER else 0
-    write_file(out_dir, picture, zxscreen.to_png(content[:zxscreen.SCREEN], PICTURE_SCALE,
-                                                 border_colour=border, length=len(content)))
-    w('picture = %s  # PNG of the screen (png2scr.py converts it back), not used by the build'
-      % toml_str(picture))
+    write_file(out_dir, picture, scr2png.to_png(content))
+    w('picture = %s  # PNG for viewing, not used by the build' % toml_str(picture))
     return 1
 
 

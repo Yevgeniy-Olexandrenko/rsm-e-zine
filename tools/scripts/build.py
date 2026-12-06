@@ -1,25 +1,22 @@
-"""Builds the disk images from their manifests and checks md5 of every file.
+"""Builds release/2026-rebuild/3BIT_01.TRD from assets/2005-release/ and
+sources/restored/, checks md5 of every file.
 
-    python tools/scripts/build.py [target ...]
-
-Targets (TARGETS below), all by default:
-  3bit01  assets/2005-release/ -> release/2026-rebuild/3BIT_01.TRD
-  demo    assets/2004-demo/    -> release/2004-demo/3BIT_DEMO.TRD
+    python tools/scripts/build.py
 
 1. A file with a [file.build] / [file.member.build] rule is built into
-   <build>/<path> (build/<target>/), the others are taken from <assets>/<path>.
+   build/2005-release/<path>, the others are taken from assets/2005-release/.
    A rule with the key "windata" first generates mWinData.H from that
    description (tools/scripts/windata.py); a copy is kept in
-   <build>/generated/.
+   build/2005-release/generated/.
 2. HRIP archives are built from their files (tools/scripts/hrip.py,
    compression by tools/hrust/hrust.exe).
 3. The TRD image is built from the disk files (tools/scripts/trdos.py).
 
 Size and md5 of every file and archive are checked against the manifest.
 The image is read back: its files are checked against the manifest again,
-the catalog and system sector against the original image (if the target
-has one). The image file is written only if all checks pass; otherwise
-the old file stays. Any mismatch gives exit code 1.
+the catalog and system sector against the original image. The image file
+is written only if all checks pass; otherwise the old file stays. Any
+mismatch gives exit code 1.
 """
 
 import glob
@@ -39,28 +36,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SJASMPLUS = os.path.join(ROOT, 'tools', 'sjasmplus', 'sjasmplus.exe')
 
 
-class Target:
-    """Image to build: its assets folder (with manifest.toml), the folder
-    for built files, the output image and the original image to compare
-    the catalog and system sector with (None: no original)."""
-
-    def __init__(self, name, assets, build, image, original):
-        self.name = name
-        self.assets = os.path.join(ROOT, assets)
-        self.build = os.path.join(ROOT, build)
-        self.image = os.path.join(ROOT, image)
-        self.original = os.path.join(ROOT, original) if original else None
-        self.manifest = os.path.join(self.assets, 'manifest.toml')
-
-
-TARGETS = [
-    Target('3bit01', 'assets/2005-release', 'build/2005-release',
-           'release/2026-rebuild/3BIT_01.TRD', 'release/2005-release/3BIT_01.TRD'),
-    # Demo version of the magazine from the developer's disk (2004). Its clean
-    # image is the reference itself: there is no original with the same layout.
-    Target('demo', 'assets/2004-demo', 'build/2004-demo',
-           'release/2004-demo/3BIT_DEMO.TRD', None),
-]
+ASSETS = os.path.join(ROOT, 'assets', '2005-release')
+MANIFEST = os.path.join(ASSETS, 'manifest.toml')
+BUILD = os.path.join(ROOT, 'build', '2005-release')
+IMAGE = os.path.join(ROOT, 'release', '2026-rebuild', '3BIT_01.TRD')
+ORIGINAL = os.path.join(ROOT, 'release', '2005-release', '3BIT_01.TRD')
 
 # Text sources are UTF-8 in the repository, the assembler needs CP866.
 TEXT_EXT = {'.h'}
@@ -70,9 +50,9 @@ class BuildError(Exception):
     pass
 
 
-def generate_windata(rule, tmp, target, manifest):
+def generate_windata(rule, tmp, manifest):
     """Writes mWinData.H generated from rule['windata'] into tmp (CP866)
-    and a readable copy (UTF-8) into <build>/generated/."""
+    and a readable copy (UTF-8) into build/2005-release/generated/."""
     if os.path.exists(os.path.join(tmp, windata.OUTPUT)):
         raise BuildError('%s is generated from %s: it must not be in the sources folder'
                          % (windata.OUTPUT, rule['windata']))
@@ -85,13 +65,13 @@ def generate_windata(rule, tmp, target, manifest):
     text = windata.generate(cfg)
     with open(os.path.join(tmp, windata.OUTPUT), 'wb') as f:
         f.write(text.encode('cp866'))
-    copy = os.path.join(target.build, 'generated', windata.OUTPUT)
+    copy = os.path.join(BUILD, 'generated', windata.OUTPUT)
     os.makedirs(os.path.dirname(copy), exist_ok=True)
     with open(copy, 'wb') as f:
         f.write(text.encode('utf-8'))
 
 
-def build_sjasmplus(rule, target, manifest):
+def build_sjasmplus(rule, manifest):
     """Assembles rule['source'] (--raw) from a copy of its folder.
 
     Any assembler error or warning is a failure.
@@ -112,7 +92,7 @@ def build_sjasmplus(rule, target, manifest):
             else:
                 shutil.copyfile(f, dst)
         if 'windata' in rule:
-            generate_windata(rule, tmp, target, manifest)
+            generate_windata(rule, tmp, manifest)
         out = os.path.join(tmp, 'out.bin')
         proc = subprocess.run(
             [SJASMPLUS, '--nologo', '--msg=war', '--raw=' + out, os.path.basename(src)],
@@ -129,10 +109,10 @@ BUILDERS = {
 }
 
 
-def produce(entry, target, manifest):
+def produce(entry, manifest):
     """File content and where it came from (build or assets)."""
     rule = entry.get('build')
-    asset = os.path.join(target.assets, entry['path'])
+    asset = os.path.join(ASSETS, entry['path'])
     if rule is None:
         if not os.path.isfile(asset):
             raise BuildError('neither an asset nor a build rule')
@@ -143,8 +123,8 @@ def produce(entry, target, manifest):
     builder = BUILDERS.get(rule.get('tool'))
     if builder is None:
         raise BuildError('unknown build tool %r' % rule.get('tool'))
-    data = builder(rule, target, manifest)
-    out = os.path.join(target.build, entry['path'])
+    data = builder(rule, manifest)
+    out = os.path.join(BUILD, entry['path'])
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'wb') as f:
         f.write(data)
@@ -197,10 +177,10 @@ def build_hrip(entry, contents):
     return archive, sum(len(b) for b in blocks)
 
 
-def produce_checked(entry, counts, target, manifest):
+def produce_checked(entry, counts, manifest):
     """produce() + md5 check, prints the result. None on failure."""
     try:
-        data, origin = produce(entry, target, manifest)
+        data, origin = produce(entry, manifest)
         check(entry, data, origin)
     except BuildError as err:
         print('FAIL  %s: %s' % (entry['path'], err))
@@ -213,14 +193,14 @@ def produce_checked(entry, counts, target, manifest):
     return data
 
 
-def build_files(manifest, target):
+def build_files(manifest):
     """Builds all disk files. Returns (DiskFile list, error count)."""
     failed = 0
     counts = {'assets': 0, 'build': 0}
     disk = []
     for f in manifest['file']:
         if f.get('archive') == 'hrip':
-            contents = [produce_checked(m, counts, target, manifest) for m in f['member']]
+            contents = [produce_checked(m, counts, manifest) for m in f['member']]
             bad = sum(c is None for c in contents)
             if bad:
                 failed += bad + 1
@@ -234,7 +214,7 @@ def build_files(manifest, target):
                 continue
             print('ok    %s (archive: %d files, %d blocks)' % (f['path'], len(contents), nblocks))
         else:
-            data = produce_checked(f, counts, target, manifest)
+            data = produce_checked(f, counts, manifest)
             if data is None:
                 failed += 1
                 continue
@@ -245,7 +225,7 @@ def build_files(manifest, target):
     return disk, failed
 
 
-def verify_image(image, manifest, original):
+def verify_image(image, manifest):
     """Reads the image back and checks it against the manifest. Returns errors."""
     errors = []
     img = trdos.Image(image)
@@ -270,13 +250,11 @@ def verify_image(image, manifest, original):
             errors.append('%s: %s' % (f['path'], err))
 
     # catalog without the leftovers after the last entry
-    if original is None:
-        return errors
-    if not os.path.isfile(original):
+    if not os.path.isfile(ORIGINAL):
         errors.append('original image %s not found, catalog not checked'
-                      % os.path.relpath(original, ROOT))
+                      % os.path.relpath(ORIGINAL, ROOT))
         return errors
-    with open(original, 'rb') as fo:
+    with open(ORIGINAL, 'rb') as fo:
         orig = fo.read()
     n = len(img.entries) * 16
     if image[:n] != orig[:n]:
@@ -287,48 +265,32 @@ def verify_image(image, manifest, original):
     return errors
 
 
-def build_target(target):
-    """Builds one image. Returns True if all checks passed."""
-    print('== %s: %s' % (target.name, os.path.relpath(target.image, ROOT).replace(os.sep, '/')))
-    with open(target.manifest, 'rb') as f:
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    rel = os.path.relpath(IMAGE, ROOT).replace(os.sep, '/')
+    with open(MANIFEST, 'rb') as f:
         manifest = tomllib.load(f)
 
-    disk, failed = build_files(manifest, target)
+    disk, failed = build_files(manifest)
     if failed:
         print('image not built: there are errors')
-        return False
+        sys.exit(1)
 
     d = manifest['disk']
-    rel = os.path.relpath(target.image, ROOT).replace(os.sep, '/')
     try:
         image = trdos.build_image(disk, d['label'], d['disk_type'])
-        errors = verify_image(image, manifest, target.original)
+        errors = verify_image(image, manifest)
     except ValueError as err:
         errors = [str(err)]
     if errors:
-        # the image file (a reference for the demo) keeps its last good version
         for err in errors:
             print('FAIL  image: %s' % err)
         print('image not written: errors: %d; %s is left as it was' % (len(errors), rel))
-        return False
-    os.makedirs(os.path.dirname(target.image), exist_ok=True)
-    with open(target.image, 'wb') as f:
+        sys.exit(1)
+    os.makedirs(os.path.dirname(IMAGE), exist_ok=True)
+    with open(IMAGE, 'wb') as f:
         f.write(image)
     print('image: %s, md5 %s; all checks passed' % (rel, hashlib.md5(image).hexdigest()))
-    return True
-
-
-def main():
-    sys.stdout.reconfigure(encoding='utf-8')
-    names = sys.argv[1:]
-    known = {t.name: t for t in TARGETS}
-    unknown = [n for n in names if n not in known]
-    if unknown:
-        print('unknown target: %s; known: %s' % (', '.join(unknown), ', '.join(known)))
-        sys.exit(2)
-    targets = [known[n] for n in names] if names else TARGETS
-    ok = [build_target(t) for t in targets]
-    sys.exit(0 if all(ok) else 1)
 
 
 if __name__ == '__main__':
