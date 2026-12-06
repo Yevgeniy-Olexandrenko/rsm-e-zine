@@ -1109,9 +1109,14 @@ Hx8fH///////AAAAAAAA//////8=
   // menu2.C (PrinWin): уголки 3x3 знакоместа и стороны по 8 байт; заголовок
   // «Сервис» с отступом 7 — двойной высоты в цвете #44 (мигает), пункты —
   // шрифтом 8x8 белым (PriMenu), под стрелкой — #47 (подсветка объекта).
-  const MENU = { y: 3, x: 7, w: 23, h: 5 + 2, head: 0x44, body: 0x45, text: 0x07, hi: 0x47,
+  // Третий пункт вместо «Следующая мелодия» прячет и показывает меню
+  // оглавления (index.html), если статья открыта в нём; без оглавления он
+  // синий и не нажимается.
+  const MENU = { y: 3, x: 7, w: 23, h: 5 + 2, head: 0x44, body: 0x45, text: 0x07, hi: 0x47, off: 0x01,
                  title: 'Сервис', tab: 7,
-                 items: ['Другой режим листалки', 'Сменить цвет текста', 'Следующая мелодия'] };
+                 items: ['Другой режим листалки', 'Сменить цвет текста', 'Скрыть содержание'] };
+  const framed = window.parent !== window;
+  let tocShown = true;
   const menu = $('menu'), shade = $('shade'), mctx = menu.getContext('2d');
   const mimg = mctx.createImageData(MENU.w * 8, MENU.h * 8);
   const mpx = new Uint8Array(MENU.w * MENU.h * 8);       // ряды по w байт
@@ -1130,14 +1135,19 @@ Hx8fH///////AAAAAAAA//////8=
     };
     corner(144, h - 3, 0); corner(216, h - 3, w - 3); corner(72, 0, w - 3); corner(0, 0, 0);
     Array.from(codes(MENU.title, MENU.title.length)).forEach((c, i) => glyph(1, 1 + MENU.tab + i, c, true));
-    MENU.items.forEach((text, n) =>
-      Array.from(codes(text, text.length)).forEach((c, i) => glyph(3 + n, 1 + i, c, false)));
+    MENU.items.forEach(setItem);
   }
+  function setItem(text, n) {
+    const t = codes(text, MENU.w - 2);
+    for (let i = 0; i < MENU.w - 2; i++) glyph(3 + n, 1 + i, t[i], false);
+  }
+  const enabled = n => n !== 2 || framed;
   let menuOpen = false, hover = -1;
   function menuAttr(row, col) {
     const inside = col > 0 && col < MENU.w - 1;
     if (inside && (row === 1 || row === 2)) return bright ? MENU.head : MENU.head ^ 0x40;
-    if (inside && row >= 3 && row < MENU.h - 1) return row - 3 === hover ? MENU.hi : MENU.text;
+    if (inside && row >= 3 && row < MENU.h - 1)
+      return !enabled(row - 3) ? MENU.off : row - 3 === hover ? MENU.hi : MENU.text;
     return MENU.body;
   }
   function drawMenu() {
@@ -1179,7 +1189,8 @@ Hx8fH///////AAAAAAAA//////8=
   }
   function itemAt(e) {
     const s = zoomOf(), row = Math.floor(e.offsetY / (8 * s)), col = Math.floor(e.offsetX / (8 * s));
-    return col > 0 && col < MENU.w - 1 && row >= 3 && row < MENU.h - 1 ? row - 3 : -1;
+    const n = col > 0 && col < MENU.w - 1 && row >= 3 && row < MENU.h - 1 ? row - 3 : -1;
+    return n >= 0 && enabled(n) ? n : -1;
   }
   menu.addEventListener('pointermove', e => {
     const n = itemAt(e);
@@ -1195,8 +1206,20 @@ Hx8fH///////AAAAAAAA//////8=
       closeMenu();
     } else if (n === 1) {                     // INK_Chg: цвет, окно остаётся
       setInk((ink + 1 & 3) | 4);
-    }                                         // NEXTMus: музыки на странице нет
+    } else if (n === 2) {                     // содержание: окно закрывается
+      parent.postMessage('3bit-toc', '*');
+      closeMenu();
+    }
   });
+  // Оглавление сообщает, видно ли его меню: от этого — текст пункта.
+  addEventListener('message', e => {
+    if (e.source !== parent || typeof e.data !== 'object' || e.data === null
+        || e.data.type !== '3bit-toc-state') return;
+    tocShown = !!e.data.shown;
+    setItem(tocShown ? 'Скрыть содержание' : 'Показать содержание', 2);
+    if (menuOpen) drawMenu();
+  });
+  if (framed) parent.postMessage('3bit-toc-ask', '*');
   shade.addEventListener('pointerdown', e => { e.preventDefault(); closeMenu(); });
   addEventListener('resize', () => { if (menuOpen) placeMenu(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
