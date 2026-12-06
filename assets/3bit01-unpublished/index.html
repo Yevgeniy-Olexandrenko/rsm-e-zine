@@ -13,10 +13,10 @@
 -->
 <style>
 :root { --s: 2; color-scheme: dark; }
-html, body { margin: 0; height: 100%; background: #000; color: #d7d7d7;
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #d7d7d7;
   font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
 body { display: flex; }
-nav { flex: none; box-sizing: border-box; height: 100%; overflow-y: auto;
+nav { position: relative; flex: none; box-sizing: border-box; height: 100%; overflow-y: auto;
   padding: calc(6px * var(--s)) 0 calc(12px * var(--s));
   border-right: calc(1px * var(--s)) solid #00d7d7; }
 nav ul { list-style: none; margin: 0; padding: 0; }
