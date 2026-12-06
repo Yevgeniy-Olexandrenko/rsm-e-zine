@@ -280,6 +280,10 @@ ZgAAAEQAAEREAEREZgBmAGZmAGYAAERmAABEZmZEAET//8wzAIgAAMxEABEAABEAAAAAAAAAAIgiRAAA
     frame.dataset.focus = '';
   });
   open(decodeURIComponent(location.hash.slice(1)), false);
+  // Поворот телефона меняет раскладку и ширину фрейма: статья подбирает масштаб.
+  const refit = () => frame.contentWindow && frame.contentWindow.postMessage('3bit-refit', '*');
+  addEventListener('resize', refit);
+  addEventListener('orientationchange', refit);
 })();
 </script>
 </body>

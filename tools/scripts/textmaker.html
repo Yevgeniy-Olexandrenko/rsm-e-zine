@@ -333,18 +333,42 @@ main { padding-bottom: calc(8px * var(--s)); }
   for (const [mode, w] of [[42, 6], [32, 8], [64, 4]])
     root.style.setProperty('--k' + mode, w / (8 * advance));
 
-  // Масштаб — целое число точек экрана на точку ZX; при открытии — по
-  // ширине окна, не крупнее x3.
-  const dpr = window.devicePixelRatio || 1, maxZoom = Math.round(6 * dpr);
-  let zoom = Math.max(1, Math.min(Math.round(3 * dpr), Math.floor((innerWidth - 16) * dpr / 256)));
+  // Масштаб — целое число точек экрана на точку ZX; при открытии и при
+  // смене ширины окна (поворот телефона, фрейм оглавления) — по ширине
+  // окна, не крупнее x3.
+  let dpr = window.devicePixelRatio || 1, zoom = 0;
+  const fit = () => Math.max(1, Math.min(Math.round(3 * dpr), Math.floor((innerWidth - 16) * dpr / 256)));
   function setZoom(z) {
-    z = Math.max(1, Math.min(maxZoom, z));
-    const top = scrollY / (zoom / dpr);
+    z = Math.max(1, Math.min(Math.round(6 * dpr), z));
+    const top = zoom ? scrollY / (zoom / dpr) : 0;
     zoom = z;
     root.style.setProperty('--s', zoom / dpr);
-    scrollTo(scrollX, top * zoom / dpr);
+    if (top) scrollTo(scrollX, top * zoom / dpr);
   }
-  setZoom(zoom);
+  setZoom(fit());
+  // Пересчёт — после того, как окно примет новый размер, и только если
+  // сменились ширина окна или плотность точек: высота меняется и от панели
+  // браузера, и от масштаба, выбранного клавишами, его не трогаем.
+  let width = innerWidth, refitting = false;
+  function refit() {
+    if (refitting) return;
+    refitting = true;
+    setTimeout(() => {
+      refitting = false;
+      const d = window.devicePixelRatio || 1;
+      if (innerWidth === width && d === dpr) return;
+      const top = scrollY / (zoom / dpr);
+      width = innerWidth;
+      dpr = d;
+      zoom = fit();
+      root.style.setProperty('--s', zoom / dpr);
+      scrollTo(scrollX, top * zoom / dpr);
+    }, 50);
+  }
+  addEventListener('resize', refit);
+  addEventListener('orientationchange', refit);
+  if (window.ResizeObserver) new ResizeObserver(refit).observe(root);
+  addEventListener('message', e => { if (e.data === '3bit-refit') refit(); });  // от оглавления
 
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
