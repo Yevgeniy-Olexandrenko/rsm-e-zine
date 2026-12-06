@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="{{GENERATOR}}">
+<title>{{TITLE}}</title>
+<!--
+  Статьи папки: слева меню (надписи — шрифтом журнала 8x8), справа — выбранная
+  статья. Адрес статьи — после «#»: index.html#coding открывает coding.html.
+  Страницу пишет tools/scripts/textmaker.py из шаблона
+  tools/scripts/textmaker_index.html (для №01 — extract.py, по меню журнала).
+-->
+<style>
+:root { --s: 2; color-scheme: dark; }
+html, body { margin: 0; height: 100%; background: #000; color: #d7d7d7;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { display: flex; }
+nav { flex: none; box-sizing: border-box; height: 100%; overflow-y: auto;
+  padding: calc(6px * var(--s)) 0 calc(12px * var(--s));
+  border-right: calc(1px * var(--s)) solid #00d7d7; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav ul ul { padding-left: calc(8px * var(--s)); }
+nav .group > .label { display: block; padding: calc(4px * var(--s)) calc(8px * var(--s)) calc(2px * var(--s)); }
+nav a { display: block; padding: calc(1px * var(--s)) calc(8px * var(--s)); color: inherit;
+  text-decoration: none; outline: none; }
+nav a:hover canvas, nav a:focus-visible canvas { filter: brightness(1.19); }
+nav a:focus-visible { box-shadow: inset 0 0 0 1px #00d7d7; }
+nav a.on { background: #00d7d7; }
+canvas.zx { display: block; image-rendering: crisp-edges; image-rendering: pixelated; }
+iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; background: #000; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; }
+@media (max-width: 720px) {
+  body { flex-direction: column; }
+  nav { height: auto; max-height: 40%; border-right: 0;
+    border-bottom: calc(1px * var(--s)) solid #00d7d7; }
+  iframe { height: auto; }
+}
+</style>
+</head>
+<body>
+<nav id="menu" aria-label="Статьи">
+{{MENU}}
+</nav>
+<iframe id="view" title="Статья"></iframe>
+<script type="text/plain" id="font">
+{{FONT}}
+</script>
+<script>
+(() => {
+  'use strict';
+  const CHARMAP = {{CHARMAP}};
+  const CODE = new Map(Array.from(CHARMAP, (ch, i) => [ch, i]));
+  const $ = id => document.getElementById(id);
+  const FONT = Uint8Array.from(atob($('font').textContent.replace(/\s+/g, '')), c => c.charCodeAt(0));
+  const PAL = [];
+  for (const v of [0xD7, 0xFF])
+    for (let c = 0; c < 8; c++) PAL.push([(c >> 1 & 1) * v, (c >> 2 & 1) * v, (c & 1) * v]);
+  const dpr = window.devicePixelRatio || 1, zoom = Math.round(2 * dpr);
+  document.documentElement.style.setProperty('--s', zoom / dpr);
+
+  // Надпись шрифтом 8x8 (FONT32): точки цветом чернил атрибута, бумага
+  // прозрачная; double — двойная высота, как заголовки окон (PDouble).
+  function draw(canvas, text, attr, double) {
+    const chars = Array.from(text, ch => CODE.has(ch) ? CODE.get(ch) : 0x3F);
+    const h = double ? 16 : 8;
+    canvas.width = 8 * chars.length || 1;
+    canvas.height = h;
+    canvas.style.width = canvas.width * zoom / dpr + 'px';
+    canvas.style.height = h * zoom / dpr + 'px';
+    const ctx = canvas.getContext('2d'), img = ctx.createImageData(canvas.width, h);
+    const rgb = PAL[(attr >> 6 & 1) * 8 + (attr & 7)];
+    chars.forEach((c, i) => {
+      for (let y = 0; y < h; y++) {
+        const byte = FONT[2048 + (double ? y >> 1 : y) * 256 + c];
+        for (let b = 0; b < 8; b++) if (byte & 0x80 >> b) {
+          const p = (y * canvas.width + i * 8 + b) * 4;
+          img.data[p] = rgb[0]; img.data[p + 1] = rgb[1]; img.data[p + 2] = rgb[2]; img.data[p + 3] = 255;
+        }
+      }
+    });
+    ctx.putImageData(img, 0, 0);
+  }
+
+  const labels = [];
+  for (const span of document.querySelectorAll('nav .zx')) {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'zx';
+    canvas.setAttribute('aria-hidden', 'true');
+    const group = span.parentElement.classList.contains('group');
+    const top = group && span.closest('ul').parentElement.tagName === 'NAV';
+    const label = { canvas, text: span.textContent, attr: group ? +span.dataset.a : 0x07, top };
+    if (group) span.parentElement.insertBefore(Object.assign(document.createElement('span'),
+                                               { className: 'label' }), span).append(canvas, span);
+    else span.before(canvas);
+    span.classList.replace('zx', 'sr');
+    draw(canvas, label.text, label.attr, top);
+    labels.push(label);
+    span.label = label;
+  }
+
+  // Статья — по адресу после «#», без «.html»; клик открывает её во фрейме.
+  const frame = $('view'), links = Array.from(document.querySelectorAll('nav a'));
+  const title = document.title;
+  const nameOf = a => a.getAttribute('href').replace(/\.html$/i, '');
+  let current = null;
+  function open(name, focus) {
+    const a = links.find(l => nameOf(l) === name) || links[0];
+    if (!a) return;
+    if (current) {
+      current.classList.remove('on');
+      const l = current.querySelector('.sr').label;
+      draw(l.canvas, l.text, 0x07, false);
+    }
+    current = a;
+    a.classList.add('on');
+    a.scrollIntoView({ block: 'nearest' });
+    const l = a.querySelector('.sr').label;
+    draw(l.canvas, l.text, 0x68, false);          // чёрным на голубом
+    document.title = l.text + ' — ' + title;
+    const url = new URL(a.getAttribute('href'), location.href).href;
+    if (frame.dataset.url) frame.contentWindow.location.replace(url);
+    else frame.src = url;
+    frame.dataset.url = url;
+    if (focus) frame.addEventListener('load', () => frame.contentWindow.focus(), { once: true });
+  }
+  for (const a of links)
+    a.addEventListener('click', e => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (location.hash === '#' + nameOf(a)) open(nameOf(a), true);
+      else { location.hash = nameOf(a); frame.dataset.focus = '1'; }
+    });
+  addEventListener('hashchange', () => {
+    open(decodeURIComponent(location.hash.slice(1)), frame.dataset.focus === '1');
+    frame.dataset.focus = '';
+  });
+  open(decodeURIComponent(location.hash.slice(1)), false);
+})();
+</script>
+</body>
+</html>

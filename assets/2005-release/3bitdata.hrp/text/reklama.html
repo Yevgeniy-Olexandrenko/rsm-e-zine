@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="tools/scripts/textmaker.py">
+<title>Реклама</title>
+<!--
+  Статья журнала «3BiT» (Real Soft Makers) так, как её показывает листалка
+  оболочки (RSMView.H): сверху заголовок и кнопки, снизу служебная строка с
+  полосой прокрутки и бегущей строкой. Строки текста рисуются на canvas
+  шрифтами журнала, поверх лежит прозрачный слой с тем же текстом в UTF-8:
+  его можно выделять, копировать и искать. Клавиши: C — цвет текста,
+  + и − — масштаб. Страницу пишет tools/scripts/textmaker.py из шаблона
+  tools/scripts/textmaker.html; формат — tools/FORMATS.md, раздел 4.1.
+-->
+<style>
+:root { --s: 3; --k42: 1; --k32: 1; --k64: 1; color-scheme: dark; }
+html, body { margin: 0; background: #000; }
+canvas { display: block; margin: 0 auto; width: calc(256px * var(--s));
+  image-rendering: crisp-edges; image-rendering: pixelated; }
+header { position: sticky; top: 0; z-index: 2; background: #000; }
+footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; background: #000; }
+main { padding-bottom: calc(8px * var(--s)); }
+#head { cursor: default; }
+#head.button { cursor: pointer; }
+.page { position: relative; width: calc(256px * var(--s)); margin: 0 auto; }
+.layer { position: absolute; inset: 0; overflow: hidden; color: transparent;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: calc(8px * var(--s)); line-height: calc(8px * var(--s)); }
+.layer > div { width: max-content; height: calc(8px * var(--s)); white-space: pre;
+  transform-origin: 0 0; margin-left: calc(2px * var(--s)); transform: scaleX(var(--k42)); }
+.layer > div.f32 { margin-left: 0; transform: scaleX(var(--k32)); }
+.layer > div.f64 { margin-left: 0; transform: scaleX(var(--k64)); }
+.layer ::selection { background: rgba(255, 255, 255, .35); color: transparent; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; }
+</style>
+<noscript><style>
+  canvas { display: none; }
+  .layer { position: static; color: #d7d7d7; }
+  .layer > div { transform: none; }
+</style></noscript>
+</head>
+<body>
+<h1 class="sr">Реклама</h1>
+<header>
+<canvas id="head" width="256" height="16" data-title="Реклама" aria-hidden="true"></canvas>
+</header>
+<main>
+<div class="page">
+<canvas id="text" width="256" height="520" aria-hidden="true"></canvas>
+<div class="layer" id="layer">
+<div></div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">Реклама - двигатель торговли (и не только)</div>
+<div></div>
+<div data-a="0202020202020202020202020202020202020202020202020202020202020202">──────────────────────────────────────────</div>
+<div>  Реклама в данном разделе размещается бе-</div>
+<div>сплатно!</div>
+<div></div>
+<div data-a="0404040404040405050505050505050505050504040404040404040404040404">  Группа Real Soft Makers приглашает к со-</div>
+<div>трудничеству   все   активные  Спекковские</div>
+<div>группы! Пишите! Найдём  о  чем поболтать и</div>
+<div>чем друг другу помочь!</div>
+<div></div>
+<div data-a="0303030303030303030303030303030303030303030303030303030303030303">snail mail:</div>
+<div></div>
+<div data-a="0707070707070707070707070707070707070707070707070707070707070707">   Олександренко Николай Олександрович</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">             ул. Кошевого 13</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">            п. Новая Водолага</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">           Харьковская область</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">                 Украина</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">                  63200</div>
+<div data-a="0303030303030303030303030303030303030303030303030303030303030303">e-mail:</div>
+<div></div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">            cooper_rsm@mail.ru</div>
+<div></div>
+<div data-a="0202020202020202020202020202020202020202020202020202020202020202">               ────────────</div>
+<div></div>
+<div class="f32" data-a="0707070707070707070707070707070707070707070707070707070707070707">   Вниманию жителей Украины!</div>
+<div></div>
+<div>  Предлагаю  вашему вниманию видеоматериал</div>
+<div>со  следующих пати: Парадигмус-02 и Милле-</div>
+<div>ниум. Занимают один CD-диск. Также предла-</div>
+<div data-a="0404040404040404040404040404040404070707070707070707040404040404">гаю  диск с софтом для ZX-Spectrum, причем</div>
+<div>софт самый разнообразный, включая кучу ра-</div>
+<div>зных эмулей.</div>
+<div>  Предлагаю диски с демками для РС - начи-</div>
+<div>ная  со стареньких и заканчивая последними</div>
+<div>поступлениями (большое спасибо Гартфельде-</div>
+<div>ру Денису за оказаную помощь!), есть эмуль</div>
+<div>Амиги + софт под него (включая демки).</div>
+<div>  Продам рабочую плату музыкального сопро-</div>
+<div>цесора  с  самим сопрцессором Yamaha+схема</div>
+<div>подключения - 5$ + почта. Дисковод 5,25" в</div>
+<div>хорошем  состоянии - 4$  + почта. Готовая,</div>
+<div>но  нуждающаяся в настройке, плата zx-ком-</div>
+<div>па - Винница-128 - полный комплект (окромя</div>
+<div>КМ'ок, уж  как забрал ;-p + схема, монтаж-</div>
+<div>ка, все в хорошем состоянии. Кассеты с иг-</div>
+<div>рами  для  zx-48, штук 20. Более подробную</div>
+<div>информацию вы можете получить, написав мне</div>
+<div>по следующим адресам:</div>
+<div></div>
+<div data-a="0303030303030303030303030303030303030303030303030303030303030303">E-mail:</div>
+<div></div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">         sergey_rgb@rambler.ru,</div>
+<div></div>
+<div data-a="0303030303030303030303030303030303030303030303030303030303030303">Бумажный адрес:</div>
+<div></div>
+<div data-a="0707070707070707070707070707070707070707070707070707070707070707">         Сергей Людвигович Лобода</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">              ул.Рабочая,12</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">                с.Михайлин</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">             Казатинский р-н.</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">              Винницкая обл.</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">                 Украина</div>
+<div data-a="0606060606060606060606060606060606060606060606060606060606060606">                  22162.</div>
+<div data-a="0202020202020202020202020202020202020202020202020202020202020202">──────────────────────────────────────────</div>
+</div>
+</div>
+</main>
+<footer>
+<canvas id="status" width="256" height="8" data-ticker="Реклама. 3BIT_01.TRD, 3bitdata.hrp: reklama.txt. Листание: колесо мыши, курсорные клавиши, PgUp/PgDn, кнопки вверху. C - цвет текста, +/- - масштаб.   " aria-hidden="true"></canvas>
+</footer>
+<script type="text/plain" id="font">
+AHBwAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAABQAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQqNwgICBQAABQUABQUCAAICAAIAAgIFBQAFAAUABQIFAAAFAgAABQICAA/ADgHPwA
+AAAAAAAAAAAAAAAAAAAAUFAAAAAgAAAAAAAAAAAAAACI+AAgICAA/AAAOGAAGCAAACCQeGAAICAgAAAAAAAAACCQUCBgYCAQQAAA
+AAAAAHBgcHAQ+HD4cHAAAAAAAHBwcPBw4Pj4cIj4CJCAiIhw8HDwcPiIiIiIiPhwAHAgABAAgAAIADAAgCAQgEAAAAAAAAAAQAAA
+AAAAADgg4FCIcPjw+DD4qHCIqJA4iIhw+PBw+IggiJCIqKjAiIDwuHgAeAAAAAAAAABQAAAAAAAARFR0ICAgUAAAUFAAUFAgACAg
+ACAAICBQUABQAFAAUCBQAABQIAAAUCAgAPwA4Bz8AAAAAAAAAAAAAAAAAAAAAPgAQBAQIAAAcAAACExgAAAA2KhQcHBwAPwAABiQ
+AHioQBBwkNCAAHBwICAgAFAgAAAgkPh4qJBAICBQIAAAAAiYoIiIMICACIiIACAQAECIqIiIiJCAgIiIIAiggNjIiIiIiIAgiIiI
+UIgQQIAQUAAAcIBwCHBAeIAAAKBA0PBw8HBwcOCIiIiIiPggICCguIiAiIBQgKiImJigSNiIiIiIiCCI+FCQiKioQIiACKiIcIDw
+8DBwqHCIqJA4iIhw+BCo3CAgIFAAAFBQAFBQIAAgIAAgACAgUFAAUABQAFAgUAAAUCAAAFAgIAD8AOAc/PBw+Ij4iJCIqKjAiIDw
+uHiAcCAgKCAgaFAAAAhIEAAAAIj4+Pio+DDMAABokABocGAw+JDQYAD4+CAwYADYcPgAIABQoNBgACAgICAAAAAQqCAIMFDw8BBw
+iCAAIPggENiI8ICI8PCA+CAIwICoqIiIiIhwIIiIiCBQIEBAEIgAAAjwgHiIYIjwYBDAQKiIiIiQgIBAiIioUIgQwCAYAKiI8PCA
+UPBwMKiowEio+IiIiIAgiKggkIioqHDo8HjoiAjwiIBQiKiImJigSNiIiIhEVHQgIOBQAODQUPDQUOAAICAAIAAgPFBcfNz8XPzc
+/FD8AFA8PABQ/CAA/ADgHPyIiCCIqFCQiKioQIiACKiI8IgQQCAgAJBwIAAQaCBwAADYqPj4+PgwzAAAkGAASNhwcCCQUJAAICD4
++PgA+PhwACAAUHAgqAAgIPj4APgAIKggcAiQCIggiHgAAEAAECD4+IiAiICAuIggiKCAiKiI8KjwCCCIiKggICBAIBAAAAB4iICI
+8ECIiCAQwECoiIiIkIBwQIhQqCCIICAgIACo+IiIgFCAcAioqKBIiIiIiPCAIHioIJB4qKhIqIgIqHh4iPCAUPBwMKio4Eio+IiI
+EKjcIOAg0PAgEFAQEPAg4Dz8/Dz8/CBcQEAAAEAAAAD8APx8ICB8/CDgPPz84BwAiIAgiKggkHioqHDo8HjoeIDwICAgIPhoAHAg
+0FhwcAAAqNhwcKioAPwAAJAgAFhwYDD4AFBgAPggcDBgANgAIAAAAPgoWJAAICAgICAAYEDIIICI+IiIIIgIACAg+CAAgIiIiJCA
+gIiIIIiQgIiYiICYkIggiFCoUCBAQBAQAAAAiIiAiIBAeIggEKBAqIiI8HCACECIUKhQeEAgICAAuIiIiIBQgKiIyMiQSIiIiIiA
+iCAI+FCQCKioSKiICKhIiIiIgFCAqIjIyJBIiIiIiERUdCAg4FBQ4NBQ0PAA4CAAACAgACA8UHxc/Nxc/Nz8APxQADw8UFD8ACD8
+/OAcAPCIIHioUJAIqKhIqIgIqCiAgFBQIKAAkAAgAFBIAHAAAHBwICAgIAD8AABgcADYqEAQcJBQEPhwICAgIIBQAAAAIABQ8Kho
+ABBAUCAgAGCAcPj4cBBwcCBwcCAgEABAIHCI8HDg+IBwiPhwiPiIiHCAcIhwIHAgUIgg+HAIcAAAAHjwcHh4QAiIcJCQMKiIcIAQ
+gPAwcCBQiAj4OCDgAIiI8PCA+PiocIiIiIiIiHCIgHAgcCCI+Aj4/HDo8PC4iHhw8ID4eKhwiIiIiIiIcIgQqNwgICBQUCBQUFAA
+AAAgAAAgIAAgIFAAUABQUABQAAAgUAAAIFBQIAAg/PzgHACAcCAI+Ij4CPj8cOjw8LjI+HggICBAIAAAAAAgyAAAAAAAAAAAAAAA
+/AAAACAAwCAAACAA2GD4+AAAAAD4AAAAAAAAACAwAAAAAAAAQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAA/AAAAAAAAABwAABgAAAAAACAGAAAAAAAAABwAAAAAABwAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAgAAAQAAAAA
+AAAAAAAAiAAAAAAAAAAAAAAARFR0ICAgUFAgUFBQAAAAIAAAICAAICBQAFAAUFAAUAAAIFAAACBQUCAAIPz84BwAgAAAcCAACAAA
+BAAAAAAAAAAAQBAgAAAAAAAAIAAAAAD//////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+PAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKqqqhgYGBQAABQUABQUGAAYGAAYABgYFBQA
+FAAUABQYFAAAFBgAABQYGAD/APAP/wAAAAAAAAAAAAAAAAAAAAAkJAAAMAgAAAAAAAAAMAAA////////////////////////////
+//////////////8AGGwkEGQQDBgYAAAAAAAEPBg8PAx+PH48PAAYAAAAPDg8fDx4fn48ZjwGZmBCZjx8PHw8fmZmY2ZmfjhAOBgA
+HABgAAYAHgBgGAxgMAAAAAAAAAAwAAAAAAAADABgJEIefHx+Hn7bPGZmZh5jZjx+fDx+Zn5mbGZjY3BjYHxuPgAAAAAAAAAAABgA
+AAAAAAAAVf8YGBgUAAAUFAAUFBgAGBgAGAAYGBQUABQAFAAUGBQAABQYAAAUGBgA/wDwD/8AAAAAAAAAAAAAAAAAAAAAfgAgCEgI
+AAAwAAAEcEgAAP//////////////////////////////////////////ABhsfnxsKAwwDGwQAAAADGY4ZmYcYGAGZmYYGAwAMGZE
+ZmZmbGBiZmYYBmxgZmZmZmZmYBhmZmM8ZgYwYBg8ADY8YDwGPDA+YAAAbDB2fDx8PjY8eGZmY2ZmfhgAMHyZNmBmZjZg22ZmZmw2
+d2ZmZmZmGGbbPGxmY2MwY2AGW2Y8fHx8PDzbPGZmZh5jZjx+VapVGBgYFAAAFBQAFBQYABgYABgAGBgUFAAUABQAFBgUAAAUGAAA
+FBgYAP8A8A//fDx+Zn5mZmZjY+BjYHxuPmA8EBBACBA0SAAABEgQAAD//////////////////////////////////////////wAY
+2CRQGBAYMAw4EAAAABhuGAYMPHx8DDxmGAAYfBgMXGZ8YGZ8YGB+GAZ4YH52ZmZmZjwYZmZjGDwMMDAYZgB4BnxgPmY8Znw4DHgw
+f2ZmZmY7YDBmZmNmZgwYADBIoWZ8fGA2fDwMbm54Nn9+ZmZmYBhm2xhsZmtrPnt8PntmBmBmYGxm22Zubmw2d2ZmZgBV/xgY+BQA
++PQU/PQU+AAYGAAYABgfFBcf9/8X//f/FP8AFB8fABT/GAD/APAP/2ZmGGbbPGZma2tgY2AGe2Z8ZgggQAgASEg4AAhIIDgA////
+//////////////////////////////////////8AGAAkfDAqADAMfHwAfAAwdhg8BmwGZhhmPgAYMAAMGFx+ZmBmYHhuZhhmeGBm
+fmZ8anwGGGZmaxgYGDAYGAAAMD5mYGZ8MGZmGAx4MGtmZmZmMDwwZmZrPGYYMAAYAKF+ZmZgNmA8Bn5+eDZrZmZmfGAYPtsYbD5r
+azNtZgZbPj58fGBsfDwMfn54Nn9+ZmaqqqoY+Bj0/BgEFAQE/Bj4H///H///GBcQEAAAEAAAAP8A/x8YGB/XGPgf///wDwBmYBg+
+2xhmPmtrfHt8Pns+YHwQEEAIfAAwOABISHg4AP//////////////////////////////////////////AAAAfhRsRAAwDDgQMAAw
+YGYYYGZ+ZmYYZgYYGBh8GABAZmZmZmBgZmYYZmxmZm5mYGxsZhhmPH88GDAwDBgAADBmZmBmYDA+ZhhsbDBrZmZ8PjAGMGY8f2Y+
+MBgAMACZZmZmYDZg22Z2dmw2Y2ZmZmBmGAZ+PGwGa2szbWYGWzZmZmZgbGDbZnZ2bDZrZmZmAFX/GBj4FBT49BT0/AD4GAAAGBgA
+GB8UHxf/9xf/9/8A/xQAHx8UFP8AGP//8A8AfGYYBn48ZgZra2ZtZgZ7NmBgJEhASAAkAAAAMAAAOAD/////////////////////
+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
+</script>
+<script type="text/plain" id="sprites">
+
+</script>
+<script type="text/plain" id="buttons">
+//zVVoACwAKAAsACjDLGYIPCwYCAAsAAgALAAH6qAAD//NVWgALAAoACwAKBgsPAhmLMMIACwACAAsAAfqoAAP/81VaAAsACjDLG
+YovSzbCGYsPAgYLAAIACwAB+qgAA//zVVoACwAKBgsPChmLNsIvSxmCMMsAAgALAAH6qAAD//NVWgALOipLa0KqYisyIhorCiJKK
+3IiAAsAAfqoAAP/81VaAAsIChgLP8p/6z/iGOsI4gDrAEIACwAB+qgAA
+</script>
+<script type="text/plain" id="statusline">
+7f///9UBVV3d1f9//9UAAV////1WAAAAAAAAAAAAAH/Xr/+qqqqqqqqqrdqqAACAAAACqqoAAAAAAAAAAAAAa64AAAAAAAAAAAAA
+7/78/Fz+bPt1VgAAAAAAAAAAAAB/TAAAAAAAAAAAAABvqg7mgDj+OqqqAAAAAAAAAAAAAGusAAAAAAAAAAAAAG/9XPw9umy71VYA
+AAAAAAAAAAAAfc4AAAAAAAAAAAAA76qO5py6bLqqqgAAAAAAAAAAAABrt///dERFd3d3d//f9A7mXbr+OFVWAAAAAAAAAAAAAHXN
+/+6qqqqqqqqqrX6q/Pycumz+qqoAAAAAAAAAAAAAawUFBQUFBQUFBQUFBQUFBQUFBQUFBUZGRkZGRkZGRkYF
+</script>
+<script>
+(() => {
+  'use strict';
+  // Байт текста -> символ страницы (textmaker.CHARMAP) и обратно.
+  const CHARMAP = "\u2400\u263a\u263b\u2665\u2666\u2663\u2660\u2022\u25d8\u25cb\u25d9\u2642\u2640\u266a\u266b\u263c\u25ba\u25c4\u2195\u203c\u00b6\u00a7\u25ac\u21a8\u2191\u2193\u2192\u2190\u221f\u2194\u25b2\u25bc !\"#$%&'()*+,-./0123456789:;\u003c=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00a9\u0410\u0411\u0412\u0413\u0414\u0415\u0416\u0417\u0418\u0419\u041a\u041b\u041c\u041d\u041e\u041f\u0420\u0421\u0422\u0423\u0424\u0425\u0426\u0427\u0428\u0429\u042a\u042b\u042c\u042d\u042e\u042f\u0430\u0431\u0432\u0433\u0434\u0435\u0436\u0437\u0438\u0439\u043a\u043b\u043c\u043d\u043e\u043f\u2591\u2592\u2593\u2502\u2524\u2561\u2562\u2556\u2555\u2563\u2551\u2557\u255d\u255c\u255b\u2510\u2514\u2534\u252c\u251c\u2500\u253c\u255e\u255f\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u2567\u2568\u2564\u2565\u2559\u2558\u2552\u2553\u256b\u256a\u2518\u250c\u2588\u2584\u258c\u2590\u2580\u0440\u0441\u0442\u0443\u0444\u0445\u0446\u0447\u0448\u0449\u044a\u044b\u044c\u044d\u044e\u044f\u0401\u0451\u0404\u0454\u0407\u0457\u040e\u045e\u00b0\u2219\u00b7\u221a\u2116\u00a4\u25a0\u00a0";
+  const CODE = new Map(Array.from(CHARMAP, (ch, i) => [ch, i]));
+  const GLOBAL = 0x04;                  // атрибут «глобальный цвет»
+  const $ = id => document.getElementById(id);
+  const unbase64 = id => Uint8Array.from(atob($(id).textContent.replace(/\s+/g, '')),
+                                         c => c.charCodeAt(0));
+  // FONT42, FONT32, FONT64 по 2048 байт: байт глифа — строка * 256 + код.
+  const FONT = unbase64('font');
+  const SPR = unbase64('sprites');
+  const BUTTONS = unbase64('buttons');  // Buttons.C: 6 кнопок 16x16, по 2 байта на ряд
+  const STATUS = unbase64('statusline'); // 4bitspr1.C: 8 рядов по 32 байта, 32 атрибута
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Палитра ZX: обычные цвета — #D7, BRIGHT — #FF (как в scr2png.py).
+  const PAL = [];
+  for (const v of [0xD7, 0xFF])
+    for (let c = 0; c < 8; c++) PAL.push([(c >> 1 & 1) * v, (c >> 2 & 1) * v, (c & 1) * v]);
+
+  function codes(text, n) {
+    const out = new Uint8Array(n).fill(0x20);
+    let i = 0;
+    for (const ch of text) {
+      if (i === n) break;
+      const c = CODE.get(ch);
+      out[i++] = c === undefined ? 0x3F : c;
+    }
+    return out;
+  }
+
+  // Закраска: rows рядов пикселей по 32 байта, атрибут на колонку.
+  let flashOn = false;
+  function paint(img, y0, rows, px, attrOf) {
+    const d = img.data;
+    for (let col = 0; col < 32; col++) {
+      const a = attrOf(col), bright = a >> 6 & 1;
+      let ink = PAL[bright * 8 + (a & 7)], paper = PAL[bright * 8 + (a >> 3 & 7)];
+      if (a & 0x80 && flashOn) [ink, paper] = [paper, ink];
+      for (let r = 0; r < rows; r++) {
+        const byte = px[r * 32 + col];
+        let p = ((y0 + r) * 256 + col * 8) * 4;
+        for (let bit = 0x80; bit; bit >>= 1, p += 4) {
+          const rgb = byte & bit ? ink : paper;
+          d[p] = rgb[0]; d[p + 1] = rgb[1]; d[p + 2] = rgb[2]; d[p + 3] = 255;
+        }
+      }
+    }
+  }
+
+  // ------ Текст статьи ------
+
+  // Спрайт по номеру: цепочка записей, как ищет FindNew.
+  function findSprite(n) {
+    let off = 0;
+    for (let k = 0; k < 256 && off >= 0 && off + 5 <= SPR.length && SPR[off]; k++) {
+      if (SPR[off] === n) return { w: SPR[off + 3], data: off + 5 };
+      off = (SPR[off + 1] | SPR[off + 2] << 8) - 0xC000;
+    }
+    return null;
+  }
+
+  // Пиксели строки: 8 рядов по 32 байта (Print42, Print32, Print64).
+  function pixels(mode, c) {
+    const px = new Uint8Array(256);
+    for (let r = 0; r < 8; r++) {
+      const o = r * 32;
+      if (mode === 32) {
+        const f = 2048 + r * 256;
+        for (let i = 0; i < 32; i++) px[o + i] = FONT[f + c[i]];
+      } else if (mode === 64) {         // глиф 4x8 лежит в обеих тетрадах
+        const f = 4096 + r * 256;
+        for (let i = 0; i < 64; i++) px[o + (i >> 1)] |= FONT[f + c[i]] & (i & 1 ? 0x0F : 0xF0);
+      } else {                          // 42 символа по 6 точек, с точки 2
+        const f = r * 256;
+        for (let i = 0; i < 42; i++) {
+          const x = 2 + 6 * i, b = x >> 3;
+          const v = (FONT[f + c[i]] >> 2) << (10 - (x & 7));
+          px[o + b] |= v >> 8;
+          if (b < 31) px[o + b + 1] |= v & 0xFF;
+        }
+      }
+    }
+    return px;
+  }
+
+  // Строки: шрифт — класс, текст — содержимое, data-a — 32 атрибута
+  // (нет — все «глобальные»), data-s — спрайт «номер,колонка».
+  const lines = Array.from($('layer').children, div => {
+    const mode = div.classList.contains('f32') ? 32 : div.classList.contains('f64') ? 64 : 42;
+    const px = pixels(mode, codes(div.textContent, mode));
+    const attrs = div.dataset.a
+      ? Uint8Array.from(div.dataset.a.match(/../g), h => parseInt(h, 16))
+      : new Uint8Array(32).fill(GLOBAL);
+    const own = new Int16Array(32).fill(-1);    // атрибуты спрайта
+    if (div.dataset.s) {
+      const [n, x] = div.dataset.s.split(',').map(Number), s = findSprite(n);
+      if (s) for (let i = 0; i < s.w; i++) {
+        const col = x - 1 + i;
+        if (col < 0 || col > 31) continue;
+        for (let r = 0; r < 8; r++) px[r * 32 + col] = SPR[s.data + r * s.w + i] || 0;
+        own[col] = SPR[s.data + 8 * s.w + i] || 0;
+      }
+    }
+    return { px, attrs, own };
+  });
+
+  const store = {
+    get(key, def) {
+      try { const v = localStorage.getItem('3bit.' + key); return v === null ? def : +v; }
+      catch (e) { return def; }
+    },
+    set(key, v) { try { localStorage.setItem('3bit.' + key, v); } catch (e) { /* file:// */ } },
+  };
+
+  // Глобальный цвет меняется по кругу #04 -> #05 -> #06 -> #07 (Chg_INK).
+  let ink = store.get('ink', GLOBAL);
+  if (!(ink >= 4 && ink <= 7)) ink = GLOBAL;
+  const attrOf = (L, col) => L.own[col] >= 0 ? L.own[col]
+                          : L.attrs[col] === GLOBAL ? ink : L.attrs[col];
+  const canvas = $('text'), ctx = canvas.getContext('2d');
+  const img = lines.length ? ctx.createImageData(256, lines.length * 8) : null;
+  const drawLine = i => paint(img, i * 8, 8, lines[i].px, col => attrOf(lines[i], col));
+  function drawText() {
+    if (!img) return;
+    lines.forEach((_, i) => drawLine(i));
+    ctx.putImageData(img, 0, 0);
+  }
+  const flashing = lines.map((_, i) => i).filter(i => {
+    for (let col = 0; col < 32; col++) if (attrOf(lines[i], col) & 0x80) return true;
+    return false;
+  });
+  if (flashing.length && !still) setInterval(() => {      // FLASH: 16 кадров
+    flashOn = !flashOn;
+    for (const i of flashing) { drawLine(i); ctx.putImageData(img, 0, 0, 0, i * 8, 256, 8); }
+  }, 320);
+  function setInk(v) {
+    ink = v;
+    store.set('ink', v);
+    drawText();
+  }
+  setInk(ink);
+
+  // ------ Заголовок и кнопки (строки 0–1 листалки) ------
+
+  // Заголовок: 20 символов шрифтом 8x8 двойной высоты (PDouble), ярко-белый
+  // на чёрном, BRIGHT мигает раз в 8 кадров (Flash_T). Кнопки — Buttons.C
+  // в колонках 20–31, кнопка n (1–6) — в колонке 32 - 2n (ViewOPN, FindPic).
+  const head = $('head'), hctx = head.getContext('2d'), himg = hctx.createImageData(256, 16);
+  const title = codes(head.dataset.title, 20), hpx = new Uint8Array(16 * 32);
+  for (let y = 0; y < 16; y++)
+    for (let i = 0; i < 20; i++) hpx[y * 32 + i] = FONT[2048 + (y >> 1) * 256 + title[i]];
+  function drawButton(n, pressed) {           // нажатая сдвинута на ряд вниз (Butt_DW)
+    const col = 32 - 2 * n, data = (n - 1) * 32;
+    for (let y = 0; y < 16; y++)
+      for (let k = 0; k < 2; k++)
+        hpx[y * 32 + col + k] = pressed ? (y ? BUTTONS[data + (y - 1) * 2 + k] : 0)
+                                        : BUTTONS[data + y * 2 + k];
+  }
+  for (let n = 1; n <= 6; n++) drawButton(n, false);
+  let bright = true;
+  function drawHead() {
+    paint(himg, 0, 16, hpx, col => col < 20 ? (bright ? 0x47 : 0x07) : (col & 1 ? 0x45 : 0x05));
+    hctx.putImageData(himg, 0, 0);
+  }
+  drawHead();
+  if (!still) setInterval(() => { bright = !bright; drawHead(); }, 160);
+
+  // Кнопки: 1 — строка вниз, 2 — строка вверх, 3 — страница вниз,
+  // 4 — страница вверх; 5 (меню «Сервис») и 6 (выход) пока ничего не делают.
+  const zoomOf = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'));
+  function buttonAt(e) {
+    const col = Math.floor(e.offsetX / (8 * zoomOf()));
+    return col >= 20 && col < 32 ? (32 - (col & ~1)) / 2 : 0;
+  }
+  function act(n) {
+    const line = 8 * zoomOf();
+    const pageLines = Math.max(1, Math.floor((innerHeight - 24 * zoomOf()) / line) - 1);
+    const step = { 1: line, 2: -line, 3: pageLines * line, 4: -pageLines * line }[n];
+    if (step) scrollBy(0, step);
+  }
+  let pressed = 0;
+  function release() {
+    if (!pressed) return;
+    drawButton(pressed, false);
+    drawHead();
+    pressed = 0;
+  }
+  head.addEventListener('mousemove', e => head.classList.toggle('button', buttonAt(e) > 0));
+  head.addEventListener('mousedown', e => {
+    const n = buttonAt(e);
+    if (!n) return;
+    e.preventDefault();
+    pressed = n;
+    drawButton(n, true);
+    drawHead();
+  });
+  head.addEventListener('mouseup', e => {
+    const n = pressed;
+    release();
+    if (n && n === buttonAt(e)) act(n);
+  });
+  head.addEventListener('mouseleave', release);
+
+  // ------ Служебная строка (строка 23 листалки) ------
+
+  // 4bitspr1.C, на нём полоса прокрутки — ряды 3–4 колонок 1–10, 80 точек
+  // (PrintSB), и бегущая строка — колонки 21–30: символы 4x8 (левая тетрада
+  // FONT64), сдвиг на точку за кадр, справа налево (MovLine).
+  const status = $('status'), sctx = status.getContext('2d'), simg = sctx.createImageData(256, 8);
+  const spx = STATUS.slice(0, 256), sattr = STATUS.slice(256, 288);
+  const ticker = codes(status.dataset.ticker, status.dataset.ticker.length);
+  const strip = [];                           // точки бегущей строки по колонкам
+  for (const c of ticker)
+    for (let j = 0; j < 4; j++) {
+      let column = 0;
+      for (let r = 0; r < 8; r++) if (FONT[4096 + r * 256 + c] & (0x80 >> j)) column |= 1 << r;
+      strip.push(column);
+    }
+  const start = performance.now();
+  let lastBar = -1, lastShift = -1;
+  function drawStatus(now) {
+    const room = document.documentElement.scrollHeight - innerHeight;
+    const bar = room > 0 ? Math.min(79, Math.round(scrollY / room * 79)) : 0;
+    const shift = still || !strip.length ? 80 : Math.floor((now - start) * 50 / 1000);
+    if (bar !== lastBar || shift !== lastShift) {
+      lastBar = bar;
+      lastShift = shift;
+      const px = spx.slice();
+      for (const r of [3, 4])
+        for (let i = 0; i < 10; i++) {
+          const fill = Math.max(0, Math.min(8, bar - 8 * i));
+          px[r * 32 + 1 + i] = (0xFF00 >> fill) & 0xFF;
+        }
+      for (let x = 0; x < 80; x++) {          // x — точка окна от колонки 21
+        const k = shift - 80 + x;
+        const column = k < 0 || !strip.length ? 0 : strip[k % strip.length];
+        const b = 21 * 8 + x;
+        for (let r = 0; r < 8; r++) {
+          const i = r * 32 + (b >> 3), bit = 0x80 >> (b & 7);
+          px[i] = column >> r & 1 ? px[i] | bit : px[i] & ~bit;
+        }
+      }
+      paint(simg, 0, 8, px, col => sattr[col]);
+      sctx.putImageData(simg, 0, 0);
+    }
+    if (!still) requestAnimationFrame(drawStatus);
+  }
+  if (still) addEventListener('scroll', () => drawStatus(0), { passive: true });
+  drawStatus(start);
+
+  // ------ Прозрачный текст и масштаб ------
+
+  // Моноширинный шрифт слоя растягивается до 6, 8 и 4 точек.
+  const root = document.documentElement;
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = '100px ' + getComputedStyle($('layer')).fontFamily;
+  const advance = m.measureText('0'.repeat(64)).width / 64 / 100;
+  for (const [mode, w] of [[42, 6], [32, 8], [64, 4]])
+    root.style.setProperty('--k' + mode, w / (8 * advance));
+
+  // Масштаб — целое число точек экрана на точку ZX; при открытии — по
+  // ширине окна, не крупнее x3.
+  const dpr = window.devicePixelRatio || 1, maxZoom = Math.round(6 * dpr);
+  let zoom = Math.max(1, Math.min(Math.round(3 * dpr), Math.floor((innerWidth - 16) * dpr / 256)));
+  function setZoom(z) {
+    z = Math.max(1, Math.min(maxZoom, z));
+    const top = scrollY / (zoom / dpr);
+    zoom = z;
+    root.style.setProperty('--s', zoom / dpr);
+    scrollTo(scrollX, top * zoom / dpr);
+  }
+  setZoom(zoom);
+
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'KeyC') setInk((ink + 1 & 3) | 4);
+    else if (e.code === 'Equal' || e.code === 'NumpadAdd') setZoom(zoom + 1);
+    else if (e.code === 'Minus' || e.code === 'NumpadSubtract') setZoom(zoom - 1);
+    else return;
+    e.preventDefault();
+  });
+  // Цвет, выбранный на другой странице (или в другой вкладке).
+  addEventListener('storage', e => {
+    if (e.key === '3bit.ink' && +e.newValue >= 4 && +e.newValue <= 7 && +e.newValue !== ink)
+      setInk(+e.newValue);
+  });
+})();
+</script>
+</body>
+</html>

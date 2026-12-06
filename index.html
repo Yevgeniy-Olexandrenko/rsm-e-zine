@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«3BiT» — электронный журнал для ZX Spectrum</title>
+<meta name="description" content="Статьи электронного журнала «3BiT» (Real Soft Makers) для ZX Spectrum так, как их показывала оболочка журнала.">
+<!--
+  Главная страница сайта на GitHub Pages: сайт строится из корня ветки main,
+  ссылки ведут на страницы статей в assets/ (их пишут tools/scripts/extract.py
+  и tools/scripts/textmaker.py). Файл .nojekyll рядом отключает обработку Jekyll.
+-->
+<style>
+:root { color-scheme: dark; --cyan: #00d7d7; --yellow: #ffff00; --white: #d7d7d7; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; color: var(--white);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 816px; margin: 0 auto; padding: 32px 24px 48px; }
+.screen { display: block; width: 100%; max-width: 768px; margin: 0 auto 28px;
+  image-rendering: crisp-edges; image-rendering: pixelated;
+  border: 24px solid #000; outline: 2px solid var(--cyan); }
+h1 { margin: 0 0 8px; font-size: 28px; color: #fff; letter-spacing: .02em; }
+h2 { margin: 36px 0 12px; font-size: 18px; color: var(--yellow); text-transform: uppercase;
+  letter-spacing: .08em; }
+p { margin: 0 0 12px; }
+a { color: var(--cyan); }
+.sections { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.sections a { display: block; height: 100%; padding: 14px 16px; text-decoration: none;
+  color: var(--white); border: 2px solid var(--cyan); background: #000; }
+.sections a:hover, .sections a:focus-visible { background: var(--cyan); color: #000; outline: none; }
+.sections a:hover b, .sections a:focus-visible b { color: #000; }
+.sections b { display: block; margin-bottom: 4px; color: #fff; font-size: 17px; }
+.sections small { display: block; font-size: 14px; opacity: .85; }
+ul.plain { margin: 0; padding-left: 20px; }
+ul.plain li { margin: 4px 0; }
+code { font: 14px ui-monospace, Consolas, monospace; color: #fff; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 2px solid #222; font-size: 14px; color: #8a8a8a; }
+</style>
+</head>
+<body>
+<main>
+<img class="screen" src="assets/2005-release/boot/%21screen%21.%23.png" width="768" height="576"
+     alt="Заставка журнала «3BiT» №01: логотип 3BIT MAGAZINE, (C) 2004 by P7S">
+
+<h1>«3BiT» — электронный журнал для ZX Spectrum</h1>
+<p>Дисковый журнал группы <b>Real Soft Makers (RSM)</b>. Первый номер вышел в начале 2005 года, второй был подготовлен, но на Spectrum так и не вышел.</p>
+<p>Здесь статьи можно читать в браузере так, как их показывала листалка журнала: тремя шрифтами (42, 32 и 64 символа в строке), в цвете и с картинками-спрайтами. Текст при этом настоящий: его можно выделять, копировать и искать. Клавиша <code>C</code> меняет цвет текста, как в журнале, <code>+</code> и <code>−</code> — масштаб.</p>
+
+<h2>Читать</h2>
+<ul class="sections">
+  <li><a href="assets/2005-release/3bitdata.hrp/text/index.html">
+    <b>«3BiT» №01</b>
+    <small>Январь 2005. 34 статьи, меню — как «Содержание» в журнале.</small></a></li>
+  <li><a href="assets/3bit01-unpublished/index.html">
+    <b>Не вошедшее в №01</b>
+    <small>Четыре статьи с рабочего диска разработчиков журнала.</small></a></li>
+  <li><a href="assets/3bit02-webversion/index.html">
+    <b>«3BiT» №2</b>
+    <small>Статьи второго номера в формате Text Maker, как их готовили для оболочки.</small></a></li>
+  <li><a href="tools/textmaker/help.html">
+    <b>Text Maker 1.01</b>
+    <small>Справка редактора, в котором писались статьи (Fast Group, 1999).</small></a></li>
+</ul>
+
+<h2>Образы дисков</h2>
+<p>Запускаются в любом эмуляторе ZX Spectrum с TR-DOS и 128K памяти (Unreal Speccy, ZXMAK2, Fuse и др.).</p>
+<ul class="plain">
+  <li><a href="release/2005-release/3BIT_01.TRD" download><code>3BIT_01.TRD</code></a> — оригинальный образ №01 (январь 2005);</li>
+  <li><a href="release/2026-rebuild/3BIT_01.TRD" download><code>3BIT_01.TRD</code></a> — образ, собранный из исходников и материалов: файлы побайтно совпадают с оригиналом, мусор вне файлов вычищен;</li>
+  <li><a href="release/2004-demo/3BIT_DEMO.TRD" download><code>3BIT_DEMO.TRD</code></a> — демо-версия журнала (2004), запуск — <code>RUN "3BITdemo"</code>.</li>
+</ul>
+
+<h2>Проект</h2>
+<p>Репозиторий <a href="https://github.com/Yevgeniy-Olexandrenko/rsm-e-zine">rsm-e-zine</a> — восстановление журнала: извлечённые с диска материалы, уцелевшие и восстановленные исходники оболочки и инструменты, которые собирают из них образ диска. Подробности — в README репозитория.</p>
+
+<footer>Real Soft Makers (RSM). Авторы журнала и статей указаны в самом номере, в статье <a href="assets/2005-release/3bitdata.hrp/text/index.html#credits">«Credits»</a>.</footer>
+</main>
+</body>
+</html>

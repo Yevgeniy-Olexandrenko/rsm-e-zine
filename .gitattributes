@@ -6,7 +6,7 @@
 * text=auto eol=lf
 
 # Disk data: bytes as on the disks (CP866 texts with CR, binaries) and the
-# readable copies and pictures extract.py writes next to them.
+# article pages, readable copies and pictures written next to them.
 assets/** -text
 release/** -text
 # Manifests: written by extract.py with LF.
@@ -15,11 +15,10 @@ assets/*/manifest.toml text eol=lf
 # Sources: Alasm texts (UTF-8, CRLF), windata.toml (CRLF), binary blocks.
 sources/** -text
 
-# Text Maker help: original and sprites as taken from the disk.
+# Text Maker help: original and sprites as taken from the disk
+# (its page help.html is LF text, as textmaker.py writes it).
 tools/textmaker/help.txt -text
 tools/textmaker/help.spr -text
-# Its readable copy: CRLF, as textmaker.py writes it.
-tools/textmaker/help.utf8.txt text eol=crlf
 
 # Hrust Library documents as converted from the HRiP distribution (CRLF).
 tools/hrust/docs/** -text

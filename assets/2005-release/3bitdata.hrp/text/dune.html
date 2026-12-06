@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="tools/scripts/textmaker.py">
+<title>Dune на Speccy</title>
+<!--
+  Статья журнала «3BiT» (Real Soft Makers) так, как её показывает листалка
+  оболочки (RSMView.H): сверху заголовок и кнопки, снизу служебная строка с
+  полосой прокрутки и бегущей строкой. Строки текста рисуются на canvas
+  шрифтами журнала, поверх лежит прозрачный слой с тем же текстом в UTF-8:
+  его можно выделять, копировать и искать. Клавиши: C — цвет текста,
+  + и − — масштаб. Страницу пишет tools/scripts/textmaker.py из шаблона
+  tools/scripts/textmaker.html; формат — tools/FORMATS.md, раздел 4.1.
+-->
+<style>
+:root { --s: 3; --k42: 1; --k32: 1; --k64: 1; color-scheme: dark; }
+html, body { margin: 0; background: #000; }
+canvas { display: block; margin: 0 auto; width: calc(256px * var(--s));
+  image-rendering: crisp-edges; image-rendering: pixelated; }
+header { position: sticky; top: 0; z-index: 2; background: #000; }
+footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; background: #000; }
+main { padding-bottom: calc(8px * var(--s)); }
+#head { cursor: default; }
+#head.button { cursor: pointer; }
+.page { position: relative; width: calc(256px * var(--s)); margin: 0 auto; }
+.layer { position: absolute; inset: 0; overflow: hidden; color: transparent;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: calc(8px * var(--s)); line-height: calc(8px * var(--s)); }
+.layer > div { width: max-content; height: calc(8px * var(--s)); white-space: pre;
+  transform-origin: 0 0; margin-left: calc(2px * var(--s)); transform: scaleX(var(--k42)); }
+.layer > div.f32 { margin-left: 0; transform: scaleX(var(--k32)); }
+.layer > div.f64 { margin-left: 0; transform: scaleX(var(--k64)); }
+.layer ::selection { background: rgba(255, 255, 255, .35); color: transparent; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap; }
+</style>
+<noscript><style>
+  canvas { display: none; }
+  .layer { position: static; color: #d7d7d7; }
+  .layer > div { transform: none; }
+</style></noscript>
+</head>
+<body>
+<h1 class="sr">Dune на Speccy</h1>
+<header>
+<canvas id="head" width="256" height="16" data-title="Dune на Speccy" aria-hidden="true"></canvas>
+</header>
+<main>
+<div class="page">
+<canvas id="text" width="256" height="1064" aria-hidden="true"></canvas>
+<div class="layer" id="layer">
+<div class="f32" data-a="0707070707070707070707070707070707070707070707070707070707070707">            Ждёмс...</div>
+<div class="f64" data-a="0505050505050505050505050505050505050505050505050505050505050505">(c) Сосюра Игорь</div>
+<div data-a="0202020202020202020202020202020202020202020202020202020202020202">──────────────────────────────────────────</div>
+<div data-a="4646464646464646464604040404040404040404040404040404040404040404"> От редакции: Представляем вашему вниманию</div>
+<div>небольшое описание  будующего хита из мира</div>
+<div>стратегических игрушек. Итак...</div>
+<div></div>
+<div data-s="1,8"></div>
+<div data-s="2,8"></div>
+<div data-s="3,8"></div>
+<div data-s="4,8"></div>
+<div data-s="5,8"></div>
+<div data-s="6,8"></div>
+<div data-s="7,8"></div>
+<div data-s="8,8"></div>
+<div data-s="9,8"></div>
+<div data-s="10,8"></div>
+<div class="f32" data-a="0707070707070707070707070707070707070707070707070707070707070707">     Системные требования:</div>
+<div></div>
+<div data-a="4141414141410404040404040404040404040404040404040404040404040404">Минимум: Процессор Z-80 (71680 тактов, т.е</div>
+<div>Pentagon-ориентируемый),   память   256КБ,</div>
+<div>Клавиатура, AY и дисковод.</div>
+<div></div>
+<div data-a="4141414141414141414141040404040404040404040404040404040404040404">Рекомендуемые: Процессор Z-80 (турбо режим</div>
+<div>143360  тактов  и  более),  память  256КБ,</div>
+<div>Клавиатура,  Кемпстон-Мышь,  AY, GS  (128k</div>
+<div>минимум), модем  (14400 б/с минимум) и ди-</div>
+<div>сковод.</div>
+<div class="f32" data-a="0707070707070707070707070707070707070707070707070707070707070707">          Возможности:</div>
+<div></div>
+<div data-a="4141414141410404040404040404040404040404040404040404040404040404">Музыка: АY, General Sound</div>
+<div data-a="4141414141410404040404040404040404040404040404040404040404040404">Эффекты: AY, General Sound</div>
+<div data-a="4141414141040404040404040404040404040404040404040404040404040404">Голос: General Ssound</div>
+<div data-a="4141414141040404040404040404040404040404040404040404040404040404">Модем: только ХАЙЕС модем!</div>
+<div data-s="11,1"></div>
+<div data-s="12,1"></div>
+<div data-s="13,1"></div>
+<div data-s="14,1"></div>
+<div data-s="15,1"></div>
+<div data-s="16,1"></div>
+<div data-s="17,1"></div>
+<div data-s="18,1"></div>
+<div data-s="19,1"></div>
+<div data-s="20,1"></div>
+<div data-s="21,1"></div>
+<div data-s="22,1"></div>
+<div data-s="23,1"></div>
+<div data-s="24,1"></div>
+<div data-s="25,1"></div>
+<div data-s="26,1"></div>
+<div data-s="27,1"></div>
+<div data-s="28,1"></div>
+<div data-s="29,1"></div>
+<div data-s="30,1"></div>
+<div data-s="31,1"></div>
+<div data-s="32,1"></div>
+<div data-s="33,1"></div>
+<div data-s="34,1"></div>
+<div></div>
+<div class="f32" data-a="0707070707070707070707070707070707070707070707070707070707070707">            Игра</div>
+<div></div>
+<div>  Игра будет в точности (и немного более),</div>
+<div>как и на SEGA. В игре будет:</div>
+<div></div>
+<div>128  заводов,  13  видов:  Конструкторский</div>
+<div>двор, Ветряк, Очистительный  завод, Радар,</div>
+<div>Хранилище, Машинная  фабрика, Казармы, Пу-</div>
+<div>шечная  башня,  Ракетная  башня, Ремонтный</div>
+<div>завод, Фабрика Выс. технологий, Космопорт,</div>
+<div>Дворец.</div>
+<div></div>
+<div>128 юнитов, 17 видов: Джип, Джипарез, Ком-</div>
+<div>байн,  Строймашина,  Танк, Катюша, Осадный</div>
+<div>танк,  Звуковой  танк, Разрушитель, Девиа-</div>
+<div>тор,  Солдат,  Пехота,  Десантник, Десант,</div>
+<div>Саботер, Бомж, Бомжи.</div>
+<div></div>
+<div>12  червей,  4  типа:  ребенок, подросток,</div>
+<div>юноша и взрослый. Каждый из типов реагиру-</div>
+<div>ет  на обьекты по-разному, также они умеют</div>
+<div>размножаться.</div>
+<div></div>
+<div>48 юнитов авиации,2 типов: Самолет и Стре-</div>
+<div>коза.</div>
+<div></div>
+<div>Мультикарта с 32 цветами 64х64 клеток. При</div>
+<div>этом  границы  карты в разных миссия могут</div>
+<div>быть различны. Анимированный курсор с воз-</div>
+<div>можностью  превращения  в  другие (выбор и</div>
+<div>т.п.). 16 видов Теней войны.</div>
+<div></div>
+<div>  Игра  может  быть  как цветная (при этом</div>
+<div>настраивается  цвет Тени войны), так и мо-</div>
+<div>нохром.</div>
+<div>  Существуют  также 4 вида гор и есть ска-</div>
+<div>лы.</div>
+<div data-s="35,1"></div>
+<div data-s="36,1"></div>
+<div data-s="37,1"></div>
+<div data-s="38,1"></div>
+<div data-s="39,1"></div>
+<div data-s="40,1"></div>
+<div data-s="41,1"></div>
+<div data-s="42,1"></div>
+<div data-s="43,1"></div>
+<div data-s="44,1"></div>
+<div data-s="45,1"></div>
+<div data-s="46,1"></div>
+<div data-s="47,1"></div>
+<div data-s="48,1"></div>
+<div data-s="49,1"></div>
+<div data-s="50,1"></div>
+<div data-s="51,1"></div>
+<div data-s="52,1"></div>
+<div data-s="53,1"></div>
+<div data-s="54,1"></div>
+<div data-s="55,1"></div>
+<div data-s="56,1"></div>
+<div data-s="57,1"></div>
+<div data-s="58,1"></div>
+<div>  Будет  голос  (только на GS). Графика  в</div>
+<div>точности (и более), как и на SEGA. Компью-</div>
+<div>тер  научится   думать  и  РАССТРАИВАТЬСЯ,</div>
+<div>тобишь развиваться!!! Можно  будет выбрать</div>
+<div>уровень  сложности, при  котором компьютер</div>
+<div>по-разному  думает!!! Возможен будет выбор</div>
+<div>обьектов и послание их на мультикарте.</div>
+<div></div>
+<div data-a="0707070707070707070707070707070707070707070707070707070707070707">            Вообщем, ждите!</div>
+<div></div>
+<div class="f64" data-a="0606060606060606060606060606060606060606060606060606060606060606">Официальный адрес сайта: www.zx-dune.da.ru</div>
+<div class="f64" data-a="0505050505050505050505050505050505050505050505050505050505050505">Автору можно написать по адресу: peacecoder@ukr.net</div>
+<div data-a="0202020202020202020202020202020202020202020202020202020202020202">──────────────────────────────────────────</div>
+</div>
+</div>
+</main>
+<footer>
+<canvas id="status" width="256" height="8" data-ticker="Dune на Speccy. 3BIT_01.TRD, 3bitdata.hrp: dune.txt + dune.spr. Листание: колесо мыши, курсорные клавиши, PgUp/PgDn, кнопки вверху. C - цвет текста, +/- - масштаб.   " aria-hidden="true"></canvas>
+</footer>
+<script type="text/plain" id="font">
+AHBwAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAABQAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQqNwgICBQAABQUABQUCAAICAAIAAgIFBQAFAAUABQIFAAAFAgAABQICAA/ADgHPwA
+AAAAAAAAAAAAAAAAAAAAUFAAAAAgAAAAAAAAAAAAAACI+AAgICAA/AAAOGAAGCAAACCQeGAAICAgAAAAAAAAACCQUCBgYCAQQAAA
+AAAAAHBgcHAQ+HD4cHAAAAAAAHBwcPBw4Pj4cIj4CJCAiIhw8HDwcPiIiIiIiPhwAHAgABAAgAAIADAAgCAQgEAAAAAAAAAAQAAA
+AAAAADgg4FCIcPjw+DD4qHCIqJA4iIhw+PBw+IggiJCIqKjAiIDwuHgAeAAAAAAAAABQAAAAAAAARFR0ICAgUAAAUFAAUFAgACAg
+ACAAICBQUABQAFAAUCBQAABQIAAAUCAgAPwA4Bz8AAAAAAAAAAAAAAAAAAAAAPgAQBAQIAAAcAAACExgAAAA2KhQcHBwAPwAABiQ
+AHioQBBwkNCAAHBwICAgAFAgAAAgkPh4qJBAICBQIAAAAAiYoIiIMICACIiIACAQAECIqIiIiJCAgIiIIAiggNjIiIiIiIAgiIiI
+UIgQQIAQUAAAcIBwCHBAeIAAAKBA0PBw8HBwcOCIiIiIiPggICCguIiAiIBQgKiImJigSNiIiIiIiCCI+FCQiKioQIiACKiIcIDw
+8DBwqHCIqJA4iIhw+BCo3CAgIFAAAFBQAFBQIAAgIAAgACAgUFAAUABQAFAgUAAAUCAAAFAgIAD8AOAc/PBw+Ij4iJCIqKjAiIDw
+uHiAcCAgKCAgaFAAAAhIEAAAAIj4+Pio+DDMAABokABocGAw+JDQYAD4+CAwYADYcPgAIABQoNBgACAgICAAAAAQqCAIMFDw8BBw
+iCAAIPggENiI8ICI8PCA+CAIwICoqIiIiIhwIIiIiCBQIEBAEIgAAAjwgHiIYIjwYBDAQKiIiIiQgIBAiIioUIgQwCAYAKiI8PCA
+UPBwMKiowEio+IiIiIAgiKggkIioqHDo8HjoiAjwiIBQiKiImJigSNiIiIhEVHQgIOBQAODQUPDQUOAAICAAIAAgPFBcfNz8XPzc
+/FD8AFA8PABQ/CAA/ADgHPyIiCCIqFCQiKioQIiACKiI8IgQQCAgAJBwIAAQaCBwAADYqPj4+PgwzAAAkGAASNhwcCCQUJAAICD4
++PgA+PhwACAAUHAgqAAgIPj4APgAIKggcAiQCIggiHgAAEAAECD4+IiAiICAuIggiKCAiKiI8KjwCCCIiKggICBAIBAAAAB4iICI
+8ECIiCAQwECoiIiIkIBwQIhQqCCIICAgIACo+IiIgFCAcAioqKBIiIiIiPCAIHioIJB4qKhIqIgIqHh4iPCAUPBwMKio4Eio+IiI
+EKjcIOAg0PAgEFAQEPAg4Dz8/Dz8/CBcQEAAAEAAAAD8APx8ICB8/CDgPPz84BwAiIAgiKggkHioqHDo8HjoeIDwICAgIPhoAHAg
+0FhwcAAAqNhwcKioAPwAAJAgAFhwYDD4AFBgAPggcDBgANgAIAAAAPgoWJAAICAgICAAYEDIIICI+IiIIIgIACAg+CAAgIiIiJCA
+gIiIIIiQgIiYiICYkIggiFCoUCBAQBAQAAAAiIiAiIBAeIggEKBAqIiI8HCACECIUKhQeEAgICAAuIiIiIBQgKiIyMiQSIiIiIiA
+iCAI+FCQCKioSKiICKhIiIiIgFCAqIjIyJBIiIiIiERUdCAg4FBQ4NBQ0PAA4CAAACAgACA8UHxc/Nxc/Nz8APxQADw8UFD8ACD8
+/OAcAPCIIHioUJAIqKhIqIgIqCiAgFBQIKAAkAAgAFBIAHAAAHBwICAgIAD8AABgcADYqEAQcJBQEPhwICAgIIBQAAAAIABQ8Kho
+ABBAUCAgAGCAcPj4cBBwcCBwcCAgEABAIHCI8HDg+IBwiPhwiPiIiHCAcIhwIHAgUIgg+HAIcAAAAHjwcHh4QAiIcJCQMKiIcIAQ
+gPAwcCBQiAj4OCDgAIiI8PCA+PiocIiIiIiIiHCIgHAgcCCI+Aj4/HDo8PC4iHhw8ID4eKhwiIiIiIiIcIgQqNwgICBQUCBQUFAA
+AAAgAAAgIAAgIFAAUABQUABQAAAgUAAAIFBQIAAg/PzgHACAcCAI+Ij4CPj8cOjw8LjI+HggICBAIAAAAAAgyAAAAAAAAAAAAAAA
+/AAAACAAwCAAACAA2GD4+AAAAAD4AAAAAAAAACAwAAAAAAAAQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAA/AAAAAAAAABwAABgAAAAAACAGAAAAAAAAABwAAAAAABwAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAgAAAQAAAAA
+AAAAAAAAiAAAAAAAAAAAAAAARFR0ICAgUFAgUFBQAAAAIAAAICAAICBQAFAAUFAAUAAAIFAAACBQUCAAIPz84BwAgAAAcCAACAAA
+BAAAAAAAAAAAQBAgAAAAAAAAIAAAAAD//////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+PAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKqqqhgYGBQAABQUABQUGAAYGAAYABgYFBQA
+FAAUABQYFAAAFBgAABQYGAD/APAP/wAAAAAAAAAAAAAAAAAAAAAkJAAAMAgAAAAAAAAAMAAA////////////////////////////
+//////////////8AGGwkEGQQDBgYAAAAAAAEPBg8PAx+PH48PAAYAAAAPDg8fDx4fn48ZjwGZmBCZjx8PHw8fmZmY2ZmfjhAOBgA
+HABgAAYAHgBgGAxgMAAAAAAAAAAwAAAAAAAADABgJEIefHx+Hn7bPGZmZh5jZjx+fDx+Zn5mbGZjY3BjYHxuPgAAAAAAAAAAABgA
+AAAAAAAAVf8YGBgUAAAUFAAUFBgAGBgAGAAYGBQUABQAFAAUGBQAABQYAAAUGBgA/wDwD/8AAAAAAAAAAAAAAAAAAAAAfgAgCEgI
+AAAwAAAEcEgAAP//////////////////////////////////////////ABhsfnxsKAwwDGwQAAAADGY4ZmYcYGAGZmYYGAwAMGZE
+ZmZmbGBiZmYYBmxgZmZmZmZmYBhmZmM8ZgYwYBg8ADY8YDwGPDA+YAAAbDB2fDx8PjY8eGZmY2ZmfhgAMHyZNmBmZjZg22ZmZmw2
+d2ZmZmZmGGbbPGxmY2MwY2AGW2Y8fHx8PDzbPGZmZh5jZjx+VapVGBgYFAAAFBQAFBQYABgYABgAGBgUFAAUABQAFBgUAAAUGAAA
+FBgYAP8A8A//fDx+Zn5mZmZjY+BjYHxuPmA8EBBACBA0SAAABEgQAAD//////////////////////////////////////////wAY
+2CRQGBAYMAw4EAAAABhuGAYMPHx8DDxmGAAYfBgMXGZ8YGZ8YGB+GAZ4YH52ZmZmZjwYZmZjGDwMMDAYZgB4BnxgPmY8Znw4DHgw
+f2ZmZmY7YDBmZmNmZgwYADBIoWZ8fGA2fDwMbm54Nn9+ZmZmYBhm2xhsZmtrPnt8PntmBmBmYGxm22Zubmw2d2ZmZgBV/xgY+BQA
++PQU/PQU+AAYGAAYABgfFBcf9/8X//f/FP8AFB8fABT/GAD/APAP/2ZmGGbbPGZma2tgY2AGe2Z8ZgggQAgASEg4AAhIIDgA////
+//////////////////////////////////////8AGAAkfDAqADAMfHwAfAAwdhg8BmwGZhhmPgAYMAAMGFx+ZmBmYHhuZhhmeGBm
+fmZ8anwGGGZmaxgYGDAYGAAAMD5mYGZ8MGZmGAx4MGtmZmZmMDwwZmZrPGYYMAAYAKF+ZmZgNmA8Bn5+eDZrZmZmfGAYPtsYbD5r
+azNtZgZbPj58fGBsfDwMfn54Nn9+ZmaqqqoY+Bj0/BgEFAQE/Bj4H///H///GBcQEAAAEAAAAP8A/x8YGB/XGPgf///wDwBmYBg+
+2xhmPmtrfHt8Pns+YHwQEEAIfAAwOABISHg4AP//////////////////////////////////////////AAAAfhRsRAAwDDgQMAAw
+YGYYYGZ+ZmYYZgYYGBh8GABAZmZmZmBgZmYYZmxmZm5mYGxsZhhmPH88GDAwDBgAADBmZmBmYDA+ZhhsbDBrZmZ8PjAGMGY8f2Y+
+MBgAMACZZmZmYDZg22Z2dmw2Y2ZmZmBmGAZ+PGwGa2szbWYGWzZmZmZgbGDbZnZ2bDZrZmZmAFX/GBj4FBT49BT0/AD4GAAAGBgA
+GB8UHxf/9xf/9/8A/xQAHx8UFP8AGP//8A8AfGYYBn48ZgZra2ZtZgZ7NmBgJEhASAAkAAAAMAAAOAD/////////////////////
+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
+</script>
+<script type="text/plain" id="sprites">
+AYzADwH////////////////9f////f///////tv////v////////////1bav///+///////////6qiVa///3///////////VS9/1
+v/////////////9qKKt+1/////////////6k1r3f/f///////////+kJJKv3/3////9oaGh4eFBQUFBQUFBoaGgCGMEPAf//////
+2nbTVv/e3+//////////ZQkpW13/7///////////0vJWpf//+//////////+JQSJS17/9//////////6lFVSNf///X/////////6
+SgqJjVf//v/////////0oNEidv///7/////////pFSJUha2//3///3h4eHhQUFBQUFBQUGhoaAOkwQ8B/////5KgSIltf///3///
+/////8pKJFUqr///7////////qkgiQJV/f//+////////5JFElSKt///9////////EQQRIF1f///+////////yKKIlSKrv///f//
+/gAf/IgAAAElAAH//gAH/v/P9RF/fmpbfv3//3/3UFBQUFBQUFBQUFB4UFBQBDDCDwH+/+f6RH9+kSV+/f/+f/P+OPfsIhwYSLof
+Mf//HDv/unPyiByZE0/fN///nNv/uzv1EV0aZJ1ft///XMP/u7vQRBxYlXfbt///39//u7vtIpwaSh1b9///n9//u7uwiByZIafZ
+9///3MH/uzvlEV0YSlqZ9///3M1QUFBQUFBQUFBQUHhQUFAFvMIPAf+6c6hEHBkUl9j3///cHf4499IinjiDWhj3//8cOf7/52iI
+D/Isp373//9/+/7/j8ERQ8RBWn53//9/8/4APaxEEAEcpQAH//8AB////9IiiijDXv/////v///gAaiAIIAVQV3x//w4///v7WE+
+RANqHf/1//2S/1BQUFBQUFBQUFBQeFBQUAZIww8B/+klyhERURWl9+T//Kj//+EEAREBEQAgAOqAAoAP//1lmF4zuTNzmuq3WLZv
+//12pJEJEUgkTMoZhKKP//10vBE5EXqlSd9RHMpv//kkoZFJEUEkSZERJKIv//uu3D49m7pznbu7n7fP//ggAICAAAIAAYAAAAAf
+eFBQUFBQUFBQUFBQUFBQB9TDDwH//7/WKEhKVd7/////f//////pFSUlLGvd////v//////0opCQ06///////////6/1TKsnFj9/
+///+v////3/6EkTU6e3///////////f9SSoqFr/////9f////7/6VJCBqf///////////dv+pSU9J7bf///9//94aGhQUFBQUFBQ
+UHhQUHgIYMQPAf//9/0SSoJa//////v/////Wv7JJHVd3/////v////77/4WqYqnev////f////////olTK9/////+///9bu+3tS
+SqVv3////9/////////VUlq1e////7////3//f7qrVXf/////3///9e//3/1Qqu13////v///2hoaGhQUFBQUFB4UFB4eAnsxA8B
+////+/y5Xu/////9////3f///79O63f////7////d//3//9VL//v///3////7///v/eq+v////+v////////7//Vv9r///9/////
+///////03/////3////v///////7O3////d////////9/f/+x9///+//////aGhoaGhQUFBQUFBQeHhoCnjFDwH///////+5f//+
+X//////////////+pb9V////////////////+lL/////////////////////////////////////////////////////////////
+//////////////////////////////////////////////9oaGhoaHhQUFBQUHh4eGgLncYgAbbbbbbbbIiIiIiIiIiIiIiIiIiI
+iIiImAAAAAAAADIi22222222IiIiIiIiIiIiIiIiIiIiIiIirbbbbbbVCIgkkkkkklqIif//////iIn//////4iIiMhSSSSSSSqm
+IkkkkkkkliIiAAAAAABiIgAAAAAAYiInE5bbbbbbVUnIIAAAAABahEYAAAAAAARGAAAAAAAERH6sa222222qsvmOeezkzw8hFDg4
+ADg4ERQ4ADg4OBER3le9tttttv9a7htszbbYBYREREQABAQEREQERARABES3qtbbbbbbVer6G2zNt84LERRERBAEBAEURAREBEAB
+EV5f/ffffff/XddoaGhoaGh4eHh4eHh4eHh4eHh4eHh4eGBgYGBgYGBgeAzCxyABG3jNt8MNJCQAAAA4OBIkAAA4ADgSI7+1W111
+111t9vkbYM222wsBDEREEEAECIxEBEQERAiJXt//99999/db7w5gzOZeR1QkREQAQAQCJEQERAREAiH3///////////1QAQAAAAe
+AII4OAA4OBCCOAA4ADgQhVgAAAAAAAAAADsSUpJJJVaSKgAAAAAABCoAAAAAAAQRslVVVVVVVVVUlckpSSSSqgCDAAAAAAAhAwAA
+AAAAIUVgAAAAAAAAAAIPNta2221cSghERERERIRIRERERESEEaqqqqqqqqqqqKntVW222raAIREREREQEQEREREREBBFYf//////
+////j2hoaGhoaHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4DefIIAEAAARlP0AD1U2rd7t3uyf+Dud3vw/8qf//////////qwIA
+C4tv///AG0Xd693/ffnzVf3rWB1j//////////+NAAAIKj9jq9Vf699639ZW+/un31YoX6n//////////6sAAAzLVWe/wAyFtde6
+u6sXH9X1w1ldYf//////////jQAECwsqzsHNn+t9dW/7/1YJ91tBKN+r//////////+rAAAQl1V1/9tbRcu7/7u3Fh/V4YNZXWH/
+/////////40gACgrKqqr3+2ruu7fxjZWCeeiwijfqf//////////qwAAQ15VVb/MgAWvu3/7Npdf1cPhWV1j//////////+NcHBw
+cHh4eHh4eHBwcHBwcHBwcHB4eHh4eHh4eHh4eHgODMogAQEAfFsAqsHf6qu5vt9eACv796CmKN+p//////////+rAABDXjxV/9tA
+Badn/vc8efPVwWNZXWH//////////40AACgvZqqrzaqrv92n9WZ2D6e4Ryjfs///////////qwAAF5VCVcHAAAX69fr3Qqv/degF
+WV1l//////////+NAAgQV0Kq/6qqq2+9f+VCIP4HcAMo36H//////////8sQAA8LflV/VVVV/7ffD35f//3AAlvdaf//////////
+nQAACGs8qqqqqqvf3ff7PKqqq6ABKB+j///////////LAAAHhQD//////3//XO8A////wAF//2n//////////41wcHBweHh4eHh4
+cHBwcHBwcHBwcHh4eHh4eHh4eHh4eA8xyyABAAAEZXe/d793v19dd7t3twAAAAAAAKP//////////6sCAAsb/ev96/3r/vfd6/3o
+AgACAF1bYf//////////jQAACMrfft9+337n9t/621gAAAAAF/e1//////////+rAAAeF//X9df117r3vXf0EAAAAABqK2H/////
+/////40ABBDVcf9//3//f+V31WwAAAQABFVHpf//////////ywAAEzvO6+u767vLC//b4AAAAAAAiI9h//////////+dIAAUfD8+
+vu6+7rv+r+6wACAAIADW37P//////////8sAAAjf/9vv++/7r7u/6+AAAAAAAGp3Yf//////////jXBwcHBwcHBwcHBwcHBwcHBw
+cHBweHh4eHh4eHh4eHh4EFbMIAEBAAuv8+69vr2+ub6v7rAAAQABACcfq///////////qwAAB2vu7/f39/enZ7/f4rAAAAAAat9h
+//////////+NAAADVrXXv1+/X71ds52/WAAAAAAhd6n//////////6sAAALVVd3t9e317dXsde3wAAAAAFfrY///////////jQAI
+Aa1bJ3/ff997XX/df8AACAAIOtep//////////+rEAAQe6ob3Xfdd9133XfdcBAAEAB/jWH//////////40AAAANvMX3/ff99133
+Xff4AAAAAC/bpf//////////qwAAAAPHHd7v3u9c71zv3u8AAAAAf/9x//////////+NcHBwcHBwcHBwcHBwcHBwcHBwcHB4eHh4
+eHh4eHh4eHgRe80gAf//AAAHBQAAAAAAAAAAAABAAAAAAACl///////////LgP8CAAxLVVVVVVVVVVVVVeIAAgACAGH/////////
+/53//wAAEZYqqyqrKqsqqyqrwAAAAAAApf//////////yw/gAAA+L1VVVVVVVVVVVVXQAAAAAABx//////////+NGrAABCGr////
+////////+3gEAAQABKX//////////6sf4AAAHBeAAYABgAGAAYAd6AAAAAAAYf//////////jQx8IAArioAFgAWABYAFgF+wACAA
+IACz//////////+rGkQAAAhrlVWVVZVVlVWVXdgAAAAAAGH//////////41wcHBwcHB4eHh4eHh4eHh4cHBwcHBweHh4eHh4eHh4
+eBKgziABDHwBAA8Kiq2KrYqtiq2K37EAAQABAKv//////////8sf4AAAEJe//b/9v/2//b1dwAAAAAAAYf//////////nRqwAAAm
+L4ABgAGAAYABgN+gAAAAAACp///////////LD+AAADjt///////////5XcCgAAAAAGP//////////40ACAAIJi////////////jf
+adgACAAIqf//////////qxAAEABQV///////////+93ddBAAEABh//////////+NAAAAAI69KqsqqyqrKqsoH/f9AAAAALP/////
+/////6sAAAAAsK9//3//f/9//3//3u8AAAAAZf//////////jXBwcHBwcHh4eHh4eHh4eHhwcHBwcHB4eHh4eHh4eHh4E8XPIAEA
+AAAA5Kv3v3e/d793vw/8AABgAAAAof//////////qwIAAgCKXl3r/ev96/3rWB0VVbAAAgBp//////////+NAAAAAFIlt37fft9+
+334oXy/v3HAAAKP//////////6sAAAAAJJrNz/vX9df111ldVFf1VAAAaf//////////jQAEAAQrf/c1df9//3//KN8jq37sAASj
+//////////+rAAAAABTfePvOu+u767tZXXER67oAAGH//////////40gACAAKa9//D7uvu6+7ijfK3u+7CAAtf//////////qwAA
+AAAJat/f/3vv++/7WV1uV+/4AABh//////////+NcHBwcHBwcHBwcHBwcHB4eHh4cHBwcHh4eHh4eHh4eHgU6tAgAQEAAQAHW7dX
++769vr2+KN8ov72oAQCl//////////+rAAAAAALVbVfX1/f39/dZXXPX9/AAAGH//////////40AAAAAAbWtbVcvv1+/XyjfKr+/
+WAAAs///////////qwAAAAAAal2qqVXt9e31WV1V7+30AABh//////////+NAAgACAA8Mrq2X3/ff98o3yq/f9oACKv/////////
+/6sQABAAEAAKznhX3Xfdd1vdcf3ddhAAYf//////////jQAAAAAAAAcFRr33/ff9KB87+/f9AACp//////////+rAAAAAAAAAAOw
+r97v3u9//3//3u8AAGH//////////41wcHBwcHBwcHBwcHBwcHh4eHhwcHBweHh4eHh4eHh4eBUP0iAB4AAAAAAAAACHv3e/d6/f
+u9u/d78AAKv//////////6uYAAIAAgACAHBb/ev9+HPsZ+v96gIAY0VRAPgfAAoUjeYAAAAAAAAAJy7fft+HjXuZ/td0AAC0CjZr
+Y8aOjCLrmYAAAAAAAAA4L/XX93/+x+ZX8dAAAGVg2GRP8yBahU2GRAAEAAQABEPff/98//8//79gpAAEpDU08d16uczgS3GgAAAA
+AAAAuLvru+v6d/5/28AAAABtMpH4npkvSri9TKAgACAAIACGrr7ut8pV+1veoAAgAKn4NYq1bbbIrmtBUAAAAAAAAFhb7/vvNVbq
+1uvAAAAAbNxZ8LoNOdqqrXBwcHBwcHBwcHBwcHBwcHBwcHBwcHB4aGhoYGBoaGh4FjTTIAFcUAEAAQABACMuvb6v29qqrS6xAAEA
+qi8Q+rS9OcyqKyMoAAAAAAAAHBf39+51rbWrl9AAAABpF7UZuk02yuqtKCgAAAAAAAAR979ft5+tV9YLsAAAAKpMmfidOZ+MumsR
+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
+CA0IAAgACAAIAAipV1f/9ZLlfJnrfn5+fgjUEAAQABAABQAQABAAEAAQAGmv7/+rJh+Dq+29vb29CwoAAAAAAAAGMAAAAAAAAAAA
+qV////86ISkJ69PT09MEdQAAAAAAAADQAAAAAAAAAABpu+//qyEiXWnteHh4eHBwcHBwcHBwcHBwcHBwcHBwcHhwcHBwcHBwcHgd
+N9sgAcvLAAAFlYAAAAAAAABQAAAAAAAAy8upff//VSdEu0nrvb0CAAImQcAHAAIAA2ACAAIAAgC9vWm//+uruUV9S+1+fgAAAt+i
+IAiADAANAAAAAAAAAH5+qVX9dVUX///x6/7+AAAHN93YF0ASAAUAAAAAABwA/v5pqqq//1xH/jUtf38ABARr4+Rvpi1kBgQABAAE
+MQR/f6l/////D31X4St+fgAABVp/+5/Z3pAAAAAAAAAtAH5+af+q//+r/q/rLb29IAAm1n98euY/aCAAIAAgACwAvb2pf1X//wAA
+AAEr09MAAAO1X1/q//v0AAAAAAAAAcDT02n//////////y14eHBwcHBwcHBwcHBwcHBwcHBwcHh4eHBwcHBwcHBweB5c3CABy8sB
+AAHttbft3+uUAQABAAEAGiDLy6lVVVVV/////yu9vQAAABp2ta1V1ygAAAAAAAACgL29af+u6+//////LX5+AAAAB6qttVZUUAAA
+AAAAAAIgfn6pVVVdVf////8r/v4AAAAAa+tXullQAAAAAAAAAUD+/mn/q+rv/////y1/fwAIAAguKliqtigACAAIAAgACH9/uX9V
+/d3/////O35+EAAQABwasGuwUBAAEAAQABAAfn5Z/+u/7/////8tvb0AAAAAAAXgP8ZQAAAAAAAAAAC9vel/dd/d/////zvT0wAA
+AAAAA4AZ+KAAAAAAAAAAANPT2b/u6q//////N3h4cHBwcHBwcHBwcHBwcHBwcHBweHh4cHBwcHBwcHB4H4HdIAGIQIBAgECAAAAA
+iKGAAAAAAADLy8vLuX/3//3/////OwAUAAAAAAAAAgBSkkHAAgACAL29vb3Zu/r7q/////8vAAEggSCBIAAAAGRtoiAYMAAAfn5+
+ful//V9X/////zsRCAIgAiAIKAAASTLd2CRIAAD+/v7+2bu7////////NwAAgACAAIAAAARSf+PkWrQABH9/f3/5f/3X//////8v
+VUAURBREFEQAACS/f/u9egAAfn5+ftm7uru7/////zcAAEERQRFBESAAJa9/fH71IAC9vb296X/9V3f/////P1UUEAQQBBAEAAAp
+Wl9f9+UAANPT09PZu7vuv/////83cnJycnJycnJwcHBwcHBwcHBweHh4eHhwcHBwcHBwcHggpt4gAQAAQkFCQUJAAQATW7W3+0oB
+AMvLy8v5f/dVVf////8vVRQICAgICAgAAA61drWqlAAAvb29vdm7vr///////zcAAECgQKBAoAAAAe2qrbaoAAB+fn5+6V/1dVX/
+////PxVQEgoSChIIAAAAPmvrVSgAAP7+/v7Z/+uqq/////83gACAIIAggCAACAAMLipqFAAIf39/f/lfXVVV/////y8VVCKIIogi
+iBAAEAAcGrTUEAB+fn5++frqqqv/////PwAACAIIAggCAAAAAAAFSwoAAL29vb3pfVVVVf////8/VVUhECEQIRAAAAAAAAOEdQAA
+09PT0////////////+9ycnJycnJycnBwcHBwcHBwcHB4eHh4eHBwcHBwcHBweCHL3yABAAAJAAgAiECAAAAAAAAFhQAAy8vLy/qq
+qqATIAlVVL9VVUKFQBQCFAAAAgACAAhqAgC9vb296///iIGJA6qr7wAAFdAAACCBIAAAAAAAExQAAH5+fn76SSShxSOJVVS/FRVO
+sVRVCigKIAAAAAAoqAAA/v7+/vuwG4PpB8FQCr+AABAQAACAAIAAAAQABEZUAAR/f39/+kfEqAGgFSPl/xAFWrVQVRREFEAAAAAA
+sKAAAH5+fn76o5L/////ScC/AAAQEAAAQRFBECAAIABMUCAAvb29vf4BCararauglL8AVUk1VVAQBBAAAAAAAEHQAADT09PT+lAj
+/////sgA/3JycnJycnJycnJwcHBwcHBwcHh4eHh4WFhYWFhYWFh4IvDgIAFAABiQAABCQUJBAQABACYoAQDLy8vL+gACwiSRA8AA
+vwVVS7VVVAgICAgAAAAAENQAAL29vb36AAe5qt15YAT/QAAQEAAAQKBAoAAAAAAWFAAAfn5+fvsABUVbUsagAb8BVUjlVVUSChIK
+AAAAACHoAAD+/v7+/v//Xva/vf//f4AAD6AAAIAggCAACAAIPCgACH9/f3//ttu1rerqttr/FVVERVQUIoggABAAEAAjKBAAfn5+
+fv/9a3/////bf/8AAAOAAAAIAggAAAAAAFhQAAC9vb29//6V3///fsl//1VVQAFQACEQIAAAAAAApqAAANPT09P//yn/////kv//
+cnJycnJycnJycnBwcHBwcHBweHh4eHhYWGhoaGhYWHgjFeIgAbbbbbbbbIiIiIiIiIiIiIiIiIiIiIiImAAAAAAAADIi22222222
+IiIiIiIiIiIiIiIiIiIiIiIirbbbbbbVCIgkkkkkklqIif//////iIn//////4iIiMhSSSSSSSqmIkkkkkkkliIiAAAAAABiIgAA
+AAAAYiInE5bbbbbbVUnIIAAAAABahEYAAAAAAARGAAAAAAAERH6sa222222qsvmOeezkzw8hFDg4AAA4ERQ4ODg4OBER3le9tttt
+tv9a7htszbbYBYREREQABAQEREREBEBABES3qtbbbbbbVer6G2zNt84LERRERBAEBAEUREQEQEABEV5f/ffffff/XddoaGhoaGh4
+eHh4eHh4eHh4eHh4eHh4eGBgYGBgYGBgeCQ64yABG3jNt8MNJCQAAAAAOBIkAAAAODgSI7+1W111111t9vkbYM222wsBDEREEARA
+CIxERAQERAiJXt//99999/db7w5gzOZeR1QkREQABEACJEREBAREAiH3///////////1QAQAAAAeAII4OAAAOBCCODgAODgQhVgA
+AAAAAAAAADsSUpJJJVaSKgAAAAAABCoAAAAAAAQRslVVVVVVVVVUlckpSSSSqgCDAAAAAAAhAwAAAAAAIUVgAAAAAAAAAAIPNta2
+221cSghERERERIRIRERERESEEaqqqqqqqqqqqKntVW222raAIREREREQEQEREREREBBFYf//////////j2hoaGhoaHh4eHh4eHh4
+eHh4eHh4eHh4eHh4eHh4eHh4JV/kIAF3vwAAAAAAAAAAHcqKe3e/d793v3e/qf//////////q/3rVVVVVVf1VVVVVVUx/ev96/3r
+/etj//////////+N334qqqgDOBsrKx3ACoXfft9+337fVqn//////////6v111QBA7ljxXV/AA/nU/XX9df11/XDYf//////////
+jX//KYxiqy1zT4B3F9rlf/9//3//W0Gr//////////+r67tS1rO5SCuwdVVatVXru+u767vhg2H//////////42+7ive8ANQm0eb
+dxWVp77uvu6+7qLCqf//////////q+/7UYxlVVl9mu0IWPVz7/vv++/7w+Fj//////////+NcHB4eHh4UFBQUGhoaGhwcHBwcHBw
+cHh4eHh4eHh4eHgmhOUgAb2+ICEAA1I9UFcAFZSlvb69vr2+oKap//////////+r9/dXDGVVWX2hNTxatdX39/f39/fBY2H/////
+/////42/XyVWsVNN/TL7bhfYp79fv1+/X7hHs///////////q+31Vx71VSv5pH1eT+Vz7fXt9e316AVl//////////+Nf98gDGAD
+Z/sy+1oAAAV/33/fV99wA6H//////////8vdd1dwBVUx5Zv9Zm7u7d133XfBd8ACaf//////////nff9JVKpU1wLV/s8szMz9/33
+/aLFoAGj///////////L3u9XdVVVf/9P8QD////e797vgALAAWn//////////41wcHh4eHhQUFBQaGhoaHBwcHBwcHBweHh4eHh4
+eHh4eCep5iABd78gCqgDAC/j63e/d793v3e/AAAAAKP//////////6v961VVVVVVWBhV/ev96/3r/eoCAAAEYf//////////jd9+
+IqqpUysj5yvffsAO337feAAAIAG1//////////+r9ddVVVVVVW1zVfXXzWf1+/XQAAAKCGH//////////41//ygoAAMzCCszf/9f
+939vf+QABAAApf//////////y+u7UZXd1VVQnVXru9bT69vrsAAAFERh//////////+dvu4qyAFLMxl/M77unXa++r7oIAABEbP/
+/////////8vv+1PV3dV/Uj1/7/vUU+/n7/AAAAAEYf//////////jXBweHh4eFBQUFBwcHBwcHBwcHBwcnJ4eHh4eHh4eHh4KM7n
+IAG9vimIAAEAWX0Bvb6cdr2+vagBAABBq///////////q/f3UBXd3Twd/VX399fX9/f34AAAAAhh//////////+Nv18piAFVbkv7
+K79fnve/X7tQAAAAoKn//////////6vt9VLV3d1eJ/lV7fXKpe317aAAABIKY///////////jX/fK8gAAVoj4zN/32KPf99wCAAI
+ACCp//////////+r3XdRlVVVZlgVVd1327fdd9AAEAACiGH//////////433/Sgqqqs8Lqsz9/3wPff9gAAAAAgCpf//////////
+q97vf////wB////e797v3u+AAAAAIRBx//////////+NcHB4eHh4UFBQUHBwcHBwcHBwcHBycnh4eHh4eHh4eHgp8+ggAQAAAAAA
+AHe/d793v3e/d74AAABAiECl///////////LVVVVVVVV/ev9693r/ev96wIAAAACFGH//////////50qqyqrKqvfft9+/37fft98
+AAAgqSCBpf//////////y1VVVVVVVfXX9dfr+/XX9dYAAAjUCihx//////////+NKqsqqyqrf/9//17vf/9//AAEAiiAAKX/////
+/////6tVVVVVVVXru+u7/tvru+uwAAAAtBREYf//////////jSqrKqsqq77uvu7e+r7uvuggAAgJQRGz//////////+rVAAAAAAA
+AAAAADyn7/vv8AAAACwQBGH//////////414eHh4eHhwcHBwcHBwcHBwcHBycnJyeHh4eHh4eHh4eCoY6iABKf///////////6He
+vb69oAEAJJlCQav//////////8tVVVVVVVX39/f3v9f39/fwAAAikAgIYf//////////nSmrKqsqq79fv1+9379fv1gAAGFgQKCp
+///////////LVVVVVBVV7fXt9a417fXt9AAAdEoSCmP//////////40pqyqpiqt/33/fP/9/33/YAAhPgIAgqf//////////q1VV
+VVPVVd133Xe9d9133XYQACMIIohh//////////+NKasqpUqr9/33/bf99/33/QAAHAIIArP//////////6t9/3/vj//e797vvu/e
+797uAAABECEQZf//////////jXh4eHh4eHBwcHBwcHBwcHBwcHJycnJ4eHh4eHh4eHh4Kz3rIAEBAAANYAB3v3e/N793v3e3AACI
+QIhAof//////////q1VVVUalVf3r/eu9693r/egCAAIUAAVp//////////+NKasqoOqr337ffr9+/37bWAAAIIEAgKP/////////
+/6tVVVVUBVX1+/XXq9fr1/QQAAAKKAQRaf//////////jSmrKqsqq39vf/8+/17/bAAABAAAAACj//////////+rVVVVVVVV69vr
+u767/rvgAAAAEERFFWH//////////40pqyqrKqu++r7uvu7e7rAAIAABEQAAtf//////////q1VVVVVVVe/n7/u8u/y74AAAABAE
+VVVh//////////+NeHh4eHh4cHBwcHBwcHBwcHBwcnJycnh4eHh4eHh4eHgsYuwgASmrKqsqq72+vb6h3qHesAABAABBAACl////
+//////+rVVVVVVVV9/f397/X/9fisAAAAAgVVWH//////////40pqyqrKqu/X79fvd+9379YAAAAoAAAs///////////q1VVVVVV
+Ve317fWuNe417fAAAAIKAVVh//////////+NKasqqyqrf99/3z/ff99/wAAIACCAAKv//////////6tVVVVVVVXdd913vXfdd91w
+EAAiiBVVYf//////////jSmrKqsqq/f99/23/ff99/gAAAgCAACp//////////+rff9//3//3u/e777v3u/e7wAAIRBVVWH/////
+/////414eHh4eHhwcHBwcHBwcHBwcHBycnJyeHh4eHh4eHh4eC2H7SABdb93v3e/d793vze/d793vwAAiEAAAKv//////////6v9
+6/3r/ev96/3rvev96/3qAgACFFVVY0VRAPgfAAoUjd1+337fft9W336/ft9+13QAACCBAAC0CjZrY8aOjCLr9df11/XX9cP117XX
+9dfx0AAACigVVWVg2GRP8yBahU19/3//f/9bQX//P/9//2CkAAQAAIAApDU08d16uczgS+m767vru+GD67uru+u7wAAAABBEARVt
+MpH4npkvSri9ve6+7r7uosK+7r7uvu6gACAAARFAAKn4NYq1bbbIrmvt++/77/vD4e/7r/vv+8AAAAAQBBAFbNxZ8LoNOdqqrXBw
+cHBwcHBwcHBwcHBwcHBwcHJycnJ4aGhoYGBoaGh4LqzuIAG9vr2+vb6gpr2+vb69vrEAAQAAQUIAqi8Q+rS9OcyqK/X39/f398Fj
+9/e39/f30AAAAAAICFVpF7UZuk02yuqtvV+/X79fuEe/X79fv1+wAAAAAKBAAKpMmfidOZ+Mumvt9e317fXoBe31rfXt9egAAAAC
+ChJRbUww8VtrDyiOzX3ff99X33ADf98/33/fcAgACAAggACsppRizvKmHKBb3Xfdd8F3wALdd7133XfYABAAIogiBWYQVWVjxoBK
+FU31/ff9osWgAff9t/33/bAAAAAIAggApaq6CpgZaqyiq93v3u+AAsAB3u++797vwAAAACEQIQFr////p+H///+NcHBwcHBwcHBw
+cHBwcHBwcHBwcnJycnhoaGhgYGhoaHgv0e8gAXW/d79AAAAAd783v3e9AAAAAIhAiECiAAAAAQAAAADL/ev968IAAgC9673r/e4C
+AAIAAhQCFGpXd3Z1bu7u7p3dft9+kAAAAN9Wv37fegAAAAAggSCBpFFBQQEAgiIgS/XX9df0AAAAdAO11/XUAAAAAAooCihlVVVV
+cXSqqqRtff9//34EAAQoBz//f2AABAAEAACAAKxHVnVFFOzqxUvpu+u76gAAAAADq7vrgAAAAAAQRBREaHR1V3F0qo6kbb3uvu68
+ACAAIAa+7r4AIAAgAAERQRGpAAAAAQAAAAAr7fvv++gAAAAAAa/77wAAAAAAEAQQBG///////////+1wcHBwcHBwcHBwcHBwcHBw
+cHBycnJyeGBgYGBgYGBgeDD28CABvb69vrwAAQABAr2+vYABAAEAAEFCQa9VVAABAgQIAev19/f39QAAAAABt/f2gAAAAAAACAgI
+b/uuEAEgAIAV7b1cP1+/AAAAAAe/X78AAAAAAACgQKCvVVWCBQpVJUHr7fGN9e0AAAAADa317AAAAAAAAgoQCm/+6gARUQiINe19
+0s/feggACAAHN992CAAIAAgAIIAAr3VWAQEEEkVB691npXfYABAAEA+hd8AAEAAQACKIIAhvqqqqkVFQVFXt9er3/aAAAAAABaLF
+oAAAAAAACAIIAq9VVVVFAgABAevd7lbvwAAAAAADoAKAAAAAAAAhECAAb+qrKqFJD+BR7XBwcHBwcHBwcHBwcHBwcHBwcHJycnJ4
+cHBwcHBwcHB4MRvyIAF1pee/QAAAAAAAIACAAAAAAACIQAAAr1VVVVEANLgD6/3rTevCAAIAAgAgBAAAAgAABAIUAgBvqqr/8V/8
+D/nt3WWffpAAAAAAACABIAAAACABIIEAAK9f/4AJHANwYev10DXX9AAAAAAAKggIKAAACggKKAAAb6qqVVUV1wOx7X3/f/9+BAAE
+AASgAIAAAAQAAIAAAASvX/7Kq5PmV93r6bvru+oAAAAAACREFEQAABREFEAAAG+v/1VVD3Du4e297r7uvAAgACAAIRFBESAAARFB
+ACAAr3//qqsHv/9h6+377/voAAAAAAAwBBAEAAAABBAAAABpr/9lVa7QDavtcHBwcHBwcHBwcHJycnJwcHJycnJwcHhwcHBwcHBw
+cHgyQPMgAb2+vb68AAEAAQAiQUJAAQAAQUIAAQCpX/+qAQPqp8Hr9ff39/UAAAAAACgICAgAAAAICAgAAGnv/9V/VVVVVe29379f
+vwAAAAAAIKBAoAAAAKBAoAAAqV//s2MAAAAB6+317fXtAAAAAAAyChIIAAASChIKAABpr///e6qqqqvtfd9/33oIAAgACKAggCAA
+CAAggCAACKlf//5jAAAAAevdd9132AAQABAAIAgiiBAAAogiiBAAaa/qgG9VVVVV7fX99/2gAAAAAAAgAggCAAAIAggCAACpdV3S
+YwAAAAHr3e/e78AAAAAAACAAIRAAACEQIRAAAGn//////////+1wcHBwcHBwcHBwcnJycnBwcnJycnBweHBwcHBwcHBweDNl9CAB
+dAAAAAAAAAAAAAAAiECAQIhAiEAIQKlVVVVVAAEBBev/////////////ogACFAAAAhQCFAAAafuqqqsVRAQB7d9+337QAtkmwAAg
+AACBIIEggSCBIIKpVVVVdUAQqKnr9df11+AB8MPQAAgACigCIAooCigCCGn+6/qrFEICAe1//3//dAF9b3gEJAQAAIAAgACAAIQg
+qVVd9V0BAAgJ6+u767vqA+u76AAgABREFEQURBRAEEBp66v7qyRURUHtvu6+7rwMvu6wACAAQRFBEUERQQBAAaldXV1VCgAABevv
+++/77hvv+9gAAAAQBBAEEAQQAACEaaq6/rsAf/3x7XBwcHBwcHBwcHBwcHJycnJycnJycHB4cHBwcHBwcHB4NIr1IAG9vr2+vQ69
+vrEAAQACQUJBQkFCAIIAqV9V/9VIgAIV6/f39/f3F/f3wAAAAAgICAgICAgICAhpqqv+qwM63/Htv1+/X74Pv1+gAAAAAKBAoECg
+QKAAIqlVV/1XRUgB8evt9e317RXt9cCgAAASChIKEgoSChCAafqur78JMjhp7X/ff99+D3/fadgACAAAgCCAIIAggASpV1f/9ZLl
+fJnr3Xfdd91X3XfddBAAIgAiiCKIIogCEGmv7/+rJh+Dq+33/ff99/33/ff9AAAIAggCCAIIAghAqV////86ISkJ697v3u/e797v
+3u8AAAAAIRAhECEQIABpu+//qyEiXWntcHBwcHBwcHBwcHBwcnJycnJycnJwcHhwcHBwcHBwcHg1r/YgAXZ2dnZ2dnZ2d79gAAAA
+iEAAAIhACECpff//VSdEu0nrubm5ubm5ubn967AAAgACFAIAAhQAAGm//+uruUV9S+2/v7+/v7+/v99+3HAAACCAAAAggCCCqVX9
+dVUX///xK39/f39/f39/9df1VAAACiAAAAooAghpqqq//1xH/jUt/v7+/v7+/v5//37sAAQAAAAEAACEIKl/////D31X4Sv9/f39
+/f39/eu767oAABRAAAAUQBBAaf+q//+r/q/rLZ2dnZ2dnZ2dvu6+7CAAARAgAEEAQAGpf1X//wAAAAErbm5ubm5ubm7v++/4AAAA
+AAAAEAAAhGn//////////y14eHh4eHh4eHBwcHBwcHJycHBycnBweHBwcHBwcHBweDbU9yABdnZ2dnZ2dna9vr2oAQACQAEAQkCC
+AKlVVVVV/////yu5ubm5ubm5uff39/AAAAgAAAAICAgIaf+u6+//////Lb+/v7+/v7+/v1+/WAAAAKAAAACgACKpVVVdVf////8r
+f39/f39/f3/t9e30AAASCAAAAAgQgGn/q+rv/////y3+/v7+/v7+/n/ff9oACAAgAAgAIIAEuX9V/d3/////O/39/f39/f393Xfd
+dhAAAogQABCIAhBZ/+u/7/////8tnZ2dnZ2dnZ33/ff9AAAIAgAAAAAIQOl/dd/d/////ztubm5ubm5ubt7v3u8AACEQAAAAECAA
+2b/u6q//////N3h4eHh4eHh4cHBwcHBwcnJwcHJycHB4cHBwcHBwcHB4N/n4IAF3v3e/d792dnZ2d70AAI1AAAAIQAhAuX/3//3/
+////O/3r/ev967m5ubn97gIAEBQCAAAAAADZu/r7q/////8v337fft9+v7+/v996AAAAiAAAIIIggul//V9X/////zv1//XX9dd/
+f39/9dQAAEokAAACCAII2bu7////////N3/E//9///7+/v5/YAAEAAQABIQghCD5f/3X//////8v7Ck7u+u7/f39/euAAACUQgAA
+EEAQQNm7uru7/////zewqUbuvu6dnZ2dvgAgAAEWIABAAUAB6X/9V3f/////P+ain/vv+25ubm7vAAAAgAIAAACEAITZu7vuv///
+//83cHBwcHBweHh4eHBwcHBycnBwcHBwcHhwcHBwcHBwcHg4HvogAdkQK769vnZ2dna9gAEAAkYBAIIAggD5f/dVVf////8vVEUT
+9/f3ubm5ufaAAACICgAACAgICNm7vr///////zcyOEzfv1+/v7+/vwAAAACkAAAAIgAi6V/1dVX/////P4HHO/Xt9X9/f3/sAAAA
+UgwAABCAEIDZ/+uqq/////83Rjj533/f/v7+/nYIAAggeAAIgASABPlfXVVV/////y8p9zc33Xf9/f39wAAQABq4EAACEAIQ+frq
+qqv/////P5f93f33/Z2dnZ2gAAAAD8IAAAhACEDpfVVVVf////8/ru/Lz97vbm5uboAAAAAhEAAAIAAgAP///////////+9wcHBw
+cHB4eHh4cHBwcHJycHBwcHBweHBwcHBwcHBweDlD+yABV79tv3e/dnZ3vwAAAACIQAhACEAIQPqqqqATIAlVVL+97/ff/eu5uf3q
+AgAABAIUAAAAAAAA6///iIGJA6qr779+1Pbffr+/33gAACABIIEggiCCIIL6SSShxSOJVVS/d9/3j/XXf3/10AAACggKKAIIAggC
+CPuwG4PpB8FQCr9//3T/f//+/n/kAAQAAIAAhCCEIIQg+kfEqAGgFSPl/2+755vru/3967AAABREFEAQQBBAEED6o5L/////ScC/
+vu627r7unZ2+6CAAARFBAEABQAFAAf4BCararauglL/f/+f77/tubu/wAAAABBAAAIQAhACE+lAj/////sgA/3BwcHBwcHh4cHBw
+cHJycnJwcHBwcHB4WFhYWFhYWFh4Omj8IAFlvovevb52dr2oAQAAQUIAggCCAIIA+gACwiSRA8AAv/n3v7f397m59+AAAAAICAgI
+CAgICAj6AAe5qt15YAT/nl+2/79fv7+7UAAAAKBAoAAiACIAIvsABUVbUsagAb93gFd17fV/f+2gAAASChIKEIAQgBCA/v//Xva/
+vf//f/7/+99/3/7+cAgACAAggCCABIAEgAT/ttu1rerqttr/2rbtd913/f3QABAAAogiiAIQAhACEP/9a3/////bf/9/q7f99/2d
+nYAAAAAIAggCCEAIQAhA//6V3///fsl//+3/tu/e725ugAAAACEQIRAgACAAIAD//yn/////kv//cHBwcHBweHhwcHBwcnJycnBw
+cHBwcHhYWGhoaGhYWHgA
+</script>
+<script type="text/plain" id="buttons">
+//zVVoACwAKAAsACjDLGYIPCwYCAAsAAgALAAH6qAAD//NVWgALAAoACwAKBgsPAhmLMMIACwACAAsAAfqoAAP/81VaAAsACjDLG
+YovSzbCGYsPAgYLAAIACwAB+qgAA//zVVoACwAKBgsPChmLNsIvSxmCMMsAAgALAAH6qAAD//NVWgALOipLa0KqYisyIhorCiJKK
+3IiAAsAAfqoAAP/81VaAAsIChgLP8p/6z/iGOsI4gDrAEIACwAB+qgAA
+</script>
+<script type="text/plain" id="statusline">
+7f///9UBVV3d1f9//9UAAV////1WAAAAAAAAAAAAAH/Xr/+qqqqqqqqqrdqqAACAAAACqqoAAAAAAAAAAAAAa64AAAAAAAAAAAAA
+7/78/Fz+bPt1VgAAAAAAAAAAAAB/TAAAAAAAAAAAAABvqg7mgDj+OqqqAAAAAAAAAAAAAGusAAAAAAAAAAAAAG/9XPw9umy71VYA
+AAAAAAAAAAAAfc4AAAAAAAAAAAAA76qO5py6bLqqqgAAAAAAAAAAAABrt///dERFd3d3d//f9A7mXbr+OFVWAAAAAAAAAAAAAHXN
+/+6qqqqqqqqqrX6q/Pycumz+qqoAAAAAAAAAAAAAawUFBQUFBQUFBQUFBQUFBQUFBQUFBUZGRkZGRkZGRkYF
+</script>
+<script>
+(() => {
+  'use strict';
+  // Байт текста -> символ страницы (textmaker.CHARMAP) и обратно.
+  const CHARMAP = "\u2400\u263a\u263b\u2665\u2666\u2663\u2660\u2022\u25d8\u25cb\u25d9\u2642\u2640\u266a\u266b\u263c\u25ba\u25c4\u2195\u203c\u00b6\u00a7\u25ac\u21a8\u2191\u2193\u2192\u2190\u221f\u2194\u25b2\u25bc !\"#$%&'()*+,-./0123456789:;\u003c=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00a9\u0410\u0411\u0412\u0413\u0414\u0415\u0416\u0417\u0418\u0419\u041a\u041b\u041c\u041d\u041e\u041f\u0420\u0421\u0422\u0423\u0424\u0425\u0426\u0427\u0428\u0429\u042a\u042b\u042c\u042d\u042e\u042f\u0430\u0431\u0432\u0433\u0434\u0435\u0436\u0437\u0438\u0439\u043a\u043b\u043c\u043d\u043e\u043f\u2591\u2592\u2593\u2502\u2524\u2561\u2562\u2556\u2555\u2563\u2551\u2557\u255d\u255c\u255b\u2510\u2514\u2534\u252c\u251c\u2500\u253c\u255e\u255f\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u2567\u2568\u2564\u2565\u2559\u2558\u2552\u2553\u256b\u256a\u2518\u250c\u2588\u2584\u258c\u2590\u2580\u0440\u0441\u0442\u0443\u0444\u0445\u0446\u0447\u0448\u0449\u044a\u044b\u044c\u044d\u044e\u044f\u0401\u0451\u0404\u0454\u0407\u0457\u040e\u045e\u00b0\u2219\u00b7\u221a\u2116\u00a4\u25a0\u00a0";
+  const CODE = new Map(Array.from(CHARMAP, (ch, i) => [ch, i]));
+  const GLOBAL = 0x04;                  // атрибут «глобальный цвет»
+  const $ = id => document.getElementById(id);
+  const unbase64 = id => Uint8Array.from(atob($(id).textContent.replace(/\s+/g, '')),
+                                         c => c.charCodeAt(0));
+  // FONT42, FONT32, FONT64 по 2048 байт: байт глифа — строка * 256 + код.
+  const FONT = unbase64('font');
+  const SPR = unbase64('sprites');
+  const BUTTONS = unbase64('buttons');  // Buttons.C: 6 кнопок 16x16, по 2 байта на ряд
+  const STATUS = unbase64('statusline'); // 4bitspr1.C: 8 рядов по 32 байта, 32 атрибута
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Палитра ZX: обычные цвета — #D7, BRIGHT — #FF (как в scr2png.py).
+  const PAL = [];
+  for (const v of [0xD7, 0xFF])
+    for (let c = 0; c < 8; c++) PAL.push([(c >> 1 & 1) * v, (c >> 2 & 1) * v, (c & 1) * v]);
+
+  function codes(text, n) {
+    const out = new Uint8Array(n).fill(0x20);
+    let i = 0;
+    for (const ch of text) {
+      if (i === n) break;
+      const c = CODE.get(ch);
+      out[i++] = c === undefined ? 0x3F : c;
+    }
+    return out;
+  }
+
+  // Закраска: rows рядов пикселей по 32 байта, атрибут на колонку.
+  let flashOn = false;
+  function paint(img, y0, rows, px, attrOf) {
+    const d = img.data;
+    for (let col = 0; col < 32; col++) {
+      const a = attrOf(col), bright = a >> 6 & 1;
+      let ink = PAL[bright * 8 + (a & 7)], paper = PAL[bright * 8 + (a >> 3 & 7)];
+      if (a & 0x80 && flashOn) [ink, paper] = [paper, ink];
+      for (let r = 0; r < rows; r++) {
+        const byte = px[r * 32 + col];
+        let p = ((y0 + r) * 256 + col * 8) * 4;
+        for (let bit = 0x80; bit; bit >>= 1, p += 4) {
+          const rgb = byte & bit ? ink : paper;
+          d[p] = rgb[0]; d[p + 1] = rgb[1]; d[p + 2] = rgb[2]; d[p + 3] = 255;
+        }
+      }
+    }
+  }
+
+  // ------ Текст статьи ------
+
+  // Спрайт по номеру: цепочка записей, как ищет FindNew.
+  function findSprite(n) {
+    let off = 0;
+    for (let k = 0; k < 256 && off >= 0 && off + 5 <= SPR.length && SPR[off]; k++) {
+      if (SPR[off] === n) return { w: SPR[off + 3], data: off + 5 };
+      off = (SPR[off + 1] | SPR[off + 2] << 8) - 0xC000;
+    }
+    return null;
+  }
+
+  // Пиксели строки: 8 рядов по 32 байта (Print42, Print32, Print64).
+  function pixels(mode, c) {
+    const px = new Uint8Array(256);
+    for (let r = 0; r < 8; r++) {
+      const o = r * 32;
+      if (mode === 32) {
+        const f = 2048 + r * 256;
+        for (let i = 0; i < 32; i++) px[o + i] = FONT[f + c[i]];
+      } else if (mode === 64) {         // глиф 4x8 лежит в обеих тетрадах
+        const f = 4096 + r * 256;
+        for (let i = 0; i < 64; i++) px[o + (i >> 1)] |= FONT[f + c[i]] & (i & 1 ? 0x0F : 0xF0);
+      } else {                          // 42 символа по 6 точек, с точки 2
+        const f = r * 256;
+        for (let i = 0; i < 42; i++) {
+          const x = 2 + 6 * i, b = x >> 3;
+          const v = (FONT[f + c[i]] >> 2) << (10 - (x & 7));
+          px[o + b] |= v >> 8;
+          if (b < 31) px[o + b + 1] |= v & 0xFF;
+        }
+      }
+    }
+    return px;
+  }
+
+  // Строки: шрифт — класс, текст — содержимое, data-a — 32 атрибута
+  // (нет — все «глобальные»), data-s — спрайт «номер,колонка».
+  const lines = Array.from($('layer').children, div => {
+    const mode = div.classList.contains('f32') ? 32 : div.classList.contains('f64') ? 64 : 42;
+    const px = pixels(mode, codes(div.textContent, mode));
+    const attrs = div.dataset.a
+      ? Uint8Array.from(div.dataset.a.match(/../g), h => parseInt(h, 16))
+      : new Uint8Array(32).fill(GLOBAL);
+    const own = new Int16Array(32).fill(-1);    // атрибуты спрайта
+    if (div.dataset.s) {
+      const [n, x] = div.dataset.s.split(',').map(Number), s = findSprite(n);
+      if (s) for (let i = 0; i < s.w; i++) {
+        const col = x - 1 + i;
+        if (col < 0 || col > 31) continue;
+        for (let r = 0; r < 8; r++) px[r * 32 + col] = SPR[s.data + r * s.w + i] || 0;
+        own[col] = SPR[s.data + 8 * s.w + i] || 0;
+      }
+    }
+    return { px, attrs, own };
+  });
+
+  const store = {
+    get(key, def) {
+      try { const v = localStorage.getItem('3bit.' + key); return v === null ? def : +v; }
+      catch (e) { return def; }
+    },
+    set(key, v) { try { localStorage.setItem('3bit.' + key, v); } catch (e) { /* file:// */ } },
+  };
+
+  // Глобальный цвет меняется по кругу #04 -> #05 -> #06 -> #07 (Chg_INK).
+  let ink = store.get('ink', GLOBAL);
+  if (!(ink >= 4 && ink <= 7)) ink = GLOBAL;
+  const attrOf = (L, col) => L.own[col] >= 0 ? L.own[col]
+                          : L.attrs[col] === GLOBAL ? ink : L.attrs[col];
+  const canvas = $('text'), ctx = canvas.getContext('2d');
+  const img = lines.length ? ctx.createImageData(256, lines.length * 8) : null;
+  const drawLine = i => paint(img, i * 8, 8, lines[i].px, col => attrOf(lines[i], col));
+  function drawText() {
+    if (!img) return;
+    lines.forEach((_, i) => drawLine(i));
+    ctx.putImageData(img, 0, 0);
+  }
+  const flashing = lines.map((_, i) => i).filter(i => {
+    for (let col = 0; col < 32; col++) if (attrOf(lines[i], col) & 0x80) return true;
+    return false;
+  });
+  if (flashing.length && !still) setInterval(() => {      // FLASH: 16 кадров
+    flashOn = !flashOn;
+    for (const i of flashing) { drawLine(i); ctx.putImageData(img, 0, 0, 0, i * 8, 256, 8); }
+  }, 320);
+  function setInk(v) {
+    ink = v;
+    store.set('ink', v);
+    drawText();
+  }
+  setInk(ink);
+
+  // ------ Заголовок и кнопки (строки 0–1 листалки) ------
+
+  // Заголовок: 20 символов шрифтом 8x8 двойной высоты (PDouble), ярко-белый
+  // на чёрном, BRIGHT мигает раз в 8 кадров (Flash_T). Кнопки — Buttons.C
+  // в колонках 20–31, кнопка n (1–6) — в колонке 32 - 2n (ViewOPN, FindPic).
+  const head = $('head'), hctx = head.getContext('2d'), himg = hctx.createImageData(256, 16);
+  const title = codes(head.dataset.title, 20), hpx = new Uint8Array(16 * 32);
+  for (let y = 0; y < 16; y++)
+    for (let i = 0; i < 20; i++) hpx[y * 32 + i] = FONT[2048 + (y >> 1) * 256 + title[i]];
+  function drawButton(n, pressed) {           // нажатая сдвинута на ряд вниз (Butt_DW)
+    const col = 32 - 2 * n, data = (n - 1) * 32;
+    for (let y = 0; y < 16; y++)
+      for (let k = 0; k < 2; k++)
+        hpx[y * 32 + col + k] = pressed ? (y ? BUTTONS[data + (y - 1) * 2 + k] : 0)
+                                        : BUTTONS[data + y * 2 + k];
+  }
+  for (let n = 1; n <= 6; n++) drawButton(n, false);
+  let bright = true;
+  function drawHead() {
+    paint(himg, 0, 16, hpx, col => col < 20 ? (bright ? 0x47 : 0x07) : (col & 1 ? 0x45 : 0x05));
+    hctx.putImageData(himg, 0, 0);
+  }
+  drawHead();
+  if (!still) setInterval(() => { bright = !bright; drawHead(); }, 160);
+
+  // Кнопки: 1 — строка вниз, 2 — строка вверх, 3 — страница вниз,
+  // 4 — страница вверх; 5 (меню «Сервис») и 6 (выход) пока ничего не делают.
+  const zoomOf = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s'));
+  function buttonAt(e) {
+    const col = Math.floor(e.offsetX / (8 * zoomOf()));
+    return col >= 20 && col < 32 ? (32 - (col & ~1)) / 2 : 0;
+  }
+  function act(n) {
+    const line = 8 * zoomOf();
+    const pageLines = Math.max(1, Math.floor((innerHeight - 24 * zoomOf()) / line) - 1);
+    const step = { 1: line, 2: -line, 3: pageLines * line, 4: -pageLines * line }[n];
+    if (step) scrollBy(0, step);
+  }
+  let pressed = 0;
+  function release() {
+    if (!pressed) return;
+    drawButton(pressed, false);
+    drawHead();
+    pressed = 0;
+  }
+  head.addEventListener('mousemove', e => head.classList.toggle('button', buttonAt(e) > 0));
+  head.addEventListener('mousedown', e => {
+    const n = buttonAt(e);
+    if (!n) return;
+    e.preventDefault();
+    pressed = n;
+    drawButton(n, true);
+    drawHead();
+  });
+  head.addEventListener('mouseup', e => {
+    const n = pressed;
+    release();
+    if (n && n === buttonAt(e)) act(n);
+  });
+  head.addEventListener('mouseleave', release);
+
+  // ------ Служебная строка (строка 23 листалки) ------
+
+  // 4bitspr1.C, на нём полоса прокрутки — ряды 3–4 колонок 1–10, 80 точек
+  // (PrintSB), и бегущая строка — колонки 21–30: символы 4x8 (левая тетрада
+  // FONT64), сдвиг на точку за кадр, справа налево (MovLine).
+  const status = $('status'), sctx = status.getContext('2d'), simg = sctx.createImageData(256, 8);
+  const spx = STATUS.slice(0, 256), sattr = STATUS.slice(256, 288);
+  const ticker = codes(status.dataset.ticker, status.dataset.ticker.length);
+  const strip = [];                           // точки бегущей строки по колонкам
+  for (const c of ticker)
+    for (let j = 0; j < 4; j++) {
+      let column = 0;
+      for (let r = 0; r < 8; r++) if (FONT[4096 + r * 256 + c] & (0x80 >> j)) column |= 1 << r;
+      strip.push(column);
+    }
+  const start = performance.now();
+  let lastBar = -1, lastShift = -1;
+  function drawStatus(now) {
+    const room = document.documentElement.scrollHeight - innerHeight;
+    const bar = room > 0 ? Math.min(79, Math.round(scrollY / room * 79)) : 0;
+    const shift = still || !strip.length ? 80 : Math.floor((now - start) * 50 / 1000);
+    if (bar !== lastBar || shift !== lastShift) {
+      lastBar = bar;
+      lastShift = shift;
+      const px = spx.slice();
+      for (const r of [3, 4])
+        for (let i = 0; i < 10; i++) {
+          const fill = Math.max(0, Math.min(8, bar - 8 * i));
+          px[r * 32 + 1 + i] = (0xFF00 >> fill) & 0xFF;
+        }
+      for (let x = 0; x < 80; x++) {          // x — точка окна от колонки 21
+        const k = shift - 80 + x;
+        const column = k < 0 || !strip.length ? 0 : strip[k % strip.length];
+        const b = 21 * 8 + x;
+        for (let r = 0; r < 8; r++) {
+          const i = r * 32 + (b >> 3), bit = 0x80 >> (b & 7);
+          px[i] = column >> r & 1 ? px[i] | bit : px[i] & ~bit;
+        }
+      }
+      paint(simg, 0, 8, px, col => sattr[col]);
+      sctx.putImageData(simg, 0, 0);
+    }
+    if (!still) requestAnimationFrame(drawStatus);
+  }
+  if (still) addEventListener('scroll', () => drawStatus(0), { passive: true });
+  drawStatus(start);
+
+  // ------ Прозрачный текст и масштаб ------
+
+  // Моноширинный шрифт слоя растягивается до 6, 8 и 4 точек.
+  const root = document.documentElement;
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = '100px ' + getComputedStyle($('layer')).fontFamily;
+  const advance = m.measureText('0'.repeat(64)).width / 64 / 100;
+  for (const [mode, w] of [[42, 6], [32, 8], [64, 4]])
+    root.style.setProperty('--k' + mode, w / (8 * advance));
+
+  // Масштаб — целое число точек экрана на точку ZX; при открытии — по
+  // ширине окна, не крупнее x3.
+  const dpr = window.devicePixelRatio || 1, maxZoom = Math.round(6 * dpr);
+  let zoom = Math.max(1, Math.min(Math.round(3 * dpr), Math.floor((innerWidth - 16) * dpr / 256)));
+  function setZoom(z) {
+    z = Math.max(1, Math.min(maxZoom, z));
+    const top = scrollY / (zoom / dpr);
+    zoom = z;
+    root.style.setProperty('--s', zoom / dpr);
+    scrollTo(scrollX, top * zoom / dpr);
+  }
+  setZoom(zoom);
+
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'KeyC') setInk((ink + 1 & 3) | 4);
+    else if (e.code === 'Equal' || e.code === 'NumpadAdd') setZoom(zoom + 1);
+    else if (e.code === 'Minus' || e.code === 'NumpadSubtract') setZoom(zoom - 1);
+    else return;
+    e.preventDefault();
+  });
+  // Цвет, выбранный на другой странице (или в другой вкладке).
+  addEventListener('storage', e => {
+    if (e.key === '3bit.ink' && +e.newValue >= 4 && +e.newValue <= 7 && +e.newValue !== ink)
+      setInk(+e.newValue);
+  });
+})();
+</script>
+</body>
+</html>
