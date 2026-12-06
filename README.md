@@ -1,6 +1,6 @@
 # 3BIT #01: found footage
 
-![Заставка журнала «3BiT» №01: логотип 3BIT MAGAZINE, (C) 2004 by P7S](assets/logo.png)
+<p align="center"><img src="assets/logo.png" alt="Заставка журнала «3BiT» №01: логотип 3BIT MAGAZINE, (C) 2004 by P7S"></p>
 
 Восстановление электронного журнала **«3BiT» №01** для ZX Spectrum, выпущенного группой **Real Soft Makers (RSM)** в начале 2005 года.
 
