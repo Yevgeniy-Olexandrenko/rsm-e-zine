@@ -1,0 +1,15 @@
+        ORG  30000
+        LD   HL,Nabor
+        LD   E,#00
+LOOP2   LD   D,#C0
+        LD   B,16
+LOOP1   LD   A,(HL)
+        LD   (DE),A
+        INC  HL
+        INC  D
+        DJNZ LOOP1
+        INC  E
+        JR   NZ,LOOP2
+        RET 
+
+Nabor   INCBIN "bigfnt"

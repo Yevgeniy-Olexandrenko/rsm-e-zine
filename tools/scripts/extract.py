@@ -3,7 +3,7 @@ into the assets folder and writes the manifest.
 
     python tools/scripts/extract.py [image.trd] [assets_folder]
 
-Default: release/2005-release/3BIT_01.TRD -> assets/2005-release/.
+Default: release/e-zine1/2005-release/3BIT_01.TRD -> assets/e-zine1/released/.
 
 Layout (see tools/FORMATS.md, section 6):
   * each BASIC file (type B) opens a folder named after it;
@@ -40,8 +40,8 @@ import trdos
 import scr2png
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT_IMAGE = os.path.join(ROOT, 'release', '2005-release', '3BIT_01.TRD')
-DEFAULT_OUT = os.path.join(ROOT, 'assets', '2005-release')
+DEFAULT_IMAGE = os.path.join(ROOT, 'release', 'e-zine1', '2005-release', '3BIT_01.TRD')
+DEFAULT_OUT = os.path.join(ROOT, 'assets', 'e-zine1', 'released')
 MANIFEST = 'manifest.toml'
 
 # Archive name (TR-DOS) -> {extension: subfolder}, extension case-insensitive.

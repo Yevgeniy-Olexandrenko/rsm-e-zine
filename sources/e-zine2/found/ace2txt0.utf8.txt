@@ -1,0 +1,85 @@
+;Text converter
+
+        ORG  30000
+;Out:   DE-адрес сконвертированного текста, HL-его длина.
+GColor  EQU  4
+Start   LD   HL,TxtLoad
+        PUSH HL
+        PUSH HL
+        PUSH HL
+        LD   BC,32768
+        XOR  A
+        CPIR 
+        DEC  HL
+        POP  DE
+        PUSH HL         ;ADRES KONCA
+        SBC  HL,DE
+        LD   B,H
+        LD   C,L
+        LD   DE,#FFFF
+        POP  HL
+        LDDR 
+;       PUSH DE
+;       POP  IX
+        POP  HL
+
+NextSym INC  DE
+        LD   A,(DE)
+        AND  A
+        JR   Z,EndWork
+        CP   8
+        JR   Z,SetGCol
+        JR   C,SetACol
+        CP   14-1
+        JR   Z,LineEnd
+        JR   C,SetSymb
+        CP   20+1
+        JR   NC,SetSymb
+        SUB  14-1
+        OR   #40
+
+SetACol CP   GColor
+        JR   Z,SetGCol
+        SET 0,C
+SetCCod LD   (HL),32
+        INC  HL
+        LD   (HL),16
+        INC  HL
+        LD   (HL),A
+        INC  HL
+        JR   NextSym
+
+SetGCol LD   A,GColor
+        BIT  0,C
+        RES  0,C
+        JR   NZ,SetCCod
+        LD   (HL),32
+        INC  HL
+        JR   NextSym
+
+LineEnd RES  0,C
+        DEC  HL
+        DEC  HL
+        LD   A,(HL)
+        CP   16
+        JR   Z,SkipCol
+        INC  HL
+        INC  HL
+SkipCol LD   A,13
+SetSymb LD   (HL),A
+        INC  HL
+        JR   NextSym
+
+EndWork LD   (HL),A
+        INC  HL
+
+        POP  DE
+        SBC  HL,DE
+        RET 
+
+
+        ORG  #8000
+TxtLoad INCBIN "text.W"
+
+        ORG  Start
+

@@ -1,0 +1,113 @@
+{
+  "title": "Исходники оболочки №02",
+  "resources": {
+    "font": "../../../assets/e-zine2/unreleased/code/FntNabor.C",
+    "buttons": "Buttons.C",
+    "status": "Line3bit.C",
+    "frame": "MenuBord.C"
+  },
+  "menu": {
+    "title": "Исходники",
+    "attr": "#46",
+    "items": [
+      {
+        "article": "mMAIN!"
+      },
+      {
+        "article": "DeHripV1"
+      },
+      {
+        "article": "mWinData"
+      },
+      {
+        "article": "mWindows"
+      },
+      {
+        "article": "RSMMous1"
+      },
+      {
+        "article": "mCursors"
+      },
+      {
+        "article": "mScrSave"
+      },
+      {
+        "article": "RSMView3"
+      },
+      {
+        "article": "ace2txt0"
+      },
+      {
+        "article": "FASTSCRL"
+      },
+      {
+        "article": "MAKEDOUB"
+      },
+      {
+        "article": "fnt2scr"
+      }
+    ]
+  },
+  "articles": {
+    "mMAIN!": {
+      "title": "Главный модуль",
+      "text": "mMAIN!.utf8.txt",
+      "format": "asm"
+    },
+    "DeHripV1": {
+      "title": "Распаковка Hrip",
+      "text": "DeHripV1.utf8.txt",
+      "format": "asm"
+    },
+    "mWinData": {
+      "title": "Данные окон и меню",
+      "text": "mWinData.utf8.txt",
+      "format": "asm"
+    },
+    "mWindows": {
+      "title": "Оконная система",
+      "text": "mWindows.utf8.txt",
+      "format": "asm"
+    },
+    "RSMMous1": {
+      "title": "Стрелочный интерфейс",
+      "text": "RSMMous1.utf8.txt",
+      "format": "asm"
+    },
+    "mCursors": {
+      "title": "Виды курсора",
+      "text": "mCursors.utf8.txt",
+      "format": "asm"
+    },
+    "mScrSave": {
+      "title": "Скринсейвер",
+      "text": "mScrSave.utf8.txt",
+      "format": "asm"
+    },
+    "RSMView3": {
+      "title": "Листалка текстов",
+      "text": "RSMView3.utf8.txt",
+      "format": "asm"
+    },
+    "ace2txt0": {
+      "title": "Конвертер текстов",
+      "text": "ace2txt0.utf8.txt",
+      "format": "asm"
+    },
+    "FASTSCRL": {
+      "title": "Тест быстрого скролла",
+      "text": "FASTSCRL.utf8.txt",
+      "format": "asm"
+    },
+    "MAKEDOUB": {
+      "title": "Шрифт двойной высоты",
+      "text": "MAKEDOUB.utf8.txt",
+      "format": "asm"
+    },
+    "fnt2scr": {
+      "title": "Шрифт на экран",
+      "text": "fnt2scr.utf8.txt",
+      "format": "asm"
+    }
+  }
+}

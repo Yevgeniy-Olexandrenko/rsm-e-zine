@@ -1,0 +1,53 @@
+{
+  "title": "3BiT №02 (неизданный)",
+  "resources": {
+    "font": "code/FntNabor.C",
+    "buttons": "../../../sources/e-zine2/found/Buttons.C",
+    "status": "../../../sources/e-zine2/found/Line3bit.C",
+    "frame": "../../../sources/e-zine2/found/MenuBord.C"
+  },
+  "menu": {
+    "title": "Содержание",
+    "attr": "#46",
+    "items": [
+      {
+        "article": "ubufrle"
+      },
+      {
+        "article": "zahvat0"
+      },
+      {
+        "article": "recenzia"
+      },
+      {
+        "article": "scene0"
+      },
+      {
+        "article": "gs_progr"
+      }
+    ]
+  },
+  "articles": {
+    "ubufrle": {
+      "title": "Unbuffered RLE",
+      "text": "text/ubufrle.txt"
+    },
+    "zahvat0": {
+      "title": "Захват звука на ZX",
+      "text": "text/zahvat0.txt",
+      "extra": "text/zahvat0.add"
+    },
+    "recenzia": {
+      "title": "3Bit #01 рецензия",
+      "text": "text/recenzia.txt"
+    },
+    "scene0": {
+      "title": "Взгляд со стороны",
+      "text": "text/scene0.txt"
+    },
+    "gs_progr": {
+      "title": "GS Direct coding",
+      "text": "text/gs_progr.txt"
+    }
+  }
+}

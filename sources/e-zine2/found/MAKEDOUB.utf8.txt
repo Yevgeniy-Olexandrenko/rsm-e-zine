@@ -1,0 +1,30 @@
+        ORG  30000
+        LD   HL,Nabor
+        LD   DE,#4000
+        LD   BC,6144
+        LDIR 
+        LD   HL,#4000+2048
+        LD   DE,#C000
+LOOP2   PUSH BC
+        PUSH HL
+        PUSH DE
+        LD   B,8
+LOOP1   LD   A,(HL)
+        LD   (DE),A
+        INC  D
+        LD   (DE),A
+        INC  D
+        INC  H
+        DJNZ LOOP1
+        POP  DE
+        INC  E
+        POP  HL
+        INC  L
+        POP  BC
+        DJNZ LOOP2
+        LD   HL,#C000
+        LD   DE,#4000
+        LD   BC,4096
+        LDIR 
+        RET 
+Nabor   INCBIN "bigfnt"

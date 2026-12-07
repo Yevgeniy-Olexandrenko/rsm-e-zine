@@ -17,7 +17,7 @@ window.ZX = (() => {
     return new Uint8Array(await r.arrayBuffer());
   }
 
-  // Папка со статьями: c — путь от корня сайта (assets/2005-release).
+  // Папка со статьями: c — путь от корня сайта (assets/e-zine1/released).
   // Пути в content.json — от его папки.
   async function content(c) {
     const folder = new URL(String(c || '').replace(/^\/+|\/+$/g, '') + '/', ROOT);

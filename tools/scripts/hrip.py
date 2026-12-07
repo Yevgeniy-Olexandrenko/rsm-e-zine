@@ -1,6 +1,6 @@
 """Reading and building HRIP archives.
 
-Reading follows OpenHrp / DeHrip from sources/found/DeHripV1.H (Dr.Lion/RSM),
+Reading follows OpenHrp / DeHrip from sources/e-zine1/found/DeHripV1.H (Dr.Lion/RSM),
 building follows the HRiP 1.05 archiver. Hrust 2 packing and unpacking is
 done by tools/hrust/hrust.exe (a port of Hrust Library 2.03).
 The format is described in tools/FORMATS.md, section 3.

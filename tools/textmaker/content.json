@@ -1,10 +1,10 @@
 {
   "title": "Text Maker 1.01",
   "resources": {
-    "font": "../../assets/2005-release/3bitdata.hrp/code/FntNabor.C",
-    "buttons": "../../sources/found/Buttons.C",
-    "status": "../../sources/found/Line3bit.C",
-    "frame": "../../sources/found/MenuBord.C"
+    "font": "../../assets/e-zine1/released/3bitdata.hrp/code/FntNabor.C",
+    "buttons": "../../sources/e-zine1/found/Buttons.C",
+    "status": "../../sources/e-zine1/found/Line3bit.C",
+    "frame": "../../sources/e-zine1/found/MenuBord.C"
   },
   "articles": {
     "help": {

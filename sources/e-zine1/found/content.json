@@ -1,0 +1,89 @@
+{
+  "title": "Исходники оболочки №01",
+  "resources": {
+    "font": "../../../assets/e-zine1/released/3bitdata.hrp/code/FntNabor.C",
+    "buttons": "Buttons.C",
+    "status": "Line3bit.C",
+    "frame": "MenuBord.C"
+  },
+  "menu": {
+    "title": "Исходники",
+    "attr": "#46",
+    "items": [
+      {
+        "article": "mMAIN!"
+      },
+      {
+        "article": "DeHripV1"
+      },
+      {
+        "article": "mWinData"
+      },
+      {
+        "article": "mWindows"
+      },
+      {
+        "article": "RSMMous1"
+      },
+      {
+        "article": "mCursors"
+      },
+      {
+        "article": "mScrSave"
+      },
+      {
+        "article": "RSMView2"
+      },
+      {
+        "article": "mIntro"
+      }
+    ]
+  },
+  "articles": {
+    "mMAIN!": {
+      "title": "Главный модуль",
+      "text": "mMAIN!.utf8.txt",
+      "format": "asm"
+    },
+    "DeHripV1": {
+      "title": "Распаковка Hrip",
+      "text": "DeHripV1.utf8.txt",
+      "format": "asm"
+    },
+    "mWinData": {
+      "title": "Данные окон и меню",
+      "text": "mWinData.utf8.txt",
+      "format": "asm"
+    },
+    "mWindows": {
+      "title": "Оконная система",
+      "text": "mWindows.utf8.txt",
+      "format": "asm"
+    },
+    "RSMMous1": {
+      "title": "Стрелочный интерфейс",
+      "text": "RSMMous1.utf8.txt",
+      "format": "asm"
+    },
+    "mCursors": {
+      "title": "Виды курсора",
+      "text": "mCursors.utf8.txt",
+      "format": "asm"
+    },
+    "mScrSave": {
+      "title": "Скринсейвер",
+      "text": "mScrSave.utf8.txt",
+      "format": "asm"
+    },
+    "RSMView2": {
+      "title": "Листалка текстов",
+      "text": "RSMView2.utf8.txt",
+      "format": "asm"
+    },
+    "mIntro": {
+      "title": "Микро-интро",
+      "text": "mIntro.utf8.txt",
+      "format": "asm"
+    }
+  }
+}

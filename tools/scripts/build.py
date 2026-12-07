@@ -1,13 +1,13 @@
-"""Builds release/2026-rebuild/3BIT_01.TRD from assets/2005-release/ and
-sources/restored/, checks md5 of every file.
+"""Builds release/e-zine1/2026-rebuild/3BIT_01.TRD from assets/e-zine1/released/
+and sources/e-zine1/restored/, checks md5 of every file.
 
     python tools/scripts/build.py
 
 1. A file with a [file.build] / [file.member.build] rule is built into
-   build/2005-release/<path>, the others are taken from assets/2005-release/.
+   build/e-zine1/<path>, the others are taken from assets/e-zine1/released/.
    A rule with the key "windata" first generates mWinData.asm from that
    description (tools/scripts/windata.py); a copy is kept in
-   build/2005-release/generated/.
+   build/e-zine1/generated/.
 2. HRIP archives are built from their files (tools/scripts/hrip.py,
    compression by tools/hrust/hrust.exe).
 3. The TRD image is built from the disk files (tools/scripts/trdos.py).
@@ -36,11 +36,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SJASMPLUS = os.path.join(ROOT, 'tools', 'sjasmplus', 'sjasmplus.exe')
 
 
-ASSETS = os.path.join(ROOT, 'assets', '2005-release')
+ASSETS = os.path.join(ROOT, 'assets', 'e-zine1', 'released')
 MANIFEST = os.path.join(ASSETS, 'manifest.toml')
-BUILD = os.path.join(ROOT, 'build', '2005-release')
-IMAGE = os.path.join(ROOT, 'release', '2026-rebuild', '3BIT_01.TRD')
-ORIGINAL = os.path.join(ROOT, 'release', '2005-release', '3BIT_01.TRD')
+BUILD = os.path.join(ROOT, 'build', 'e-zine1')
+IMAGE = os.path.join(ROOT, 'release', 'e-zine1', '2026-rebuild', '3BIT_01.TRD')
+ORIGINAL = os.path.join(ROOT, 'release', 'e-zine1', '2005-release', '3BIT_01.TRD')
 
 # Text sources are UTF-8 in the repository, the assembler needs CP866.
 TEXT_EXT = {'.asm'}
@@ -52,7 +52,7 @@ class BuildError(Exception):
 
 def generate_windata(rule, tmp, manifest):
     """Writes mWinData.asm generated from rule['windata'] into tmp (CP866)
-    and a readable copy (UTF-8) into build/2005-release/generated/."""
+    and a readable copy (UTF-8) into build/e-zine1/generated/."""
     if os.path.exists(os.path.join(tmp, windata.OUTPUT)):
         raise BuildError('%s is generated from %s: it must not be in the sources folder'
                          % (windata.OUTPUT, rule['windata']))

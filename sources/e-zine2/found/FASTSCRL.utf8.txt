@@ -1,0 +1,164 @@
+        ORG  #8000
+        CALL Build_S
+        CALL Make_DW
+        LD   HL,0
+        LD   DE,#4000
+        LD   BC,6912
+        LDIR 
+        DI 
+LOOP    XOR  A
+        IN   A,(#FE)
+        CPL 
+        AND  #1F
+        JR   Z,LOOP
+        CALL #C000
+        JR   LOOP
+        RET 
+
+
+Build_S LD   HL,#C000
+        LD   DE,3
+        LD   (HL),#ED
+        INC  HL
+        LD   (HL),#73
+        PUSH HL
+        ADD  HL,DE
+        LD   C,20*(8+1)
+Build_1 LD   (HL),#31
+        ADD  HL,DE
+        LD   B,16
+Build_0 LD   (HL),#2A
+        ADD  HL,DE
+        LD   (HL),#E5
+        INC  HL
+        DJNZ Build_0
+        DEC  C
+        JR   NZ,Build_1
+        LD   (HL),#31
+        ADD  HL,DE
+        LD   (HL),#C9
+        DEC  HL
+        DEC  HL
+        POP  DE
+        INC  DE
+        EX   DE,HL
+        LD   (HL),E
+        INC  HL
+        LD   (HL),D
+        RET 
+
+Make_UP LD   IX,#C000+5
+        LD   HL,#4060
+        LD   DE,#4040
+        LD   B,20
+MakeUP0 CALL MakeStr
+        CALL DWPosHL
+        CALL DWPosDE
+        DJNZ MakeUP0
+        RET 
+
+Make_DW LD   IX,#C000+5
+        LD   HL,#50A0
+        LD   DE,#50C0
+        LD   B,20
+MakeDW0 PUSH HL
+        PUSH DE
+        CALL MakeStr
+        POP  DE
+        POP  HL
+        CALL UPPosHL
+        CALL UPPosDE
+        DJNZ MakeDW0
+        RET 
+
+MakeStr PUSH BC
+        PUSH HL
+        PUSH DE
+        LD   A,H
+        RRCA 
+        RRCA 
+        RRCA 
+        AND  #03
+        OR   #58
+        LD   H,A
+        LD   A,D
+        RRCA 
+        RRCA 
+        RRCA 
+        AND  #03
+        OR   #58
+        LD   D,A
+        CALL MakeLin
+        POP  DE
+        POP  HL
+        LD   B,8
+Mk_Str0 CALL MakeLin
+        INC  H
+        INC  D
+        DJNZ Mk_Str0
+        POP  BC
+        RET 
+
+MakeLin PUSH HL
+        PUSH DE
+        PUSH BC
+        LD   BC,32
+        ADD  HL,BC
+        EX   DE,HL
+        ADD  HL,BC
+        EX   DE,HL
+        LD   C,2
+        LD   (IX+0),E
+        LD   (IX+1),D
+        ADD  IX,BC
+        INC  IX
+        LD   A,16
+Mk_Lin0 DEC  A
+        JP   M,Mk_Lin1
+        SBC  HL,BC
+        LD   (IX+0),L
+        LD   (IX+1),H
+        ADD  IX,BC
+        ADD  IX,BC
+        JR   Mk_Lin0
+Mk_Lin1 POP  BC
+        POP  DE
+        POP  HL
+        RET 
+
+UPPosHL LD   A,L
+        SUB  #20
+        LD   L,A
+        RET  NC
+        LD   A,H
+        SUB  #08
+        LD   H,A
+        RET 
+UPPosDE LD   A,E
+        SUB  #20
+        LD   E,A
+        RET  NC
+        LD   A,D
+        SUB  #08
+        LD   D,A
+        RET 
+DWPosHL ;INC H
+        LD   A,L
+        SUB  #E0
+        LD   L,A
+        RET  NC
+        LD   A,H
+        SUB  #08
+        LD   H,A
+        RET 
+DWPosDE ;INC D
+        LD   A,E
+        SUB  #E0
+        LD   E,A
+        RET  NC
+        LD   A,D
+        SUB  #08
+        LD   D,A
+        RET 
+
+

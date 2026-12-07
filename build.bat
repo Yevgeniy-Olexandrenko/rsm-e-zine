@@ -1,5 +1,5 @@
 @echo off
-rem Builds release\2026-rebuild\3BIT_01.TRD from assets\2005-release\ and sources\restored\.
+rem Builds release\e-zine1\2026-rebuild\3BIT_01.TRD from assets\e-zine1\released\ and sources\e-zine1\restored\.
 rem Requires Python 3.11+.
 setlocal
 cd /d "%~dp0"
