@@ -360,8 +360,8 @@ main { padding-bottom: calc(8px * var(--s)); }
 
   // ------ Заголовок и кнопки (строки 0–1 листалки) ------
 
-  // Заголовок: 20 символов шрифтом 8x8 двойной высоты (PDouble), ярко-белый
-  // на чёрном, BRIGHT мигает раз в 8 кадров (Flash_T). Кнопки — Buttons.C
+  // Заголовок: 20 символов шрифтом 8x8 двойной высоты (PDouble) на чёрном,
+  // BRIGHT мигает раз в 8 кадров (Flash_T). Кнопки — Buttons.C
   // в колонках 20–31, кнопка n (1–6) — в колонке 32 - 2n (ViewOPN, FindPic).
   const head = $('head'), hctx = head.getContext('2d'), himg = hctx.createImageData(256, 16);
   const title = codes(head.dataset.title, 20), hpx = new Uint8Array(16 * 32);
@@ -376,8 +376,12 @@ main { padding-bottom: calc(8px * var(--s)); }
   }
   for (let n = 1; n <= 6; n++) drawButton(n, false);
   let bright = true;
+  // Атрибуты по HD_ATTR: верхняя строка заголовка белая (#47), нижняя —
+  // голубая (#05); Flash_T меняет BRIGHT у обеих.
   function drawHead() {
-    paint(himg, 0, 16, hpx, col => col < 20 ? (bright ? 0x47 : 0x07) : (col & 1 ? 0x45 : 0x05));
+    const button = col => col & 1 ? 0x45 : 0x05;
+    paint(himg, 0, 8, hpx, col => col < 20 ? (bright ? 0x47 : 0x07) : button(col));
+    paint(himg, 8, 8, hpx.subarray(256), col => col < 20 ? (bright ? 0x05 : 0x45) : button(col));
     hctx.putImageData(himg, 0, 0);
   }
   drawHead();
