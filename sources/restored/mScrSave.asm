@@ -1,4 +1,4 @@
-;Исходник mScrSave.H с диска "3BiT" #01 (sources/found/), переведён в синтаксис sjasmplus.
+;Исходник автоматически сконвертирован в синтаксис sjasmplus.
 ;------ Скрин сейвер "DIGITAL WATERFALL" для журнала ------
 ScrSave LD   A,X_Page
         CALL Open_PG

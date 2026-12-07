@@ -1,4 +1,4 @@
-;Исходник mIntro.H с диска "3BiT" #01 (sources/found/), переведён в синтаксис sjasmplus.
+;Исходник автоматически сконвертирован в синтаксис sjasmplus.
 ;------ Micro Intro For 3Bit #01 ------
 Period0 EQU  111
 Period1 EQU  11
