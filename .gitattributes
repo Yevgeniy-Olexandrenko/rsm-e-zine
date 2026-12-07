@@ -15,8 +15,7 @@ assets/*/manifest.toml text eol=lf
 # Sources: Alasm texts (UTF-8, CRLF), windata.toml (CRLF), binary blocks.
 sources/** -text
 
-# Text Maker help: original and sprites as taken from the disk
-# (its page help.html is LF text, as textmaker.py writes it).
+# Text Maker help: original and sprites as taken from the disk.
 tools/textmaker/help.txt -text
 tools/textmaker/help.spr -text
 

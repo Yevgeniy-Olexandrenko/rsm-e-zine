@@ -1,0 +1,16 @@
+{
+  "title": "Text Maker 1.01",
+  "resources": {
+    "font": "../../assets/2005-release/3bitdata.hrp/code/FntNabor.C",
+    "buttons": "../../sources/restored/Buttons.C",
+    "status": "../../sources/restored/4bitspr1.C",
+    "frame": "../../sources/restored/menu2.C"
+  },
+  "articles": {
+    "help": {
+      "title": "Text Maker 1.01",
+      "text": "help.txt",
+      "sprites": "help.spr"
+    }
+  }
+}

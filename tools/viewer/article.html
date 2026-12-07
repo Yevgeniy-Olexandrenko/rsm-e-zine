@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="tools/scripts/textmaker.py">
-<title>От нас, любимых</title>
+<title>3BiT</title>
 <!--
   Статья журнала «3BiT» (Real Soft Makers) так, как её показывает листалка
   оболочки (RSMView.H): сверху заголовок и кнопки, снизу служебная строка с
   полосой прокрутки и бегущей строкой. Строки текста рисуются на canvas
   шрифтами журнала, поверх лежит прозрачный слой с тем же текстом в UTF-8:
   его можно выделять, копировать и искать. Клавиши: C — цвет текста,
-  + и − — масштаб. Страницу пишет tools/scripts/textmaker.py из шаблона
-  tools/scripts/textmaker.html; формат — tools/FORMATS.md, раздел 4.1.
+  + и − — масштаб.
+
+  article.html?c=<папка>#<статья>: папка — путь от корня сайта, в ней
+  content.json (статьи, меню, файлы ресурсов), статья — ключ в его
+  «articles». Файлы статьи загружаются при открытии; формат —
+  tools/FORMATS.md, раздел 4.1.
 -->
 <style>
 :root { --s: 3; --k42: 1; --k32: 1; --k64: 1; color-scheme: dark; }
@@ -46,246 +49,137 @@ main { padding-bottom: calc(8px * var(--s)); }
 </style></noscript>
 </head>
 <body>
-<h1 class="sr">От нас, любимых</h1>
+<h1 class="sr" id="title"></h1>
 <header>
-<canvas id="head" width="256" height="16" data-title="От нас, любимых" data-home="../../../../index.html" aria-hidden="true"></canvas>
+<canvas id="head" width="256" height="16" aria-hidden="true"></canvas>
 </header>
 <main>
 <div class="page">
-<canvas id="text" width="256" height="560" aria-hidden="true"></canvas>
-<div class="layer" id="layer">
-<div data-s="1,3"></div>
-<div data-s="2,3"></div>
-<div data-s="3,3"></div>
-<div data-s="4,3"></div>
-<div data-s="5,3"></div>
-<div data-s="6,3"></div>
-<div data-s="7,3"></div>
-<div data-s="8,3"></div>
-<div data-s="9,3"></div>
-<div data-s="10,3"></div>
-<div class="f32" data-a="0606060606060606060606060606060606060606060606060606060606060606">        От редакции</div>
-<div></div>
-<div class="f64" data-a="0505050505050505050505050505050505050505050505050505050505050505">(c) Cooper/RSM/P7S</div>
-<div data-a="0202020202020202020202020202020202020202020202020202020202020202">──────────────────────────────────────────</div>
-<div>  Здравствуйте, уважаемые  читатели! Я рад</div>
-<div>представить вам наш новый электронный жур-</div>
-<div data-a="0404040404040404040404040404070707070707070707070707070707070707">нал под названием "3BiT".</div>
-<div>  Много  воды утекло с того времени, когда</div>
-<div>мы  начали заниматься его написанием, мно-</div>
-<div>гое  пришлось нам пережить... Это и смерть</div>
-<div>исходников  (точнее папки с trd'шниками на</div>
-<div data-a="0404040404070704040404040404040404040404040404040404040404040404">винте  PC), после чего пришлось всё делать</div>
-<div>с  нуля. Это  и  загрузка в институте, где</div>
-<div>преподы - любители подкинуть тебе работён-</div>
-<div>ки  на несколько месяцев. Это и политичес-</div>
-<div>кий кризис в стране, как результат выборов</div>
-<div>президента. Это в конце концов обычная че-</div>
-<div>ловеческая  лень. Но, не смотря ни на что,</div>
-<div>он всё-таки вышел!!!</div>
-<div data-a="0404040404040404040404040404040404040404040404040406060606060604">  Тяжелые  времена  наступили для Speccy в</div>
-<div>плане наличия электронных средств массовой</div>
-<div>информации. Всё, что  появляется на данном</div>
-<div data-a="0404040404040404040404040404040606060606040407070707040405050505">поприще или "не для Speccy" (Крик  в  pdf,</div>
-<div data-a="0707070707040405050504040404040404040404040404040404040404040404">Joint  в html и др.), или оставляет желать</div>
-<div data-a="0404040404040407070707070707070707070404040404040404040404040404">лучшего (Adventurer #15. Обращение к авто-</div>
-<div>рам: ребята, это  ж  кем  надо быть, чтобы</div>
-<div>игнорировать все те замечания, высказанные</div>
-<div>вам  на  форуме  вашими  же читателями?!).</div>
-<div>Своим  журналом мы постараемся хоть как-то</div>
-<div>заполнить  пустующую нишу в СМИ, посвящен-</div>
-<div data-a="0404040606060606060604040404040404040404040404040404040404040404">ных  Speccy. Надеюсь, продуктом  не самого</div>
-<div>низшего  качества. Просто  в  этом вопросе</div>
-<div>мы, так сказать, новички и надеемся на ва-</div>
-<div>шу  поддержку, ваши  замечания и предложе-</div>
-<div>ния. Ведь  всё  делается именно для вас, а</div>
-<div>не для удовлетворения каких-либо своих по-</div>
-<div>требностей!</div>
-<div data-a="0404040404040404040404040404040404040404040404050505050505050505">  Оболочка  выдержана  в стиле "ZX Format"</div>
-<div>(минутой  молчания помянем нашего собрата,</div>
-<div>одного  из  основателей журналостроения на</div>
-<div>нашей  платформе), как наиболее приемлемым</div>
-<div>в  плане  удобства чтения и использования.</div>
-<div data-a="0404040404040404040404040404040404040404040404040404040606060606">Единственое  "но" - это  отсутствие scroll</div>
-<div data-a="0606060404040404040404040404040404040404040404040404040404040404">bar'а, как  такового. Вместо него есть не-</div>
-<div>кий указатель нахождения в тексте. Жертво-</div>
-<div>вать  одним знакоместом, учитывая и так не</div>
-<div data-a="0404040404040404040404040404040404040404040406060606060404040404">сильно большой размер экрана Speccy, непо-</div>
-<div>зволительная  роскошь. Поэтому  будет так,</div>
-<div>как есть сейчас.</div>
-<div>  Мы  не стали извращаться с 64-х символь-</div>
-<div>ными шрифтами (хотя поддерживаются все три</div>
-<div>размерности  шрифтов). Нам дорого здоровье</div>
-<div>наших читателей!</div>
-<div>  Вобщем, чё говорить о журнале? Вы ведь и</div>
-<div>сами всё видите! Если интересно, то читай-</div>
-<div>те  дальше. А  я лишь скажу напоследок: до</div>
-<div>встречи во втором номере!</div>
-<div></div>
-<div class="f32" data-a="0707070707070707070707070707070707070707070707070707070707070707">We believe in to the power of ZX</div>
-<div data-a="0202020202020202020202020202020202020202020202020202020202020202">──────────────────────────────────────────</div>
-</div>
+<canvas id="text" width="256" height="8" aria-hidden="true"></canvas>
+<div class="layer" id="layer"></div>
 </div>
 </main>
 <div id="shade" hidden></div>
 <canvas id="menu" width="184" height="56" hidden aria-hidden="true"></canvas>
 <footer>
-<canvas id="status" width="256" height="8" data-ticker="От нас, любимых. 3BIT_01.TRD, 3bitdata.hrp: otredakt.txt + otredakt.spr. Листание: колесо мыши, курсорные клавиши, PgUp/PgDn, кнопки вверху. C - цвет текста, +/- - масштаб.   " aria-hidden="true"></canvas>
+<canvas id="status" width="256" height="8" aria-hidden="true"></canvas>
 </footer>
-<script type="text/plain" id="font">
-AHBwAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAABQAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQqNwgICBQAABQUABQUCAAICAAIAAgIFBQAFAAUABQIFAAAFAgAABQICAA/ADgHPwA
-AAAAAAAAAAAAAAAAAAAAUFAAAAAgAAAAAAAAAAAAAACI+AAgICAA/AAAOGAAGCAAACCQeGAAICAgAAAAAAAAACCQUCBgYCAQQAAA
-AAAAAHBgcHAQ+HD4cHAAAAAAAHBwcPBw4Pj4cIj4CJCAiIhw8HDwcPiIiIiIiPhwAHAgABAAgAAIADAAgCAQgEAAAAAAAAAAQAAA
-AAAAADgg4FCIcPjw+DD4qHCIqJA4iIhw+PBw+IggiJCIqKjAiIDwuHgAeAAAAAAAAABQAAAAAAAARFR0ICAgUAAAUFAAUFAgACAg
-ACAAICBQUABQAFAAUCBQAABQIAAAUCAgAPwA4Bz8AAAAAAAAAAAAAAAAAAAAAPgAQBAQIAAAcAAACExgAAAA2KhQcHBwAPwAABiQ
-AHioQBBwkNCAAHBwICAgAFAgAAAgkPh4qJBAICBQIAAAAAiYoIiIMICACIiIACAQAECIqIiIiJCAgIiIIAiggNjIiIiIiIAgiIiI
-UIgQQIAQUAAAcIBwCHBAeIAAAKBA0PBw8HBwcOCIiIiIiPggICCguIiAiIBQgKiImJigSNiIiIiIiCCI+FCQiKioQIiACKiIcIDw
-8DBwqHCIqJA4iIhw+BCo3CAgIFAAAFBQAFBQIAAgIAAgACAgUFAAUABQAFAgUAAAUCAAAFAgIAD8AOAc/PBw+Ij4iJCIqKjAiIDw
-uHiAcCAgKCAgaFAAAAhIEAAAAIj4+Pio+DDMAABokABocGAw+JDQYAD4+CAwYADYcPgAIABQoNBgACAgICAAAAAQqCAIMFDw8BBw
-iCAAIPggENiI8ICI8PCA+CAIwICoqIiIiIhwIIiIiCBQIEBAEIgAAAjwgHiIYIjwYBDAQKiIiIiQgIBAiIioUIgQwCAYAKiI8PCA
-UPBwMKiowEio+IiIiIAgiKggkIioqHDo8HjoiAjwiIBQiKiImJigSNiIiIhEVHQgIOBQAODQUPDQUOAAICAAIAAgPFBcfNz8XPzc
-/FD8AFA8PABQ/CAA/ADgHPyIiCCIqFCQiKioQIiACKiI8IgQQCAgAJBwIAAQaCBwAADYqPj4+PgwzAAAkGAASNhwcCCQUJAAICD4
-+PgA+PhwACAAUHAgqAAgIPj4APgAIKggcAiQCIggiHgAAEAAECD4+IiAiICAuIggiKCAiKiI8KjwCCCIiKggICBAIBAAAAB4iICI
-8ECIiCAQwECoiIiIkIBwQIhQqCCIICAgIACo+IiIgFCAcAioqKBIiIiIiPCAIHioIJB4qKhIqIgIqHh4iPCAUPBwMKio4Eio+IiI
-EKjcIOAg0PAgEFAQEPAg4Dz8/Dz8/CBcQEAAAEAAAAD8APx8ICB8/CDgPPz84BwAiIAgiKggkHioqHDo8HjoeIDwICAgIPhoAHAg
-0FhwcAAAqNhwcKioAPwAAJAgAFhwYDD4AFBgAPggcDBgANgAIAAAAPgoWJAAICAgICAAYEDIIICI+IiIIIgIACAg+CAAgIiIiJCA
-gIiIIIiQgIiYiICYkIggiFCoUCBAQBAQAAAAiIiAiIBAeIggEKBAqIiI8HCACECIUKhQeEAgICAAuIiIiIBQgKiIyMiQSIiIiIiA
-iCAI+FCQCKioSKiICKhIiIiIgFCAqIjIyJBIiIiIiERUdCAg4FBQ4NBQ0PAA4CAAACAgACA8UHxc/Nxc/Nz8APxQADw8UFD8ACD8
-/OAcAPCIIHioUJAIqKhIqIgIqCiAgFBQIKAAkAAgAFBIAHAAAHBwICAgIAD8AABgcADYqEAQcJBQEPhwICAgIIBQAAAAIABQ8Kho
-ABBAUCAgAGCAcPj4cBBwcCBwcCAgEABAIHCI8HDg+IBwiPhwiPiIiHCAcIhwIHAgUIgg+HAIcAAAAHjwcHh4QAiIcJCQMKiIcIAQ
-gPAwcCBQiAj4OCDgAIiI8PCA+PiocIiIiIiIiHCIgHAgcCCI+Aj4/HDo8PC4iHhw8ID4eKhwiIiIiIiIcIgQqNwgICBQUCBQUFAA
-AAAgAAAgIAAgIFAAUABQUABQAAAgUAAAIFBQIAAg/PzgHACAcCAI+Ij4CPj8cOjw8LjI+HggICBAIAAAAAAgyAAAAAAAAAAAAAAA
-/AAAACAAwCAAACAA2GD4+AAAAAD4AAAAAAAAACAwAAAAAAAAQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAA/AAAAAAAAABwAABgAAAAAACAGAAAAAAAAABwAAAAAABwAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAgAAAQAAAAA
-AAAAAAAAiAAAAAAAAAAAAAAARFR0ICAgUFAgUFBQAAAAIAAAICAAICBQAFAAUFAAUAAAIFAAACBQUCAAIPz84BwAgAAAcCAACAAA
-BAAAAAAAAAAAQBAgAAAAAAAAIAAAAAD//////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-PAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKqqqhgYGBQAABQUABQUGAAYGAAYABgYFBQA
-FAAUABQYFAAAFBgAABQYGAD/APAP/wAAAAAAAAAAAAAAAAAAAAAkJAAAMAgAAAAAAAAAMAAA////////////////////////////
-//////////////8AGGwkEGQQDBgYAAAAAAAEPBg8PAx+PH48PAAYAAAAPDg8fDx4fn48ZjwGZmBCZjx8PHw8fmZmY2ZmfjhAOBgA
-HABgAAYAHgBgGAxgMAAAAAAAAAAwAAAAAAAADABgJEIefHx+Hn7bPGZmZh5jZjx+fDx+Zn5mbGZjY3BjYHxuPgAAAAAAAAAAABgA
-AAAAAAAAVf8YGBgUAAAUFAAUFBgAGBgAGAAYGBQUABQAFAAUGBQAABQYAAAUGBgA/wDwD/8AAAAAAAAAAAAAAAAAAAAAfgAgCEgI
-AAAwAAAEcEgAAP//////////////////////////////////////////ABhsfnxsKAwwDGwQAAAADGY4ZmYcYGAGZmYYGAwAMGZE
-ZmZmbGBiZmYYBmxgZmZmZmZmYBhmZmM8ZgYwYBg8ADY8YDwGPDA+YAAAbDB2fDx8PjY8eGZmY2ZmfhgAMHyZNmBmZjZg22ZmZmw2
-d2ZmZmZmGGbbPGxmY2MwY2AGW2Y8fHx8PDzbPGZmZh5jZjx+VapVGBgYFAAAFBQAFBQYABgYABgAGBgUFAAUABQAFBgUAAAUGAAA
-FBgYAP8A8A//fDx+Zn5mZmZjY+BjYHxuPmA8EBBACBA0SAAABEgQAAD//////////////////////////////////////////wAY
-2CRQGBAYMAw4EAAAABhuGAYMPHx8DDxmGAAYfBgMXGZ8YGZ8YGB+GAZ4YH52ZmZmZjwYZmZjGDwMMDAYZgB4BnxgPmY8Znw4DHgw
-f2ZmZmY7YDBmZmNmZgwYADBIoWZ8fGA2fDwMbm54Nn9+ZmZmYBhm2xhsZmtrPnt8PntmBmBmYGxm22Zubmw2d2ZmZgBV/xgY+BQA
-+PQU/PQU+AAYGAAYABgfFBcf9/8X//f/FP8AFB8fABT/GAD/APAP/2ZmGGbbPGZma2tgY2AGe2Z8ZgggQAgASEg4AAhIIDgA////
-//////////////////////////////////////8AGAAkfDAqADAMfHwAfAAwdhg8BmwGZhhmPgAYMAAMGFx+ZmBmYHhuZhhmeGBm
-fmZ8anwGGGZmaxgYGDAYGAAAMD5mYGZ8MGZmGAx4MGtmZmZmMDwwZmZrPGYYMAAYAKF+ZmZgNmA8Bn5+eDZrZmZmfGAYPtsYbD5r
-azNtZgZbPj58fGBsfDwMfn54Nn9+ZmaqqqoY+Bj0/BgEFAQE/Bj4H///H///GBcQEAAAEAAAAP8A/x8YGB/XGPgf///wDwBmYBg+
-2xhmPmtrfHt8Pns+YHwQEEAIfAAwOABISHg4AP//////////////////////////////////////////AAAAfhRsRAAwDDgQMAAw
-YGYYYGZ+ZmYYZgYYGBh8GABAZmZmZmBgZmYYZmxmZm5mYGxsZhhmPH88GDAwDBgAADBmZmBmYDA+ZhhsbDBrZmZ8PjAGMGY8f2Y+
-MBgAMACZZmZmYDZg22Z2dmw2Y2ZmZmBmGAZ+PGwGa2szbWYGWzZmZmZgbGDbZnZ2bDZrZmZmAFX/GBj4FBT49BT0/AD4GAAAGBgA
-GB8UHxf/9xf/9/8A/xQAHx8UFP8AGP//8A8AfGYYBn48ZgZra2ZtZgZ7NmBgJEhASAAkAAAAMAAAOAD/////////////////////
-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
-</script>
-<script type="text/plain" id="sprites">
-AfjAGwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHR0dH
-R0dHR0dHR0dHR0dHR0dHR0dHR0dHR0cC8MEbAQAAAEAAVQBQAABAABAAAABAAABAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAVAAVQBUBVVUABQAAAFQAAVVAAAAFVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVAAVQBUFUflAFQA
-UAVQAAVVVAAAVVQAAAAAAAAAAAAAABggAAAAAAAAAAAAAAAAAAAAAAAABVQAVQBUFSAlAFUAVAVVQAVVVQABVVUAAAAAAAAAAAAA
-ACPgAAAAAAAAAAAAAAAAAAAAAEdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHRwPowhsBAAAVVAFVAFQVIgAAAAAAAFVQBVVVQAFV
-VQAAAAAAAAAAAAAAY+/w/4f//gAAAAAAAAAAAAAAAAAVVAFUAFUVQCgTAGQAAVVQAVVVQAVUFUAAAAAAAAAAAAAAQCgSACQAAQAA
-AAAAAAAAAAAAAABVVQFUAFUEY+g0HBR4+JFUAVABQAVQFUAAAAAAAAAAAAAAKghEIhVIioAAAAAAAAAAAAAAAABVVQFUAFUAIgqE
-QhRKiJFUAVABQAVQVQAAAAAAAAAAAAAAJgiFQVRIiIAAAAAAAAAAAAAAR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHBODDGwEA
-AFVVAVQAVQAiCIRFFEiIgFQBUAVABUAVAAAAAAAAAAAAAAA2DYQhJs2NgAAAAAAAAAAAAAAAAFUVAVQAVQAqCoKipUqKgFQBUAVA
-BUAAAAAAAAAAAAAAAAA2DYNVZs2NgAAAAAAAAAAAAAAAAFUVAVQAVQAqCoGqxUqKgFUBUAVABUAAAAAAAAAAAAAAAAA+D4H/x8+P
-gAAAAAAAAAAAAAAAAVUVQVQAVQA+D4D/h8+PgFUBUBVABVAAAAAAAAAAAAAAAAA+D4A+B8+PgAAAAAAAAAAAAABHR0dHR0dHR0dH
-R0dHR0dHR0dHR0dHR0dHR0cF2MQbAQABVBVBVABVAAAAAAAAAAAAVQFQVUAFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAABVBVBVABVABUAAFUBVFUAVQFRVQABVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVBVBVABVABUAAFVVVFUAVQFV
-VQABVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/+BVBVAPlAP8ABVH4BFU/FP1VU+AAVUAAAAEABgAAAAIgAwEAAAYI
-8AAggQQAAiAAAAAAAEdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHRwbQxRsBAgFSFUFUAiUCFQAFSAkUVSBCRVVCIAAVUAAAAgAB
-AAAAAiAEAIAACPkQACAkBAACIAAAAAAAA//VQAFAAiUEH4AASIFQVSAZRUACIAABAAAAAABBH+Af+iAEEAP+GPseACAABB/6J+f4
-f4fgAflRYBhgCiQCEQwBkApCVSBUFGAKKFgGQJggAQhCQAiACiACCAgAkAoCACEAhIAKKFACQKAQAQiSgcSHiqQBKRBwWvteVSGR
-hIeKsqBxUaHwAQsEpkUIiiAAhBCJSIEQACFChUiKMSmRQiEYR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHB8jGGwEBTJiIVRCq
-JABCEQhIgVRVKSSFEKohIhVUFIABACCJiVCKIAAhFQRJgRAAIRiFEIoCImJEEEABCBCOCQiKJAAgkQRIgRRVIUCFCIoBI4JFCCAB
-XqjVUajbYAAakISNgbAANQDVqNtrNVRsBVABq1hqoNSqpAAVSoqKgVQVK1Ss1Kq1mqhVQrABWqxVQKrbYAf6zVWNgbAANQDUqtt6
-lXBsA1gBqVYq+FWqoAVVRqsKgV8VK1SsVaqtSv5VPqgB+P8f+D/74AP/h/8PgP8APwD8P/vn5/58P/hHR0dHR0dHR0dHR0dHR0dH
-R0dHR0dHR0dHR0cIwMcbAQH4fw/4H/vgA/+D/k+A/hU/VP0f++fj/n0f8AH4P4P4B/vgA/4A+A+APgA/APwH++Pw/nwfwAABP8AA
-EAAAAAAAAEABAAUAVAFQAAAEAAEAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFTAVQFVVAABUAAFUBVAVFVAFQBVAFUVUA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFUAVQBVVAABUAAFUBVAVVVAFQBVQFVVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAEdHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHRwm4yBsBAAVQBVAFVUAAFQAAVQFUAVVQAVABVAVVVAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAQAVAAVAAABQAAVQFUAVVQAVABVQFVUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-ABAAAAAAAQAAAQAUABUAABAAVQBVQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAVUAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHCrDJGwEAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHR0dHR0dHR0dHR0dHR0dHR0dHR0dH
-R0dHR0cA
-</script>
-<script type="text/plain" id="buttons">
-//zVVoACwAKAAsACjDLGYIPCwYCAAsAAgALAAH6qAAD//NVWgALAAoACwAKBgsPAhmLMMIACwACAAsAAfqoAAP/81VaAAsACjDLG
-YovSzbCGYsPAgYLAAIACwAB+qgAA//zVVoACwAKBgsPChmLNsIvSxmCMMsAAgALAAH6qAAD//NVWgALOipLa0KqYisyIhorCiJKK
-3IiAAsAAfqoAAP/81VaAAsIChgLP8p/6z/iGOsI4gDrAEIACwAB+qgAA
-</script>
-<script type="text/plain" id="statusline">
-7f///9UBVV3d1f9//9UAAV////1WAAAAAAAAAAAAAH/Xr/+qqqqqqqqqrdqqAACAAAACqqoAAAAAAAAAAAAAa64AAAAAAAAAAAAA
-7/78/Fz+bPt1VgAAAAAAAAAAAAB/TAAAAAAAAAAAAABvqg7mgDj+OqqqAAAAAAAAAAAAAGusAAAAAAAAAAAAAG/9XPw9umy71VYA
-AAAAAAAAAAAAfc4AAAAAAAAAAAAA76qO5py6bLqqqgAAAAAAAAAAAABrt///dERFd3d3d//f9A7mXbr+OFVWAAAAAAAAAAAAAHXN
-/+6qqqqqqqqqrX6q/Pycumz+qqoAAAAAAAAAAAAAawUFBQUFBQUFBQUFBQUFBQUFBQUFBUZGRkZGRkZGRkYF
-</script>
-<script type="text/plain" id="frame">
-VV//qr//VVX/qqq/V///rVVV2gAIqUBU2QAA6QAA2AAA6AAA+QAA6QAA+AAA6AAA+QAA+AAA+AAA+QAA+AAA+AAA+AAA+AAA//+q
-//9V//+6///1//+6ghVdAACaEJVdAACaAABfAACeAAAfAABeAAAfAAAfAAAfAAAfAACfAAAfAAAfAAAfAAAfAAAfAAAf+AAA+AAA
-+AAA+AAA+AAA+AAA+QAA+AAA+AAA+AAA+AAAegAA+AAAeQAA+gAAWQAAuqkIWQAAuqhBXf//r///Xf//qv//Vf//AAAfAAAfAAAf
-AAAfAAAfAAAfAAAfAACeAAAfAAAeAAAfAACeAAAfAAAeAACdAACeAAKVAABaKpK1///6/VVV/+qq///V//+q+Pj4+Pj4+PgfHx8f
-Hx8fH///////AAAAAAAA//////8=
-</script>
+<script src="zx.js"></script>
 <script>
-(() => {
+(async () => {
   'use strict';
-  // Байт текста -> символ страницы (textmaker.CHARMAP) и обратно.
-  const CHARMAP = "\u2400\u263a\u263b\u2665\u2666\u2663\u2660\u2022\u25d8\u25cb\u25d9\u2642\u2640\u266a\u266b\u263c\u25ba\u25c4\u2195\u203c\u00b6\u00a7\u25ac\u21a8\u2191\u2193\u2192\u2190\u221f\u2194\u25b2\u25bc !\"#$%&'()*+,-./0123456789:;\u003c=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00a9\u0410\u0411\u0412\u0413\u0414\u0415\u0416\u0417\u0418\u0419\u041a\u041b\u041c\u041d\u041e\u041f\u0420\u0421\u0422\u0423\u0424\u0425\u0426\u0427\u0428\u0429\u042a\u042b\u042c\u042d\u042e\u042f\u0430\u0431\u0432\u0433\u0434\u0435\u0436\u0437\u0438\u0439\u043a\u043b\u043c\u043d\u043e\u043f\u2591\u2592\u2593\u2502\u2524\u2561\u2562\u2556\u2555\u2563\u2551\u2557\u255d\u255c\u255b\u2510\u2514\u2534\u252c\u251c\u2500\u253c\u255e\u255f\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u2567\u2568\u2564\u2565\u2559\u2558\u2552\u2553\u256b\u256a\u2518\u250c\u2588\u2584\u258c\u2590\u2580\u0440\u0441\u0442\u0443\u0444\u0445\u0446\u0447\u0448\u0449\u044a\u044b\u044c\u044d\u044e\u044f\u0401\u0451\u0404\u0454\u0407\u0457\u040e\u045e\u00b0\u2219\u00b7\u221a\u2116\u00a4\u25a0\u00a0";
-  const CODE = new Map(Array.from(CHARMAP, (ch, i) => [ch, i]));
+  const { CHARMAP, CODE } = ZX;
   const GLOBAL = 0x04;                  // атрибут «глобальный цвет»
   const $ = id => document.getElementById(id);
-  const unbase64 = id => Uint8Array.from(atob($(id).textContent.replace(/\s+/g, '')),
-                                         c => c.charCodeAt(0));
-  // FONT42, FONT32, FONT64 по 2048 байт: байт глифа — строка * 256 + код.
-  const FONT = unbase64('font');
-  const SPR = unbase64('sprites');
-  const BUTTONS = unbase64('buttons');  // Buttons.C: 6 кнопок 16x16, по 2 байта на ряд
-  const STATUS = unbase64('statusline'); // 4bitspr1.C: 8 рядов по 32 байта, 32 атрибута
-  const FRAME = unbase64('frame');      // menu2.C: рамка окна, 4 уголка по 72 байта, 4 стороны по 8
+
+  // ------ Загрузка: content.json папки, файлы статьи и ресурсы ------
+
+  const folder = new URLSearchParams(location.search).get('c') || '';
+  addEventListener('hashchange', () => location.reload());     // другая статья
+  let content, id, article, FONT, BUTTONS, STATUS, FRAME, TEXT, SPR, EXTRA;
+  try {
+    content = await ZX.content(folder);
+    const arts = content.data.articles || {};
+    id = decodeURIComponent(location.hash.slice(1)) || Object.keys(arts)[0];
+    article = arts[id];
+    if (!article) throw new Error('В ' + decodeURI(content.url) + ' нет статьи «' + id + '».');
+    const r = content.data.resources || {}, none = () => new Uint8Array(0);
+    // FONT42, FONT32, FONT64 по 2048 байт: байт глифа — строка * 256 + код.
+    // Buttons.C: 6 кнопок 16x16, по 2 байта на ряд. 4bitspr1.C: 8 рядов по
+    // 32 байта и 32 атрибута. menu2.C: рамка окна, 4 уголка по 72 байта и
+    // 4 стороны по 8.
+    [FONT, BUTTONS, STATUS, FRAME, TEXT, SPR, EXTRA] = await Promise.all([
+      content.bytes(r.font), content.bytes(r.buttons), content.bytes(r.status),
+      content.bytes(r.frame), content.bytes(article.text),
+      article.sprites ? content.bytes(article.sprites) : none(),
+      article.extra ? content.bytes(article.extra) : none()]);
+    for (const [name, data, size] of [['font', FONT, 6144], ['buttons', BUTTONS, 192],
+                                      ['status', STATUS, 288], ['frame', FRAME, 320]])
+      if (data.length !== size) throw new Error(name + ': ' + data.length + ' байт, нужно ' + size + '.');
+  } catch (err) {
+    ZX.fail(err);
+    return;
+  }
+  const name = article.title || id;
+  document.title = name;
+  $('title').textContent = name;
+  $('head').dataset.title = name;
+  $('head').dataset.home = new URL('index.html', ZX.ROOT).href;
+  const files = [article.text, article.sprites, article.extra].filter(Boolean)
+    .map(p => decodeURI(new URL(p, content.folder).pathname).split('/').pop());
+  $('status').dataset.ticker = name + '. ' + files.join(' + ') + '. Листание: колесо мыши, ' +
+    'курсорные клавиши, PgUp/PgDn, кнопки вверху. C - цвет текста, +/- - масштаб.   ';
+
+  // ------ Разбор текста: строки, как их печатает листалка (RSMView.H) ------
+
+  // Коды Text Maker: #01 — шрифт 8x8 (32 колонки), #02 — 4x8 (64), #03 —
+  // переход к дополнительному тексту, #10 n — атрибут, #18 n x — спрайт,
+  // #0D — конец строки, #0A пропускается, #00 — конец текста.
+  const FONT32 = 0x01, FONT64 = 0x02, EXTRA_CODE = 0x03, ATTR = 0x10, SPRITE = 0x18;
+  const CR = 0x0D, LF = 0x0A, END = 0x00;
+  // Колонка (символ) -> знакоместо атрибута: ATTR_42, ATTR_32, ATTR_64.
+  const TABLES = {
+    42: [0, 1, 2, 2, 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 14, 14, 15, 16, 17, 17,
+         18, 19, 20, 20, 21, 22, 23, 23, 24, 25, 26, 26, 27, 28, 29, 29, 30, 31],
+    32: Array.from({ length: 32 }, (_, c) => c),
+    64: Array.from({ length: 64 }, (_, c) => c >> 1),
+  };
+  // Начала строк (MK_Ln_A): с начала текста и после каждого #0D вне
+  // аргументов кодов; последнее начало затирается концом (#00) или
+  // заменяется началом дополнительного текста (#03).
+  function lineStarts(d) {
+    const starts = [0];
+    for (let i = 0; i < d.length;) {
+      const c = d[i];
+      if (c === END || c === EXTRA_CODE) return [starts.slice(0, -1), c === EXTRA_CODE];
+      if (c === ATTR) { i += 2; continue; }
+      if (c === SPRITE) { i += 3; continue; }
+      i++;
+      if (c === CR) starts.push(i);
+    }
+    return [starts.slice(0, -1), false];
+  }
+  // Строка (PR_Line): до 64 символов; атрибуты знакомест — в буфере,
+  // который переходит от строки к строке (ATTRBuf).
+  function screenLine(d, i, buf) {
+    const out = [];
+    let mode = 42, table = TABLES[42], colour = GLOBAL, column = 0, sprite = null;
+    const put = c => {
+      out.push(c);
+      if (column < table.length) buf[table[column++]] = colour;
+    };
+    while (out.length < 64 && i < d.length) {
+      const c = d[i++];
+      if (c === ATTR) colour = d[i++];
+      else if (c === SPRITE) { sprite = [d[i] === 0xFF ? 13 : d[i], d[i + 1]]; i += 2; }
+      else if (c === FONT32) { mode = 32; table = TABLES[32]; }
+      else if (c === FONT64) { mode = 64; table = TABLES[64]; }
+      else if (c === LF) continue;
+      else if (c === CR) while (out.length < 64) put(0x20);
+      else put(c);
+    }
+    return { mode, codes: out, attrs: buf.slice(), sprite };
+  }
+  {
+    const buf = new Array(32).fill(0), parsed = [];
+    const [starts, toExtra] = lineStarts(TEXT);
+    for (const i of starts) parsed.push(screenLine(TEXT, i, buf));
+    if (toExtra && EXTRA.length)
+      for (const i of lineStarts(EXTRA)[0]) parsed.push(screenLine(EXTRA, i, buf));
+    // Прозрачный слой: строка — div с видимыми символами; шрифт — класс,
+    // data-a — 32 атрибута (нет — все «глобальные»), data-s — спрайт.
+    const layer = $('layer');
+    for (const L of parsed) {
+      const div = document.createElement('div');
+      if (L.mode !== 42) div.className = 'f' + L.mode;
+      if (L.attrs.some(a => a !== GLOBAL))
+        div.dataset.a = L.attrs.map(a => a.toString(16).padStart(2, '0')).join('');
+      if (L.sprite) div.dataset.s = L.sprite.join(',');
+      div.textContent = L.codes.slice(0, L.mode).map(c => CHARMAP[c]).join('').replace(/ +$/, '');
+      layer.append(div);
+    }
+    $('text').height = Math.max(8, parsed.length * 8);
+  }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Палитра ZX: обычные цвета — #D7, BRIGHT — #FF (как в scr2png.py).

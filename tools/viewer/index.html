@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="{{GENERATOR}}">
-<title>{{TITLE}}</title>
+<title>3BiT</title>
 <!--
-  Статьи папки: слева меню (надписи — шрифтом журнала 8x8), справа — выбранная
-  статья. Адрес статьи — после «#»: index.html#coding открывает coding.html.
-  Страницу пишет tools/scripts/textmaker.py из шаблона
-  tools/scripts/textmaker_index.html (для №01 — extract.py, по меню журнала).
+  Просмотрщик статей «3BiT»: слева меню папки (надписи — шрифтом журнала 8x8),
+  справа во фрейме — выбранная статья (article.html).
+
+  index.html?c=<папка>#<статья>: папка — путь от корня сайта, в ней
+  content.json со статьями, меню («menu») и файлами ресурсов; статья — ключ в
+  его «articles». Без меню открывается сразу статья. Формат — tools/FORMATS.md,
+  раздел 4.1.
 -->
 <style>
 :root { --s: 2; color-scheme: dark; }
@@ -41,20 +43,34 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
 </style>
 </head>
 <body>
-<nav id="menu" aria-label="Статьи">
-{{MENU}}
-</nav>
+<nav id="menu" aria-label="Статьи"></nav>
 <iframe id="view" title="Статья"></iframe>
-<script type="text/plain" id="font">
-{{FONT}}
-</script>
+<script src="zx.js"></script>
 <script>
-(() => {
+(async () => {
   'use strict';
-  const CHARMAP = {{CHARMAP}};
-  const CODE = new Map(Array.from(CHARMAP, (ch, i) => [ch, i]));
+  const { CODE } = ZX;
   const $ = id => document.getElementById(id);
-  const FONT = Uint8Array.from(atob($('font').textContent.replace(/\s+/g, '')), c => c.charCodeAt(0));
+  const folder = new URLSearchParams(location.search).get('c') || '';
+  const articleUrl = id => 'article.html?c=' + encodeURIComponent(folder) + '#' + encodeURIComponent(id);
+
+  let content, FONT;
+  try {
+    content = await ZX.content(folder);
+    if (!content.data.menu) {                 // одна статья, без меню
+      location.replace(articleUrl(decodeURIComponent(location.hash.slice(1))
+                                  || Object.keys(content.data.articles || {})[0] || ''));
+      return;
+    }
+    FONT = await content.bytes((content.data.resources || {}).font);
+  } catch (err) {
+    ZX.fail(err);
+    return;
+  }
+  const arts = content.data.articles || {};
+  const title = content.data.title || folder;
+  document.title = title;
+
   const PAL = [];
   for (const v of [0xD7, 0xFF])
     for (let c = 0; c < 8; c++) PAL.push([(c >> 1 & 1) * v, (c >> 2 & 1) * v, (c & 1) * v]);
@@ -84,30 +100,49 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
     ctx.putImageData(img, 0, 0);
   }
 
-  const labels = [];
-  for (const span of document.querySelectorAll('nav .zx')) {
-    const canvas = document.createElement('canvas');
+  // Меню из content.json: раздел — { title, attr, items }, статья —
+  // { article, title } (без title — заголовок статьи). Надпись раздела — в
+  // цвете его attr, верхний раздел — двойной высоты.
+  function label(text, attr, double) {
+    const canvas = document.createElement('canvas'), sr = document.createElement('span');
     canvas.className = 'zx';
     canvas.setAttribute('aria-hidden', 'true');
-    const group = span.parentElement.classList.contains('group');
-    const top = group && span.closest('ul').parentElement.tagName === 'NAV';
-    const label = { canvas, text: span.textContent, attr: group ? +span.dataset.a : 0x07, top };
-    if (group) span.parentElement.insertBefore(Object.assign(document.createElement('span'),
-                                               { className: 'label' }), span).append(canvas, span);
-    else span.before(canvas);
-    span.classList.replace('zx', 'sr');
-    draw(canvas, label.text, label.attr, top);
-    labels.push(label);
-    span.label = label;
+    sr.className = 'sr';
+    sr.textContent = text;
+    draw(canvas, text, attr, double);
+    sr.label = { canvas, text };
+    return [canvas, sr];
   }
+  const links = [];
+  function build(node, depth) {
+    const li = document.createElement('li');
+    if (node.items) {
+      li.className = 'group';
+      const span = document.createElement('span');
+      span.className = 'label';
+      span.append(...label(node.title || '', ZX.attr(node.attr ?? 0x46), depth === 0));
+      const ul = document.createElement('ul');
+      for (const child of node.items) ul.append(build(child, depth + 1));
+      li.append(span, ul);
+    } else {
+      const a = document.createElement('a'), art = arts[node.article] || {};
+      a.href = articleUrl(node.article);
+      a.dataset.id = node.article;
+      a.append(...label(node.title || art.title || node.article, 0x07, false));
+      li.append(a);
+      links.push(a);
+    }
+    return li;
+  }
+  const root = document.createElement('ul');
+  root.append(build(content.data.menu, 0));
+  $('menu').append(root);
 
-  // Статья — по адресу после «#», без «.html»; клик открывает её во фрейме.
-  const frame = $('view'), links = Array.from(document.querySelectorAll('nav a'));
-  const title = document.title;
-  const nameOf = a => a.getAttribute('href').replace(/\.html$/i, '');
+  // Статья — по адресу после «#»; клик открывает её во фрейме.
+  const frame = $('view');
   let current = null;
-  function open(name, focus) {
-    const a = links.find(l => nameOf(l) === name) || links[0];
+  function open(id, focus) {
+    const a = links.find(l => l.dataset.id === id) || links[0];
     if (!a) return;
     if (current) {
       current.classList.remove('on');
@@ -130,8 +165,8 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
     a.addEventListener('click', e => {
       if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      if (location.hash === '#' + nameOf(a)) open(nameOf(a), true);
-      else { location.hash = nameOf(a); frame.dataset.focus = '1'; }
+      if (location.hash === '#' + encodeURIComponent(a.dataset.id)) open(a.dataset.id, true);
+      else { location.hash = encodeURIComponent(a.dataset.id); frame.dataset.focus = '1'; }
     });
   addEventListener('hashchange', () => {
     open(decodeURIComponent(location.hash.slice(1)), frame.dataset.focus === '1');
@@ -144,7 +179,7 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
   addEventListener('orientationchange', refit);
 
   // Меню можно спрятать из статьи (пункт «Скрыть содержание» меню «Сервис»);
-  // при открытии оглавления оно всегда видно. Статья спрашивает состояние
+  // при открытии просмотрщика оно всегда видно. Статья спрашивает состояние
   // при загрузке.
   let shown = true;
   const tell = () => frame.contentWindow.postMessage({ type: '3bit-toc-state', shown }, '*');

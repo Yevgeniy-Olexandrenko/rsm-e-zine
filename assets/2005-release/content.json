@@ -1,0 +1,346 @@
+{
+  "title": "3BiT #01",
+  "resources": {
+    "font": "3bitdata.hrp/code/FntNabor.C",
+    "buttons": "../../sources/restored/Buttons.C",
+    "status": "../../sources/restored/4bitspr1.C",
+    "frame": "../../sources/restored/menu2.C"
+  },
+  "menu": {
+    "title": "Содержание",
+    "attr": "#46",
+    "items": [
+      {
+        "title": "От редакции",
+        "attr": "#43",
+        "items": [
+          {
+            "title": "От редакции",
+            "article": "otredakt"
+          },
+          {
+            "title": "Накануне",
+            "article": "mail"
+          },
+          {
+            "title": "Credits",
+            "article": "credits"
+          }
+        ]
+      },
+      {
+        "title": "Speccy News",
+        "article": "news"
+      },
+      {
+        "title": "Программинг",
+        "attr": "#44",
+        "items": [
+          {
+            "title": "Могучий коротышка",
+            "article": "pt_play"
+          },
+          {
+            "title": "Дизайн исходников",
+            "article": "design"
+          },
+          {
+            "title": "Печатаем символы",
+            "article": "printsym"
+          },
+          {
+            "title": "Истинный кодер",
+            "article": "icoder"
+          },
+          {
+            "title": "Сборник кодов",
+            "article": "coding"
+          },
+          {
+            "title": "Game Making",
+            "article": "gamemak1"
+          },
+          {
+            "title": "GS Coding",
+            "article": "gsprog"
+          }
+        ]
+      },
+      {
+        "title": "Hacker Zone",
+        "article": "xzone0"
+      },
+      {
+        "title": "Перспектива",
+        "article": "dune"
+      },
+      {
+        "title": "Есть мнение",
+        "article": "mnenie"
+      },
+      {
+        "title": "Work Table",
+        "attr": "#41",
+        "items": [
+          {
+            "title": "Pro Tracker 3.x Finder",
+            "article": "ptfinder"
+          },
+          {
+            "title": "General Sound AY Emul",
+            "article": "gsayemul"
+          },
+          {
+            "title": "JPEG/GIF laboratory",
+            "article": "rabstol"
+          }
+        ]
+      },
+      {
+        "title": "Игромания",
+        "attr": "#45",
+        "items": [
+          {
+            "title": "Архивариус",
+            "article": "arhivar"
+          },
+          {
+            "title": "WOLF 2004",
+            "article": "wolf"
+          }
+        ]
+      },
+      {
+        "title": "Железячки",
+        "attr": "#45",
+        "items": [
+          {
+            "title": "Заметки про часы",
+            "article": "hardware"
+          },
+          {
+            "title": "ZX-Контроллеры",
+            "article": "axor41"
+          }
+        ]
+      },
+      {
+        "title": "Веселуха",
+        "attr": "#46",
+        "items": [
+          {
+            "title": "Тридцатое июля",
+            "article": "sisadmin"
+          },
+          {
+            "title": "Анекдоты",
+            "article": "anekdot"
+          },
+          {
+            "title": "Машина",
+            "article": "car"
+          }
+        ]
+      },
+      {
+        "title": "Иной мир",
+        "article": "pcnews"
+      },
+      {
+        "title": "Разное",
+        "attr": "#43",
+        "items": [
+          {
+            "title": "Конкурс от P7S",
+            "article": "konkurs"
+          },
+          {
+            "title": "SpeXtream'04",
+            "article": "spextrem"
+          },
+          {
+            "title": "Интервью",
+            "attr": "#46",
+            "items": [
+              {
+                "title": "Random/CC'04",
+                "article": "random"
+              },
+              {
+                "title": "Viznut/CC'04",
+                "article": "viznut"
+              },
+              {
+                "title": "Gasman/CC'04",
+                "article": "gasman"
+              },
+              {
+                "title": "Desalex/XPJ",
+                "article": "intervu0"
+              },
+              {
+                "title": "Asman",
+                "article": "intervu1"
+              }
+            ]
+          },
+          {
+            "title": "Старости",
+            "article": "starosti"
+          },
+          {
+            "title": "Реклама",
+            "article": "reklama"
+          }
+        ]
+      }
+    ]
+  },
+  "articles": {
+    "intervu0": {
+      "title": "Desalex/XPJ",
+      "text": "3bitdata.hrp/text/intervu0.txt",
+      "sprites": "3bitdata.hrp/text/intervu0.spr"
+    },
+    "xzone0": {
+      "title": "Халява FOREVER!!!",
+      "text": "3bitdata.hrp/text/xzone0.txt",
+      "sprites": "3bitdata.hrp/text/xzone0.spr"
+    },
+    "sisadmin": {
+      "title": "Сисадминов день",
+      "text": "3bitdata.hrp/text/sisadmin.txt",
+      "sprites": "3bitdata.hrp/text/sisadmin.spr"
+    },
+    "design": {
+      "title": "Дизайн исходников",
+      "text": "3bitdata.hrp/text/design.txt"
+    },
+    "printsym": {
+      "title": "Print symbols...",
+      "text": "3bitdata.hrp/text/printsym.txt"
+    },
+    "anekdot": {
+      "title": "Анекдотики :)",
+      "text": "3bitdata.hrp/text/anekdot.txt"
+    },
+    "pt_play": {
+      "title": "Могучий коротышка",
+      "text": "3bitdata.hrp/text/pt_play.txt"
+    },
+    "car": {
+      "title": "Машина",
+      "text": "3bitdata.hrp/text/car.txt"
+    },
+    "konkurs": {
+      "title": "Конкурс от P7S",
+      "text": "3bitdata.hrp/text/konkurs.txt"
+    },
+    "dune": {
+      "title": "Dune на Speccy",
+      "text": "3bitdata.hrp/text/dune.txt",
+      "sprites": "3bitdata.hrp/text/dune.spr"
+    },
+    "intervu1": {
+      "title": "Asman",
+      "text": "3bitdata.hrp/text/intervu1.txt"
+    },
+    "random": {
+      "title": "Random/CC'04",
+      "text": "3bitdata.hrp/text/random.txt"
+    },
+    "arhivar": {
+      "title": "Последняя авантюра",
+      "text": "3bitdata.hrp/text/arhivar.txt"
+    },
+    "wolf": {
+      "title": "Wolfenstein 2004",
+      "text": "3bitdata.hrp/text/wolf.txt",
+      "sprites": "3bitdata.hrp/text/wolf.spr"
+    },
+    "pcnews": {
+      "title": "Новости PC мира",
+      "text": "3bitdata.hrp/text/pcnews.txt"
+    },
+    "spextrem": {
+      "title": "Украинское Party",
+      "text": "3bitdata.hrp/text/spextrem.txt"
+    },
+    "icoder": {
+      "title": "Совершенство кодинга",
+      "text": "3bitdata.hrp/text/icoder.txt"
+    },
+    "gasman": {
+      "title": "Gasman/CC'04",
+      "text": "3bitdata.hrp/text/gasman.txt"
+    },
+    "viznut": {
+      "title": "Viznut/CC'04",
+      "text": "3bitdata.hrp/text/viznut.txt"
+    },
+    "gsayemul": {
+      "title": "Новая роль GS",
+      "text": "3bitdata.hrp/text/gsayemul.txt"
+    },
+    "mnenie": {
+      "title": "Есть мнение",
+      "text": "3bitdata.hrp/text/mnenie.txt"
+    },
+    "coding": {
+      "title": "Кодинг...",
+      "text": "3bitdata.hrp/text/coding.txt",
+      "sprites": "3bitdata.hrp/text/coding.spr"
+    },
+    "rabstol": {
+      "title": "Конвертер графики",
+      "text": "3bitdata.hrp/text/rabstol.txt"
+    },
+    "hardware": {
+      "title": "Опять CMOS часы",
+      "text": "3bitdata.hrp/text/hardware.txt",
+      "sprites": "3bitdata.hrp/text/hardware.spr"
+    },
+    "otredakt": {
+      "title": "От нас, любимых",
+      "text": "3bitdata.hrp/text/otredakt.txt",
+      "sprites": "3bitdata.hrp/text/otredakt.spr"
+    },
+    "axor41": {
+      "title": "Контроллеры В.Н.И.",
+      "text": "3bitdata.hrp/text/axor41.txt"
+    },
+    "reklama": {
+      "title": "Реклама",
+      "text": "3bitdata.hrp/text/reklama.txt"
+    },
+    "credits": {
+      "title": "Авторы проэкта",
+      "text": "3bitdata.hrp/text/credits.txt",
+      "sprites": "3bitdata.hrp/text/credits.spr"
+    },
+    "gamemak1": {
+      "title": "Игроделье",
+      "text": "3bitdata.hrp/text/gamemak1.txt"
+    },
+    "starosti": {
+      "title": "Старости",
+      "text": "3bitdata.hrp/text/starosti.txt"
+    },
+    "mail": {
+      "title": "Финальная переписка",
+      "text": "3bitdata.hrp/text/mail.txt"
+    },
+    "ptfinder": {
+      "title": "PT 3.x Mod Finder",
+      "text": "3bitdata.hrp/text/ptfinder.txt"
+    },
+    "gsprog": {
+      "title": "Программирование GS",
+      "text": "3bitdata.hrp/text/gsprog.txt"
+    },
+    "news": {
+      "title": "Speccy новости",
+      "text": "3bitdata.hrp/text/news.txt"
+    }
+  }
+}

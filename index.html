@@ -7,8 +7,8 @@
 <meta name="description" content="Статьи электронного журнала «3BiT» (Real Soft Makers) для ZX Spectrum так, как их показывала оболочка журнала.">
 <!--
   Главная страница сайта на GitHub Pages: сайт строится из корня ветки main,
-  ссылки ведут на страницы статей в assets/ (их пишут tools/scripts/extract.py
-  и tools/scripts/textmaker.py). Файл .nojekyll рядом отключает обработку Jekyll.
+  ссылки ведут в просмотрщик статей tools/viewer/ (?c= — папка с content.json).
+  Файл .nojekyll рядом отключает обработку Jekyll.
 -->
 <style>
 :root { color-scheme: dark; --cyan: #00d7d7; --yellow: #ffff00; --white: #d7d7d7; }
@@ -49,16 +49,16 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 2px solid #222; font-s
 
 <h2>Читать</h2>
 <ul class="sections">
-  <li><a href="assets/2005-release/3bitdata.hrp/text/index.html">
-    <b>«3BiT» №01</b>
+  <li><a href="tools/viewer/?c=assets/2005-release">
+    <b>«3BiT» #01</b>
     <small>Январь 2005. 34 статьи, меню — как «Содержание» в журнале.</small></a></li>
-  <li><a href="assets/3bit01-unpublished/index.html">
-    <b>Не вошедшее в №01</b>
+  <li><a href="tools/viewer/?c=assets/3bit01-unpublished">
+    <b>Не вошедшее в #01</b>
     <small>Три статьи с рабочего диска разработчиков журнала.</small></a></li>
-  <li><a href="assets/3bit02-webversion/index.html">
-    <b>«3BiT» №2</b>
+  <li><a href="tools/viewer/?c=assets/3bit02-webversion">
+    <b>«3BiT» #02</b>
     <small>Статьи второго номера в формате Text Maker, как их готовили для оболочки.</small></a></li>
-  <li><a href="tools/textmaker/help.html">
+  <li><a href="tools/viewer/?c=tools/textmaker">
     <b>Text Maker 1.01</b>
     <small>Справка редактора, в котором писались статьи (Fast Group, 1999).</small></a></li>
 </ul>
@@ -74,7 +74,7 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 2px solid #222; font-s
 <h2>Проект</h2>
 <p>Репозиторий <a href="https://github.com/Yevgeniy-Olexandrenko/rsm-e-zine">rsm-e-zine</a> — восстановление журнала: извлечённые с диска материалы, уцелевшие и восстановленные исходники оболочки и инструменты, которые собирают из них образ диска. Подробности — в README репозитория.</p>
 
-<footer>Real Soft Makers (RSM). Авторы журнала и статей указаны в самом номере, в статье <a href="assets/2005-release/3bitdata.hrp/text/index.html#credits">«Credits»</a>.</footer>
+<footer>Real Soft Makers (RSM). Авторы журнала и статей указаны в самом номере, в статье <a href="tools/viewer/?c=assets/2005-release#credits">«Credits»</a>.</footer>
 </main>
 </body>
 </html>

@@ -1,0 +1,39 @@
+{
+  "title": "Не вошедшее в №01",
+  "resources": {
+    "font": "../2005-release/3bitdata.hrp/code/FntNabor.C",
+    "buttons": "../../sources/restored/Buttons.C",
+    "status": "../../sources/restored/4bitspr1.C",
+    "frame": "../../sources/restored/menu2.C"
+  },
+  "menu": {
+    "title": "Не вошедшее в #01",
+    "attr": "#46",
+    "items": [
+      {
+        "article": "512"
+      },
+      {
+        "article": "CONVERT"
+      },
+      {
+        "article": "im3"
+      }
+    ]
+  },
+  "articles": {
+    "512": {
+      "title": "512",
+      "text": "512.C"
+    },
+    "CONVERT": {
+      "title": "CONVERT",
+      "text": "CONVERT.C",
+      "sprites": "CONVERT.$"
+    },
+    "im3": {
+      "title": "im3",
+      "text": "im3.C"
+    }
+  }
+}
