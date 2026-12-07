@@ -2,9 +2,9 @@
   "title": "Не вошедшее в №01",
   "resources": {
     "font": "../2005-release/3bitdata.hrp/code/FntNabor.C",
-    "buttons": "../../sources/restored/Buttons.C",
-    "status": "../../sources/restored/4bitspr1.C",
-    "frame": "../../sources/restored/menu2.C"
+    "buttons": "../../sources/found/Buttons.C",
+    "status": "../../sources/found/Line3bit.C",
+    "frame": "../../sources/found/MenuBord.C"
   },
   "menu": {
     "title": "Не вошедшее в #01",

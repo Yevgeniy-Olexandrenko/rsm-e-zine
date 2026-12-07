@@ -1,6 +1,6 @@
 # Text Maker 1.01 — встроенная справка
 
-Справка редактора Text Maker (Eraser и Predator, Fast Group, 1999), под совместимость с которым написана листалка 3BiT (`RSMView.H`). Описание формата и отличий 3BiT — в [../FORMATS.md](../FORMATS.md), раздел 4.1.
+Справка редактора Text Maker (Eraser и Predator, Fast Group, 1999), под совместимость с которым написана листалка 3BiT (`RSMView2.H`). Описание формата и отличий 3BiT — в [../FORMATS.md](../FORMATS.md), раздел 4.1.
 
 ## Источник
 

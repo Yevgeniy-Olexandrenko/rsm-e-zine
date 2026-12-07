@@ -1,3 +1,4 @@
+;Исходник mWindows.H с диска "3BiT" #01 (sources/found/), переведён в синтаксис sjasmplus.
 ;------ Простейшая универсальная оконно-стрелочная система -----
 ;Структура описателя окна:
 ;+00,1 - координата позиции окна по оси Y
@@ -483,7 +484,7 @@ PriMn_4 PUSH HL                 ;Печать символа
 ;------ Печать цветного символа 8x8 ------
 ;IN:    A-код символа, BC-абсолютная XY позиция печати,
 ;       SymATTR-цвет печати
-PriSymb LD   H,high FONT32      ;Адрес символа в шрифте
+PriSymb LD   H,high FONT32          ;Адрес символа в шрифте
         LD   L,A
         CALL Get_SAd
         LD   A,X_Page           ;Включаем страницу со шрифтами
@@ -613,7 +614,7 @@ DGOR_LP PUSH DE
         RET 
 
 
-WindSPR INCBIN "menu2.C"
+WindSPR INCBIN "MenuBord.C"
 Win_LUP EQU  WindSPR
 Win_RUP EQU  Win_LUP+(3*3*8)
 Win_LDW EQU  Win_RUP+(3*3*8)

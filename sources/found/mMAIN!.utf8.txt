@@ -1,8 +1,8 @@
-;Редактирован: 20.08.2004
-;Восстановлен до версии с диска "3BiT" #01 (2005).
+;Редактирован: 28.12.2004
 
         ORG  #6000
 
+;------ Некоторые системные определения ------
 PageAdr EQU  #C000
 InitMod EQU  PageAdr+0
 PlayMod EQU  PageAdr+5
@@ -11,8 +11,8 @@ ModAdrP EQU  PageAdr+1
 ModNumb EQU  32
 SS_Time EQU  2*60*50
 
-
-StartEZ DI 
+;------ Процедура начального запуска журнала ------
+E_ZINE  DI 
         LD   HL,#5E00
         LD   SP,HL
         LD   BC,257
@@ -24,7 +24,6 @@ StartEZ DI
         LD   HL,IntProc
         LD   (#5F5F),A
         LD   (#5F60),HL
-;------
         LD   HL,#4000
         PUSH HL
         LD   BC,6912
@@ -34,7 +33,6 @@ StartEZ DI
         CALL FillMem
         LD   HL,HrpName
         CALL OpenHrp
-
         LD   A,M_Page
         CALL Refr_PG
         LD   HL,PT3Name
@@ -45,7 +43,7 @@ StartEZ DI
         LD   HL,FntName
         LD   DE,X_Base
         CALL HrpRead
-        CALL Intro
+        CALL M_Intro            ;;;;
         LD   A,B_Page
         CALL Open_PG
         LD   DE,#04FF
@@ -104,7 +102,7 @@ LoadMus LD   (NextMus+1),A
         ADD  HL,BC
         LD   C,32
         LDIR 
-MusPlay CALL InitMod
+PlayMus CALL InitMod
         LD   A,#05              ;Разрешение проигрывания
 ChMFlag LD   (MusFlag),A
         EI 
@@ -115,12 +113,14 @@ Hex2Sym ADD  A,"0"
         RET  C
         ADD  A,"A"-"9"-1
         RET 
-MusStop LD   A,#08              ;Запрет проигрывания
+
+;------ Процедура отключения звука ------
+MuteMus LD   A,#08
         LD   (MusFlag),A
         HALT 
         RET 
 
-
+;------ Рабочие имена файлов журнала ------
 HrpName DB   "3bitdata","hrp",0         ;имя архива данных
 PT3Name DB   "PT3Play!","C",0           ;проигрыватель
 FntName DB   "FntNabor","C",0           ;экран шрифтов
@@ -177,6 +177,7 @@ MusFlag EQU  $-2
         POP  IX
         EI 
         RET 
+
 ;------ Процедуры включения/выключения Screen Saver ------
 SS_TEST LD   BC,SS_Time         ;Проверка на авт.включение
 SS_Coun EQU  $-2
@@ -192,10 +193,12 @@ SS_NoMV LD   (SS_Coun),BC
 SS_SRUN LD   A,#C3              ;Команда JP nn
 SS_SetF LD   (SS_Flag),A
         RET 
+
 ;------ Проверка воздействия на клаву и мышь ------
 Any_Act CALL Any_Key
         OR   E
         RET 
+
 ;------ Определение удержания кнопок ------
 Any_Key LD   A,(CurKeys)
         LD   E,A
@@ -282,12 +285,12 @@ ViewOBJ DB   01,06,-2,20,02,02,%01000101,#00    ;EXIT
         DW   KeyMove                            ;03
         DW   ScrMove                            ;04
         DW   SS_Work                            ;05
-        DW   OpnSyst
-
+        DW   OpnSyst                            ;06
 OpnMenu LD   IX,MenuWIN
         JP   OpenWin
 OpnSyst LD   IX,SystWIN
         JP   OpenWin
+
 ;------ Дополнительная настройка просмотрщика ------
 ViewOPN LD   A,20
         LD   (FlashSZ+1),A
@@ -307,15 +310,13 @@ PR_AllB PUSH AF
         CALL VInstal
         LD   A,(G_V_Col)
         JP   PR_Page
+
 ;------ Атрибуты 2-х верхних строк листалки ------
 HD_ATTR DEFS 20,%01000111
-        DUP  6
-        DB   %00000101,%01000101
-        EDUP 
+        DEFS 06,%00000101,%01000101
         DEFS 20,%00000101
-        DUP  6
-        DB   %00000101,%01000101
-        EDUP 
+        DEFS 06,%00000101,%01000101
+
 ;------ Текст бегущей строчки ------
 Service DB   "Музыка:"
 SngName DS   32+1," "
@@ -503,7 +504,6 @@ FPic_LP DEC  A
         DEC  E
         JR   FPic_LP
 
-
 ;------ Загрузка файлов статьи и запуск просмотрщика ------
 ReadTXT CP   #FF
 LastTXT EQU  $-1
@@ -519,7 +519,10 @@ LastTXT EQU  $-1
         LD   DE,TxtHead
         LD   C,20
         LDIR 
-        CALL MusStop
+        ;LD  A,M_Page
+        ;CALL Open_PG
+        ;CALL MuteMod
+         CALL MuteMus
         LD   DE,TextAdr
         LD   A,T_Page
         LD   B,"t"
@@ -543,7 +546,7 @@ BlockRD CALL Open_PG
         LD   HL,TxtName
         JP   HrpRead
 
-;------
+;------ Параметры окна "Сервис" ------
 MenuWIN DB   03,07,05,23
         DB   %01000100,%01000101
         DB   #00,#00
@@ -585,7 +588,7 @@ NEXTMus LD   A,(NextMus+1)
 NextML0 LD   (NextMus+1),A
         JP   LoadMus
 
-;------
+;------ Параметры окна "Info" ------
 SystWIN DB   08,06,04,20
         DB   %00111001,%01000110
         DB   #21,#81
@@ -609,14 +612,17 @@ SystOPN LD   HL,TxtName
 SystTXT DB   "Text file:????????",LF
         DB   "Song file:????????",tend
 
-        INCLUDE "DeHripV1.H"
-        INCLUDE "mWinData.H"
-        INCLUDE "mWindows.H"
-        INCLUDE "RSMMous!.H"
-        INCLUDE "mCursors.H"
-        INCLUDE "mScrSav.H"
-        INCLUDE "RSMView.H"
-Buttons INCBIN  "Buttons.C"
-        INCLUDE "mIntro.H"
+        INCLUDE "DeHripV1"
+        INCLUDE "mWinData"
+        INCLUDE "mWindows"
+        INCLUDE "RSMMous1"
+        INCLUDE "mCursors"
+        INCLUDE "mScrSave"
+        INCLUDE "RSMView2"
+Buttons INCBIN  "Buttons"
+        INCLUDE "mIntro"
 
-        DISPLAY "E-ZINE Lenght:",$-StartEZ
+DISPLAY "Start:",E_ZINE," Lenght:",$-E_ZINE
+
+        ORG  E_ZINE
+

@@ -1,13 +1,14 @@
 # Меню оболочки «3BiT» №01: таблица статей и окна-меню.
 #
-# При сборке tools/scripts/windata.py пишет из этого файла mWinData.H
-# (его включает mMAIN!.H). Данные восстановлены по коду с диска «3BiT» №01
-# (2005); версия 2004 года — sources/found/mWinData.H.
+# При сборке tools/scripts/windata.py пишет из этого файла mWinData.asm
+# (его включает mMAIN!.asm). Данные восстановлены по коду с диска «3BiT» №01
+# (2005). Оригинал релиза — sources/found/mWinData.H (текст: mWinData.utf8.txt):
+# код совпадает, имена меток и запись чисел у генератора свои.
 # Формат окна, объекта и таблицы статей, ограничения — tools/FORMATS.md,
 # раздел 4.4. Порядок записей и окон задаёт размещение в памяти: менять его
 # можно, но тогда оболочка перестанет совпадать с оригиналом.
 
-archive = "3bitdata"      # архив данных (HrpName в mMAIN!.H): в нём должны быть тексты
+archive = "3bitdata"      # архив данных (HrpName в mMAIN!.asm): в нём должны быть тексты
 
 # Таблица TxtDATA, в порядке записей.
 # id    — байт, по которому ReadTXT ищет статью (CPIR по всей таблице): он не
@@ -70,21 +71,23 @@ open_attr = 0b11000111    # подсветка под стрелкой: пунк
 # opens     — окна, которые открываются отсюда; их порядок задаёт номера
 #             обработчиков 2, 3… (1 — всегда ReadTXT).
 # items     — пункты: read = статья (file из articles), open = окно (label).
+# opener    — необязательно: метка процедуры, открывающей окно (по умолчанию
+#             Opn<label>); у окна Cod в оригинале она называется OpnCOD.
 
 [[window]]
 label = "Main"
-x = 2                     # при старте заменяется случайным 1..16 (StartEZ)
+x = 2                     # при старте заменяется случайным 1..16 (E_ZINE)
 y = 4
 width = 14
 head_attr = 0b01000110
 body_attr = 0b01000001
 title = "Содержание"
 title_tab = 1
-opens = ["Razn", "COD", "Umor", "Game", "Stol", "Hard", "Reda"]
+opens = ["Razn", "Cod", "Umor", "Game", "Stol", "Hard", "Reda"]
 items = [
   { text = "От редакции", open = "Reda" },
   { text = "Speccy News", read = "news" },
-  { text = "Программинг", open = "COD" },
+  { text = "Программинг", open = "Cod" },
   { text = "Hacker Zone", read = "xzone0" },
   { text = "Перспектива", read = "dune" },
   { text = "Есть мнение", read = "mnenie" },
@@ -189,7 +192,8 @@ items = [
 ]
 
 [[window]]
-label = "COD"
+label = "Cod"
+opener = "OpnCOD"
 x = 3
 y = 6
 width = 20

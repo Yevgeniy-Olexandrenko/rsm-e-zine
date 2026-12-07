@@ -1,10 +1,12 @@
+;Исходник mCursors.H с диска "3BiT" #01 (sources/found/), переведён в синтаксис sjasmplus.
 ;------ Табличка видов курсора по номеру ------
-CurSTab DEFW    STNOR1,STNOR2   ;0 курсор      (in mouse mudule)
+CurSTab DEFW    STNOR1,STNOR2   ;0 курсор      (in mouse module)
         DEFW    STREL5,STREL6   ;1 page up
         DEFW    STREL7,STREL8   ;2 page down
         DEFW    STREL3,STREL4   ;3 line up
         DEFW    STREL1,STREL2   ;4 line down
 
+;------ Дополнительные начертания курсора ------
 STREL1  ;строка вверх
         DEFB #00,#00,#01,#00,#02,#80,#04,#40
         DEFB #08,#20,#10,#10,#21,#08,#46,#C4

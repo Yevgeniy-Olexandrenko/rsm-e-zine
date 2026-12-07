@@ -418,7 +418,7 @@ path = "3BIT #01/3BIT #01.B"
 
 [file.build]
 tool = "sjasmplus"
-source = "sources/restored/3BIT_01.H"
+source = "sources/restored/3BIT_01.asm"
 windata = "sources/restored/windata.toml"
 
 [[file]]
@@ -457,7 +457,7 @@ blocks = [{ flags = 0x02, unpacked = 3584, packed = 1944, crc_packed = 0x56AC, c
 
 [file.member.build]
 tool = "sjasmplus"
-source = "sources/restored/PT3x0A.H"
+source = "sources/restored/PT3x0A.asm"
 
 [[file.member]]
 index = 1

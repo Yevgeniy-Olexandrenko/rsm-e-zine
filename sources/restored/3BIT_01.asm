@@ -1,16 +1,16 @@
-;Файл "3BIT #01.B": сектор BASIC-загрузчика + оболочка (mMAIN!.H).
+;Файл "3BIT #01.B": сектор BASIC-загрузчика + оболочка (mMAIN!.asm).
 ;
 ;  1 REM <код>*************************************************
 ;  2 CLEAR VAL "24575": RANDOMIZE USR VAL "23872"
 ;
-;Код в REM читает CodeSec секторов, идущих за BASIC, в StartEZ
+;Код в REM читает CodeSec секторов, идущих за BASIC, в E_ZINE
 ;и переходит туда.
 
 TRDOS      EQU #3D13            ;вход в TR-DOS, C - номер функции
 TRDOS_Pos  EQU #5CF4            ;сектор/дорожка после последней операции
 BasicProg  EQU 23867            ;PROG при подключённом TR-DOS
 
-        ORG  StartEZ-256
+        ORG  E_ZINE-256
         DISP BasicProg
 Basic
 ;------ 1 REM
@@ -20,7 +20,7 @@ Line1   DB   #EA                ;REM
 Loader  DI
         LD   DE,(TRDOS_Pos)
         LD   BC,CodeSec*256+5   ;C=5: чтение B секторов
-        LD   HL,StartEZ
+        LD   HL,E_ZINE
         PUSH HL
         JP   TRDOS
         DS   49,"*"
@@ -35,12 +35,12 @@ Line2E
 BasicE
 ;Числа в строке 2 записаны текстом
         ASSERT Loader == 23872
-        ASSERT StartEZ-1 == 24575
+        ASSERT E_ZINE-1 == 24575
         DS   256-(BasicE-Basic),0
         ENT
 
 ;------ Оболочка
-        INCLUDE "mMAIN!.H"
+        INCLUDE "mMAIN!.asm"
 CodeE
-CodeSec EQU  (CodeE-StartEZ+255)/256
-        DS   CodeSec*256-(CodeE-StartEZ),0
+CodeSec EQU  (CodeE-E_ZINE+255)/256
+        DS   CodeSec*256-(CodeE-E_ZINE),0

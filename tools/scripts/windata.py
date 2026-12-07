@@ -1,9 +1,9 @@
-"""Menu of the shell: windata.toml -> mWinData.H (article table and menu windows).
+"""Menu of the shell: windata.toml -> mWinData.asm (article table and menu windows).
 
-    python tools/scripts/windata.py windata.toml mWinData.H [manifest.toml]
+    python tools/scripts/windata.py windata.toml mWinData.asm [manifest.toml]
 
 build.py does the same for a [file.build] rule with the key "windata": it
-writes mWinData.H into the temporary folder of the assembler. With a manifest,
+writes mWinData.asm into the temporary folder of the assembler. With a manifest,
 the texts of the articles are looked up in the archive named by "archive".
 
 The description is checked against the limits of the shell code (window
@@ -15,22 +15,23 @@ import re
 import sys
 import tomllib
 
-OUTPUT = 'mWinData.H'     # the name mMAIN!.H includes
+OUTPUT = 'mWinData.asm'     # the name mMAIN!.asm includes
 
 SCREEN_W, SCREEN_H = 32, 24
 HEAD_H = 2                # HdHeigh: header rows above the work area
 MAX_ITEMS = 22            # NewObjB DEFS 24*8: 8 bytes per object + 9 bytes of MKObjXY
 TITLE_LEN = 20            # ReadTXT copies 20 bytes of the title into TxtHead
 NAME_LEN = 8              # TR-DOS file name
-MAIN_X_MAX = 16           # StartEZ puts a random X 1..16 into MainWIN
-ROOT_LABEL = 'Main'       # mMAIN!.H opens MainWIN
-RESERVED = {'View', 'Menu', 'Syst'}   # windows defined in mMAIN!.H
+MAIN_X_MAX = 16           # E_ZINE puts a random X 1..16 into MainWIN
+ROOT_LABEL = 'Main'       # mMAIN!.asm opens MainWIN
+RESERVED = {'View', 'Menu', 'Syst', 'X'}   # windows defined in mMAIN!.asm; 'X' would give OpnX
+RESERVED_OPENERS = {'OpnView', 'OpnMenu', 'OpnSyst', 'OpnX'}
 
 TOP_KEYS = {'archive': str, 'articles': list, 'style': dict, 'window': list}
 STYLE_KEYS = ('text_attr', 'read_attr', 'open_attr')
 ARTICLE_KEYS = ('id', 'file', 'title')
 WINDOW_KEYS = ('label', 'x', 'y', 'width', 'head_attr', 'body_attr', 'title', 'items')
-WINDOW_OPTIONAL = ('title_tab', 'opens')
+WINDOW_OPTIONAL = ('title_tab', 'opens', 'opener')
 LABEL_RE = re.compile(r'[A-Za-z][A-Za-z0-9_]*$')
 
 
@@ -129,14 +130,20 @@ def check(cfg, manifest=None):
     wins = cfg['window']
     if not wins or wins[0]['label'] != ROOT_LABEL:
         raise ConfigError('the first (root) window must have label %r' % ROOT_LABEL)
-    by_label = {}
+    by_label, openers = {}, {}
     for w in wins:
         lab = w['label']
         if not isinstance(lab, str) or not LABEL_RE.match(lab):
             raise ConfigError('window label %r is not an assembler label' % lab)
         if lab in by_label or lab in RESERVED:
-            raise ConfigError('window label %r is used twice or taken by mMAIN!.H' % lab)
+            raise ConfigError('window label %r is used twice or taken by mMAIN!.asm' % lab)
         by_label[lab] = w
+        op = opener(w)
+        if not isinstance(op, str) or not LABEL_RE.match(op):
+            raise ConfigError('window %s: opener %r is not an assembler label' % (lab, op))
+        if op in openers or op in RESERVED_OPENERS:
+            raise ConfigError('window %s: opener %r is used twice or reserved' % (lab, op))
+        openers[op] = lab
 
     used, opened = set(), {}
     for n, w in enumerate(wins):
@@ -196,7 +203,12 @@ def check(cfg, manifest=None):
     return warn
 
 
-# ------ mWinData.H ------
+def opener(win):
+    """Label of the procedure that opens the window: Opn<label> or the key opener."""
+    return win.get('opener', 'Opn' + win['label'])
+
+
+# ------ mWinData.asm ------
 
 def _str(text):
     """DB operand: the string in quotes; " and \\ (escapes in sjasmplus) as numbers."""
@@ -227,21 +239,28 @@ def _label(name=''):
 
 
 def generate(cfg):
-    """Text of mWinData.H (CRLF). The description must have passed check()."""
+    """Text of mWinData.asm (CRLF). The description must have passed check()."""
     st = cfg['style']
     ids = {a['file']: a['id'] for a in cfg['articles']}
+    by_label = {w['label']: w for w in cfg['window']}
     out = []
     w = out.append
     w(';Сгенерирован tools/scripts/windata.py из windata.toml: не редактировать,')
     w(';правки вносятся в windata.toml.')
     w('')
+    # names of the original mWinData.H: RD - handler 1 (ReadTXT), Mn - handler
+    # n + 2 (opens the n-th subwindow); M0..M7 always, more if a window needs them
+    n_open = max([len(win.get('opens', [])) for win in cfg['window']] + [8])
     w(';------ Рабочие определения кодов и адресов ------')
-    w('LF      EQU  #0D')
     w('attr    EQU  #10')
     w('tend    EQU  #00')
+    w('LF      EQU  #0D')
+    w('RD      EQU  #01')
+    for n in range(n_open):
+        w('%sEQU  #%02X' % (_label('M%d' % n), n + 2))
+    w('NotUsed EQU  #0000')
     w('EmpObjT DB   tend')
     w('        DW   NotUsed')
-    w('NotUsed EQU  #0000')
     w('')
     w(';------ Таблица описателей названий и файлов статей ------')
     for n, a in enumerate(cfg['articles']):
@@ -274,24 +293,26 @@ def generate(cfg):
         w('        DB   tend')
         for row, it in enumerate(items):
             if 'read' in it:
-                kind, param, light = 1, ids[it['read']], st['read_attr']
+                kind, param, light = 'RD', ids[it['read']], st['read_attr']
             else:
-                kind, param, light = 2 + opens.index(it['open']), 0, st['open_attr']
-            w('%sDB   %02d,%s,%02d,00,01,%02d,%s,0' % (_label(lab + 'OBJ' if row == 0 else ''),
+                kind, param, light = 'M%d' % opens.index(it['open']), 0, st['open_attr']
+            w('%sDB   %s,%s,%02d,00,01,%02d,%s,0' % (_label(lab + 'OBJ' if row == 0 else ''),
                                                     kind, _num(param), row, width - 2,
                                                     _bin(light)))
         w('        DB   tend')
         w('        DW   NotUsed')
         w('        DW   ReadTXT')
         for o in opens:
-            w('        DW   Opn%s' % o)
+            w('        DW   %s' % opener(by_label[o]))
         # openers: all but the last jump to one shared JP OpenWin
+        # (OpnX in the root window, as in the original)
+        jmp = 'OpnX' if lab == ROOT_LABEL else lab + 'WJmp'
         for i, o in enumerate(opens):
-            w('%sLD   IX,%sWIN' % (_label('Opn' + o), o))
+            w('%sLD   IX,%sWIN' % (_label(opener(by_label[o])), o))
             if i < len(opens) - 1:
-                w('        JR   %sWJmp' % lab)
+                w('        JR   %s' % jmp)
         if opens:
-            w('%sJP   OpenWin' % _label(lab + 'WJmp' if len(opens) > 1 else ''))
+            w('%sJP   OpenWin' % _label(jmp if len(opens) > 1 else ''))
     return '\r\n'.join(out) + '\r\n'
 
 

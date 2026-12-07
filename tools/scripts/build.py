@@ -5,7 +5,7 @@ sources/restored/, checks md5 of every file.
 
 1. A file with a [file.build] / [file.member.build] rule is built into
    build/2005-release/<path>, the others are taken from assets/2005-release/.
-   A rule with the key "windata" first generates mWinData.H from that
+   A rule with the key "windata" first generates mWinData.asm from that
    description (tools/scripts/windata.py); a copy is kept in
    build/2005-release/generated/.
 2. HRIP archives are built from their files (tools/scripts/hrip.py,
@@ -43,7 +43,7 @@ IMAGE = os.path.join(ROOT, 'release', '2026-rebuild', '3BIT_01.TRD')
 ORIGINAL = os.path.join(ROOT, 'release', '2005-release', '3BIT_01.TRD')
 
 # Text sources are UTF-8 in the repository, the assembler needs CP866.
-TEXT_EXT = {'.h'}
+TEXT_EXT = {'.asm'}
 
 
 class BuildError(Exception):
@@ -51,7 +51,7 @@ class BuildError(Exception):
 
 
 def generate_windata(rule, tmp, manifest):
-    """Writes mWinData.H generated from rule['windata'] into tmp (CP866)
+    """Writes mWinData.asm generated from rule['windata'] into tmp (CP866)
     and a readable copy (UTF-8) into build/2005-release/generated/."""
     if os.path.exists(os.path.join(tmp, windata.OUTPUT)):
         raise BuildError('%s is generated from %s: it must not be in the sources folder'
