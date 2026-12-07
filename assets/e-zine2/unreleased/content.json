@@ -1,5 +1,5 @@
 {
-  "title": "3BiT №02 (неизданный)",
+  "title": "3BiT №02",
   "resources": {
     "font": "code/FntNabor.C",
     "buttons": "../../../sources/e-zine2/found/Buttons.C",
@@ -14,16 +14,70 @@
         "article": "ubufrle"
       },
       {
+        "article": "recenzia"
+      },
+      {
+        "article": "forever"
+      },
+      {
+        "article": "Scorp"
+      },
+      {
+        "article": "Titus"
+      },
+      {
+        "article": "blast"
+      },
+      {
+        "article": "Spextr05"
+      },
+      {
+        "article": "dihalt06"
+      },
+      {
+        "article": "kazah"
+      },
+      {
         "article": "zahvat0"
       },
       {
-        "article": "recenzia"
+        "article": "rsm"
+      },
+      {
+        "article": "gshmem"
       },
       {
         "article": "scene0"
       },
       {
         "article": "gs_progr"
+      },
+      {
+        "article": "ayscen"
+      },
+      {
+        "article": "real_unr"
+      },
+      {
+        "article": "atoy06f"
+      },
+      {
+        "article": "fuckscen"
+      },
+      {
+        "article": "jpegeng"
+      },
+      {
+        "article": "cc6_vega"
+      },
+      {
+        "article": "cc6_info"
+      },
+      {
+        "article": "sb"
+      },
+      {
+        "article": "ziutek"
       }
     ]
   },
@@ -32,14 +86,52 @@
       "title": "Unbuffered RLE",
       "text": "text/ubufrle.txt"
     },
+    "recenzia": {
+      "title": "3Bit #01 рецензия",
+      "text": "text/recenzia.txt"
+    },
+    "forever": {
+      "title": "Forever HEX",
+      "text": "text/forever.txt"
+    },
+    "Scorp": {
+      "title": "Интервью: Scorpion",
+      "text": "text/Scorp.txt"
+    },
+    "Titus": {
+      "title": "Интервью: Titus",
+      "text": "text/Titus.txt"
+    },
+    "blast": {
+      "title": "Balloon Blast",
+      "text": "text/blast.txt",
+      "sprites": "text/blast.spr"
+    },
+    "Spextr05": {
+      "title": "NedoSpeXtream'05",
+      "text": "text/Spextr05.txt"
+    },
+    "dihalt06": {
+      "title": "DiHalt'06",
+      "text": "text/dihalt06.txt"
+    },
+    "kazah": {
+      "title": "Каза][станский трип",
+      "text": "text/kazah.txt"
+    },
     "zahvat0": {
       "title": "Захват звука на ZX",
       "text": "text/zahvat0.txt",
       "extra": "text/zahvat0.add"
     },
-    "recenzia": {
-      "title": "3Bit #01 рецензия",
-      "text": "text/recenzia.txt"
+    "rsm": {
+      "title": "История группы",
+      "text": "text/rsm.txt",
+      "sprites": "text/rsm.$pr"
+    },
+    "gshmem": {
+      "title": "Драйвер памяти GS",
+      "text": "text/gshmem.txt"
     },
     "scene0": {
       "title": "Взгляд со стороны",
@@ -48,6 +140,42 @@
     "gs_progr": {
       "title": "GS Direct coding",
       "text": "text/gs_progr.txt"
+    },
+    "ayscen": {
+      "title": "Ay Scene",
+      "text": "text/ayscen.txt"
+    },
+    "real_unr": {
+      "title": "Real vs Unreal",
+      "text": "text/real_unr.txt"
+    },
+    "atoy06f": {
+      "title": "AToy 2005",
+      "text": "text/atoy06f.t"
+    },
+    "fuckscen": {
+      "title": "Fuck you, scene!",
+      "text": "text/fuckscen.txt"
+    },
+    "jpegeng": {
+      "title": "Jpeg-декодер",
+      "text": "text/jpegeng.C"
+    },
+    "cc6_vega": {
+      "title": "Интервью: Vega, Frog",
+      "text": "text/cc6_vega.C"
+    },
+    "cc6_info": {
+      "title": "CC'06: информация",
+      "text": "text/cc6_info.C"
+    },
+    "sb": {
+      "title": "Интервью: К.Каган",
+      "text": "text/sb.C0u"
+    },
+    "ziutek": {
+      "title": "Интервью: Ziutek",
+      "text": "text/ziutek~1.C0u"
     }
   }
 }
