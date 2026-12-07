@@ -161,28 +161,47 @@ main { padding-bottom: calc(8px * var(--s)); }
     return { mode, codes: out, attrs: buf.slice(), sprite };
   }
   // Исходник ассемблера (format "asm"): текст в UTF-8 переводится в коды
-  // Text Maker. Каждая строка — шрифтом 4x8 (64 колонки, как в Alasm),
-  // метка с начала строки и комментарий после ; — своим цветом.
+  // Text Maker. Каждая строка — шрифтом 4x8 (64 колонки, как в Alasm);
+  // метка с начала строки, комментарий после ; и имя файла у INCLUDE/INCBIN —
+  // своим цветом.
   function asmText(data) {
-    const LABEL = 0x46, COMMENT = 0x45, out = [];
+    const LABEL = 0x46, COMMENT = 0x45, FILE = 0x43, out = [];
+    const DIRECTIVES = /^(ORG|DISP|ENT|DISPLAY|INCLUDE|INCBIN|EQU|DB|DW|DS|DEFB|DEFW|DEFS|DEFM|IF|ELSE|ENDIF|RUN|MAIN)$/i;
     const text = new TextDecoder().decode(data).replace(/\r\n?/g, '\n').replace(/\n$/, '');
     for (const line of text.split('\n')) {
+      const chars = Array.from(line);
+      // Колонки, где кончается метка и начинается комментарий. Кавычки: "…"
+      // и символ 'x'; одиночный ' — не кавычка ('метка — старший байт, AF').
+      let labelEnd = chars.length, commentAt = chars.length;
+      for (let i = 0; i < chars.length; i++) {
+        const ch = chars[i];
+        if (ch === ' ' && labelEnd > i) labelEnd = i;
+        if (ch === ';') { commentAt = i; break; }
+        if (ch === '"') { const j = chars.indexOf('"', i + 1); if (j >= 0) i = j; }
+        else if (ch === "'" && chars[i + 2] === "'") i += 2;
+      }
+      labelEnd = Math.min(labelEnd, commentAt);
+      // Директива с первой колонки (DISPLAY) — не метка, красится как код.
+      if (DIRECTIVES.test(chars.slice(0, labelEnd).join(''))) labelEnd = 0;
+      // Имя файла: операнд INCLUDE / INCBIN до комментария.
+      let fileAt = -1, fileEnd = -1;
+      const m = /^(\S*\s+)(INCLUDE|INCBIN)(\s+)/i.exec(chars.slice(0, commentAt).join(''));
+      if (m) {
+        fileAt = Array.from(m[0]).length;
+        fileEnd = Array.from(chars.slice(0, commentAt).join('').replace(/\s+$/, '')).length;
+      }
       out.push(FONT64);
-      let colour = GLOBAL, quote = null, label = true, comment = false, prev = '';
-      for (const ch of line) {
-        if (quote) { if (ch === quote) quote = null; }
-        else if (!comment && ch === ';') comment = true;
-        else if (!comment && (ch === '"' || ch === "'" && !/[\w]/.test(prev))) quote = ch;  // AF' — не кавычка
-        if (ch === ' ') label = false;
+      let colour = GLOBAL;
+      chars.forEach((ch, i) => {
         // Пробел оставляет прежний цвет: знакоместо — две колонки, и цвет ему
         // даёт последний символ, иначе последняя буква метки (колонка 6) не
         // получила бы её цвета из-за пробела в колонке 7.
-        const want = comment ? COMMENT : ch === ' ' ? colour : label && ch !== ';' ? LABEL : GLOBAL;
+        const want = i >= commentAt ? COMMENT : ch === ' ' ? colour
+          : i < labelEnd ? LABEL : i >= fileAt && i < fileEnd ? FILE : GLOBAL;
         if (want !== colour) out.push(ATTR, colour = want);
         const c = CODE.get(ch);
         out.push(c === undefined || c < 0x20 ? 0x3F : c);
-        prev = ch;
-      }
+      });
       out.push(CR, LF);
     }
     out.push(END);
