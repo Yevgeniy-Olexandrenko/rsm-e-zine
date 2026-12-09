@@ -1,0 +1,40 @@
+{
+  "title": "Газета FANTOM",
+  "resources": {
+    "font": "../e-zine1/released/3bitdata.hrp/code/FntNabor.C",
+    "buttons": "../../sources/e-zine1/found/Buttons.C",
+    "status": "../../sources/e-zine1/found/Line3bit.C",
+    "frame": "../../sources/e-zine1/found/MenuBord.C"
+  },
+  "menu": {
+    "title": "FANTOM",
+    "attr": "#46",
+    "items": [
+      {
+        "article": "fantom1"
+      },
+      {
+        "article": "fantom2"
+      },
+      {
+        "article": "fantom3"
+      }
+    ]
+  },
+  "articles": {
+    "fantom1": {
+      "title": "FANTOM #1, 10.1999",
+      "text": "text/fantom1.txt"
+    },
+    "fantom2": {
+      "title": "FANTOM #2, 12.1999",
+      "text": "text/fantom2.txt",
+      "sprites": "text/fantom2.spr"
+    },
+    "fantom3": {
+      "title": "FANTOM #3, 01.2000",
+      "text": "text/fantom3.txt",
+      "sprites": "text/fantom3.spr"
+    }
+  }
+}

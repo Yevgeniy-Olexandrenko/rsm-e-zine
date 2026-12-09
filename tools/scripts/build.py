@@ -1,13 +1,15 @@
 """Builds the disk images of the issues and checks every file.
 
-    python tools/scripts/build.py [e-zine1] [e-zine2]
+    python tools/scripts/build.py [e-zine1] [e-zine2] [fantom]
 
-Without arguments both issues are built:
+Without arguments all images are built:
 
   e-zine1  release/e-zine1/2026-rebuild/3BIT_01.TRD from assets/e-zine1/released/
            and sources/e-zine1/restored/;
   e-zine2  release/e-zine2/2026-rebuild/3BIT_02.TRD from assets/e-zine2/unreleased/
-           and sources/e-zine2/restored/.
+           and sources/e-zine2/restored/;
+  fantom   release/fantom/2026-rebuild/FANTOM.TRD (bonus: the FANTOM
+           newspaper) from assets/fantom/.
 
 1. A file with a [file.build] / [file.member.build] rule is built into
    build/<issue>/<path>, the others are taken from the assets folder.
@@ -67,6 +69,8 @@ ISSUES = {
                      'release/e-zine1/2005-release/3BIT_01.TRD'),
     'e-zine2': Issue('e-zine2', 'assets/e-zine2/unreleased',
                      'release/e-zine2/2026-rebuild/3BIT_02.TRD'),
+    'fantom': Issue('fantom', 'assets/fantom',
+                    'release/fantom/2026-rebuild/FANTOM.TRD'),
 }
 
 

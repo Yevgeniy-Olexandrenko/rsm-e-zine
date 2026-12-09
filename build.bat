@@ -1,6 +1,7 @@
 @echo off
 rem Builds release\e-zine1\2026-rebuild\3BIT_01.TRD (from assets\e-zine1\released\ and sources\e-zine1\restored\)
-rem and release\e-zine2\2026-rebuild\3BIT_02.TRD (from assets\e-zine2\unreleased\ and sources\e-zine2\restored\).
+rem and release\e-zine2\2026-rebuild\3BIT_02.TRD (from assets\e-zine2\unreleased\ and sources\e-zine2\restored\),
+rem plus the bonus release\fantom\2026-rebuild\FANTOM.TRD (from assets\fantom\).
 rem Requires Python 3.11+.
 setlocal
 cd /d "%~dp0"

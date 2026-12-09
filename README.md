@@ -34,7 +34,9 @@ build.bat
 
 №2 — `release/e-zine2/2026-rebuild/3BIT_02.TRD`, так же, из `sources/e-zine2/restored/` и `assets/e-zine2/unreleased/`: на диске BASIC-загрузчик с оболочкой (`3BIT #02.B`) и архив данных `3bitdata.hrp`. Образа №2 не было, поэтому по md5 проверяются только файлы из ассетов, а md5 собранных файлов скрипт печатает. Запуск — `RUN "3BIT #02"`.
 
-При любом расхождении скрипт сообщает `FAIL`, не перезаписывает образ и завершается с кодом 1. То же без `build.bat`: `python tools/scripts/build.py`; один номер — `python tools/scripts/build.py e-zine1` или `e-zine2`.
+Бонус — `release/fantom/2026-rebuild/FANTOM.TRD` из `assets/fantom/`: электронная газета «FANTOM» (Technotron / RSM, 1999–2000), три номера, и бут Dr.Lion; файлы как на найденном диске. Запуск — `RUN`.
+
+При любом расхождении скрипт сообщает `FAIL`, не перезаписывает образ и завершается с кодом 1. То же без `build.bat`: `python tools/scripts/build.py`; один образ — `python tools/scripts/build.py e-zine1`, `e-zine2` или `fantom`.
 
 ## Разборка оригинального образа
 
@@ -69,6 +71,8 @@ release/
     2004-demo/         демо-версия журнала 3BIT_DEMO.TRD (2004), готовый образ
   e-zine2/             №2
     2026-rebuild/      образ №2 3BIT_02.TRD, собранный build.bat
+  fantom/              бонус: газета «FANTOM»
+    2026-rebuild/      образ FANTOM.TRD, собранный build.bat
 assets/
   logo.png             заставка журнала для README и сайта (копия boot/!screen!.#.png)
   e-zine1/
@@ -85,6 +89,8 @@ assets/
     unreleased/        материалы №2 (на Spectrum не вышел)
       manifest.toml    состав образа №2: порядок файлов, атрибуты TR-DOS, md5 (пишется руками)
       3bitdata.hrp/    архив журнала: code/ (шрифт, плеер, интро), music/, screen/, text/
+  fantom/              газета «FANTOM» №1–3 и бут: файлы диска, manifest.toml,
+                       text/ — тексты для сайта (личные данные замазаны)
 sources/
   e-zine1/
     found/             оригинальные исходники оболочки №01 (Alasm) и их текст .utf8.txt
@@ -135,6 +141,10 @@ tools/
 ### Демо-версия
 
 `release/e-zine1/2004-demo/3BIT_DEMO.TRD` — ранняя сборка журнала (2004) из архивов авторов: оболочка «3BIT E-ZINE System 1» и архив данных, в котором ещё нет многих статей. Запуск — `RUN "3BITdemo"`.
+
+### Газета «FANTOM»
+
+`assets/fantom/` — электронная газета «FANTOM», которую делал Technotron (Real Soft Makers) в 1999–2000 годах, до «3BiT»: три номера в виде исполняемых текстов Text Maker и бут Dr.Lion, как на найденном диске. Из них собирается бонусный образ `release/fantom/2026-rebuild/FANTOM.TRD`. Тексты номеров распакованы в `assets/fantom/text/` и открываются на сайте; адреса и телефоны в них замазаны. Подробности — в README папки.
 
 ### №2
 

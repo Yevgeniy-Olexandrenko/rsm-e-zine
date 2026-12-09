@@ -11,6 +11,7 @@ assets/** -text
 release/** -text
 # Manifests: LF (issue 1 written by extract.py, issue 2 by hand).
 assets/*/*/manifest.toml text eol=lf
+assets/fantom/manifest.toml text eol=lf
 
 # Sources: Alasm texts (UTF-8, CRLF), windata.toml (CRLF), binary blocks.
 sources/** -text

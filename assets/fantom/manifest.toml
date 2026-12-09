@@ -1,0 +1,92 @@
+# Манифест бонусного образа FANTOM.TRD: электронная газета «FANTOM»
+# (Technotron / Real Soft Makers, 1999–2000), номера 1–3, и бут Dr.Lion.
+# Пишется руками. Файлы — как на найденном диске (README.md папки), в том
+# же порядке; образа-эталона нет. path — от этой папки. Число секторов
+# сборка вычисляет по size (файл с дописанными за BASIC данными) или LENGTH.
+
+[disk]
+label = "FANTOM"
+disk_type = 0x16
+
+# Бут: три файла строго подряд, каждый дочитывает следующий от текущей
+# позиции диска (#5CF4). BOOT.HLP — справка к буту (исполняемый текст).
+[[file]]
+name = "boot"
+type = "B"
+start = 0x0056
+length = 86
+md5 = "cb53acfcc87b7948db2d599e3e8e8dcb"
+path = "boot/boot.B"
+
+[[file]]
+name = "boot.cod"
+type = "C"
+start = 0x61A8
+length = 11409
+md5 = "bd9720b763dfefb9171301246d90e788"
+path = "boot/boot.cod.C"
+
+[[file]]
+name = "boot.mus"
+type = "C"
+start = 0xC000
+length = 3522
+md5 = "0530355dfb0bfaf667aedef21523dcbd"
+path = "boot/boot.mus.C"
+
+[[file]]
+name = "BOOT.HLP"
+type = "B"
+start = 0x012F
+length = 303
+size = 18176
+md5 = "e6b688a869de1612c176f54c7be2855a"
+path = "boot/BOOT.HLP.B"
+
+# №1: один файл — исполняемый текст Text Maker.
+[[file]]
+name = "FANTOM#1"
+type = "B"
+start = 0x012F
+length = 303
+size = 24320
+md5 = "bdc5be215f44c6fd5aadf60063f449b0"
+path = "fantom1/FANTOM#1.B"
+
+# №2: FANTOM#2 (заставка) запускает FANTOM2 по имени.
+[[file]]
+name = "FANTOM#2"
+type = "B"
+start = 0x00E9
+length = 233
+size = 40704
+md5 = "445138a99559c3fbb4618e06072c3f63"
+path = "fantom2/FANTOM#2.B"
+
+[[file]]
+name = "FANTOM2"
+type = "B"
+start = 0x012F
+length = 303
+size = 25856
+md5 = "3d043cb414d92499315f9c0ea03b7f0e"
+path = "fantom2/FANTOM2.B"
+
+# №3: FANTOM (заставка) запускает "  #3" по имени.
+[[file]]
+name = "FANTOM"
+type = "B"
+start = 0x0047
+length = 71
+size = 7680
+md5 = "ab2800db550a7dbe544571c0890968bc"
+path = "fantom3/FANTOM.B"
+
+[[file]]
+name = "  #3"
+type = "B"
+start = 0x012F
+length = 303
+size = 34048
+md5 = "ea06baa4becb7db6f29dece0c564dc4c"
+path = "fantom3/  #3.B"
