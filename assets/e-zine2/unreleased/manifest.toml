@@ -553,3 +553,17 @@ start = 0x7478
 length = 6596
 md5 = "024714d8750d9cb2ebdfec1d0af81de0"
 path = "3bitdata.hrp/text/kazah.txt"
+
+# Игра Balloon Blast (Splinter/3NC), к статье «Balloon Blast» (blast).
+# На найденном диске файл назывался "boot": здесь "blast", потому что
+# "boot" TR-DOS запускает по RUN без имени, а диск — журнала. BASIC-загрузчик дочитывает 62 сектора
+# от текущей позиции диска (#5CF4), имя файла ему не важно. 64 сектора,
+# последний пустой; файл — как на диске.
+[[file]]
+name = "blast"
+type = "B"
+start = 0x00E8            # BASIC: длина программы (232 байта)
+length = 232
+size = 16384
+md5 = "e13d7e9a5b4c2372b5bd70b75075616f"
+path = "blast/blast.B"
