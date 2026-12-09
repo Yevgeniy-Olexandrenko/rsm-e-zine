@@ -45,6 +45,17 @@ BEGIN   DI                      ;Установка обработчика INT
         OUT  (#FE),A
         CALL FillMem
 
+;2026 edition: страница плеера заполняется RET (#C9). Плеер
+;собран без мелодии, а до загрузки первой прерывание вызывает
+;MuteMod и AutoMus читает позицию (PosPAdr) в пустой памяти:
+;байт #FF там запустил бы загрузку мелодии из прерывания.
+        LD   A,M_Page
+        CALL Open_PG
+        LD   HL,PageAdr
+        LD   BC,#4000
+        LD   A,#C9
+        CALL FillMem
+
         LD   DE,#04FF           ;Расчет случайных величин
         CALL RNDCalc
         ADD  A,"0"

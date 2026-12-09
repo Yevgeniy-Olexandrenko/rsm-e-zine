@@ -15,7 +15,7 @@
 
 | Файл | Имя | Тип | START | LENGTH | Секторов | Что это |
 |---|---|---|---|---|---|---|
-| `3bitdata.hrp/code/PT3Play!.C` | `PT3Play!` | `C` | `#C000` | 3390 | 14 | плеер PT3, как в №01 |
+| `3bitdata.hrp/code/PT3Play!.C` | `PT3Play!` | `C` | `#C000` | 3390 | 14 | плеер PT3, как в №01 (в ассетах нет: собирается) |
 | `3bitdata.hrp/code/FntNabor.C` | `FntNabor` | `C` | `#C000` | 6144 | 24 | шрифты листалки, как в №01 |
 | `3bitdata.hrp/music/track00.m` | `track00` | `m` | `#CD86` | 1803 | 8 | ...they everywhere... totwilight — seth/ellipse.\_.\_.\_.\_.\_.\_ioizzooi |
 | `3bitdata.hrp/music/track01.m` | `track01` | `m` | `#8000` | 2344 | 10 | "das faulen".nocopy — key-jee//triebkraft//2ooi |
@@ -57,7 +57,7 @@
 - В архиве были и пять статей (`ubufrle`, `zahvat0` + `.add`, `recenzia`, `scene0`, `gs_progr`) — ранние варианты статей из `text/`: например, `recenzia` там 5622 байта, без послесловия Cooper'а. Их заменили поздние варианты; совпадал побайтно только `zahvat0.add`.
 - Мелодии называются `trackXX` (в №01 — `musicXX`), их 32, как и в №01 (`ModNumb EQU 32` в `mMAIN!.H`), все другие. Заголовки и авторы записаны в самих модулях PT3.
 - Фоновые картинки `wallpap0`–`wallpap3` — новые, с картинками №01 не совпадают.
-- `PT3Play!.C` и `FntNabor.C` побайтно совпадают с файлами №01.
+- `PT3Play!.C` и `FntNabor.C` побайтно совпадали с файлами №01. Плеер поэтому в ассетах не лежит: сборка №2 собирает его из `sources/e-zine2/restored/PT3x0A.asm`, без приклеенного модуля «DARK!» (1742 байта вместо 3390): музыка заставки в №2 не нужна.
 
 ## Статьи
 

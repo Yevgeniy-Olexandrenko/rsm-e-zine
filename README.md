@@ -88,7 +88,7 @@ assets/
   e-zine2/
     unreleased/        материалы №2 (на Spectrum не вышел)
       manifest.toml    состав образа №2: порядок файлов, атрибуты TR-DOS, md5 (пишется руками)
-      3bitdata.hrp/    архив журнала: code/ (шрифт, плеер, интро), music/, screen/, text/
+      3bitdata.hrp/    архив журнала: code/ (шрифт, интро), music/, screen/, text/
   fantom/              газета «FANTOM» №1–3 и бут: файлы диска, manifest.toml,
                        text/ — тексты для сайта (личные данные замазаны)
 sources/
