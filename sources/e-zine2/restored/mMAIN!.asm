@@ -804,9 +804,10 @@ MDNames DB   "Animated","Standart"
         INCLUDE "mCursors.asm"
         INCLUDE "mScrSave.asm"
         INCLUDE "RSMView3.asm"
-DB_FNT  INCBIN  "DoublFnt.C"
-        DISPLAY "Start:",BEGIN," Lenght:",$-BEGIN
-        ORG     DB_FNT+#B00
+DB_FNT  INCBIN  "DoublFnt.C",0,#B00
+;2026 edition: Alasm собирает в память, и бинарные блоки после
+;ORG DB_FNT+#B00 ложились поверх элементов шрифта. sjasmplus
+;пишет файл подряд, поэтому шрифт включён двумя частями.
         DISP    FONTdb+#B00
 Buttons INCBIN  "Buttons.C"
 SSprite INCBIN  "SSprite.C"
@@ -821,5 +822,8 @@ Win_SUP EQU     Win_SRG+8
 Win_SDW EQU     Win_SUP+8
         DISPLAY "ADD Data Len:",$-Buttons
         ENT 
+;2026 edition: остаток шрифта
+        INCBIN  "DoublFnt.C",$-DB_FNT
+        DISPLAY "Start:",BEGIN," Lenght:",$-BEGIN
 ;Alasm: адрес запуска (ORG BEGIN), в sjasmplus не нужен
 

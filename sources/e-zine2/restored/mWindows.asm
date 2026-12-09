@@ -59,7 +59,9 @@ WinCont LD   IX,(PresWin)       ;Обработка основного цикл�
         LD   L,(IX+10)          ;окна
         LD   H,(IX+11)
         CALL WinFunc
-        CALL AutFire
+;2026 edition: автонажатие отключено - пункт с битом 7 в номере
+;обработчика срабатывал сам, если стрелка задержалась на нём.
+;       CALL AutFire
         LD   A,(CurKeys)
         BIT  4,A
         JR   NZ,WinFire
@@ -165,23 +167,25 @@ OpenWin LD   A,(HdHeigh)
         CALL HdCentr
         POP  BC
         POP  DE
-        BIT  7,(IX+6)           ;курсор внутри окна
-        JR   Z,No_Plac
-        LD   A,B
-        RRA 
-        ADD  A,D
-        DEC  A
-        ADD  A,A
-        ADD  A,A
-        ADD  A,A
-        LD   (Curs_YX),A
-        LD   A,C
-        ADD  A,E
-        ADD  A,A
-        ADD  A,A
-        ADD  A,A
-        DEC  A
-        LD   (Curs_YP),A
+;2026 edition: перенос стрелки в окно с битом 7 в +6 отключён,
+;стрелка управления больше не перепрыгивает при открытии окна.
+;       BIT  7,(IX+6)           ;курсор внутри окна
+;       JR   Z,No_Plac
+;       LD   A,B
+;       RRA 
+;       ADD  A,D
+;       DEC  A
+;       ADD  A,A
+;       ADD  A,A
+;       ADD  A,A
+;       LD   (Curs_YX),A
+;       LD   A,C
+;       ADD  A,E
+;       ADD  A,A
+;       ADD  A,A
+;       ADD  A,A
+;       DEC  A
+;       LD   (Curs_YP),A
 No_Plac JP   PutCurs
 
 ;------ Процедура возврата на материнское окно ------

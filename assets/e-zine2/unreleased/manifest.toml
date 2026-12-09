@@ -1,0 +1,553 @@
+# Манифест образа 3BIT_02.TRD («3BiT» №2).
+# Пишется руками: образа №2 не было, сравнивать не с чем. Источник истины для
+# сборки (tools/scripts/build.py): порядок файлов, имена и атрибуты TR-DOS,
+# md5 файлов этой папки. path — от этой папки.
+# Найденные атрибуты файлов — в README.md папки. Здесь у статей тип и START
+# те, что ищет оболочка: текст — "t" (START "xt"), дополнительный текст — "a"
+# ("dd"), спрайты — "s" ("pr"); прежние указаны в комментарии.
+# Чего нет, сборка вычисляет: число секторов — по LENGTH, LENGTH собранного
+# файла — его размер. У собранных файлов (оболочка, архив) md5 нет: сборка
+# его печатает. Порядок архива: код, картинки, мелодии, статьи по меню.
+
+[disk]
+label = "3BIT #02"
+disk_type = 0x16
+
+[[file]]
+name = "3BIT #02"
+type = "B"
+start = 0x005F            # BASIC: длина программы (сектор 0, 95 байт)
+length = 95
+path = "3BIT #02.B"
+
+[file.build]
+tool = "sjasmplus"
+source = "sources/e-zine2/restored/3BIT_02.asm"
+windata = "sources/e-zine2/restored/windata.toml"
+
+[[file]]
+name = "3bitdata"
+type = "h"
+start = 0x7072            # "rp": 3bitdata.hrp
+path = "3bitdata.hrp"
+archive = "hrip"
+
+[[file.member]]
+name = "PT3Play!"
+type = "C"
+start = 0xC000
+length = 3390
+md5 = "ce163800b55f37d691264d4f384419e3"
+path = "3bitdata.hrp/code/PT3Play!.C"
+
+[[file.member]]
+name = "FntNabor"
+type = "C"
+start = 0xC000
+length = 6144
+md5 = "c320592b909a36bbda414439d29b7a1a"
+path = "3bitdata.hrp/code/FntNabor.C"
+
+[[file.member]]
+name = "wallpap0"
+type = "s"
+start = 0x7263
+length = 6912
+md5 = "5e1b557cb9aeab1dde55155829dc868a"
+path = "3bitdata.hrp/screen/wallpap0.scr"
+
+[[file.member]]
+name = "wallpap1"
+type = "s"
+start = 0x7263
+length = 6912
+md5 = "f746ec5aed234af8f0cd556a69efb4a3"
+path = "3bitdata.hrp/screen/wallpap1.scr"
+
+[[file.member]]
+name = "wallpap2"
+type = "s"
+start = 0x7263
+length = 6912
+md5 = "706900508dbe22cf26c23830c5211ad8"
+path = "3bitdata.hrp/screen/wallpap2.scr"
+
+[[file.member]]
+name = "wallpap3"
+type = "s"
+start = 0x7263
+length = 6912
+md5 = "459fba8fcb7ca37f982405adadc23e34"
+path = "3bitdata.hrp/screen/wallpap3.scr"
+
+[[file.member]]
+name = "track00"
+type = "m"
+start = 0xCD86
+length = 1803
+md5 = "0c2f50c00a9932ca9f1aef1ce01ca04a"
+path = "3bitdata.hrp/music/track00.m"
+
+[[file.member]]
+name = "track01"
+type = "m"
+start = 0x8000
+length = 2344
+md5 = "95df167311ad4a1d9df101c28fcbb208"
+path = "3bitdata.hrp/music/track01.m"
+
+[[file.member]]
+name = "track02"
+type = "m"
+start = 0x8000
+length = 5358
+md5 = "fd580ee1932ead15403e9db3d5ca3b32"
+path = "3bitdata.hrp/music/track02.m"
+
+[[file.member]]
+name = "track03"
+type = "m"
+start = 0x8000
+length = 2931
+md5 = "3b78b08fbe4addfb412be90526a771ec"
+path = "3bitdata.hrp/music/track03.m"
+
+[[file.member]]
+name = "track04"
+type = "m"
+start = 0x8000
+length = 2920
+md5 = "e73cd0d03a52296c2394c28797aa317f"
+path = "3bitdata.hrp/music/track04.m"
+
+[[file.member]]
+name = "track05"
+type = "m"
+start = 0x8000
+length = 7021
+md5 = "48c35064b126d539c1db278e1a3d0642"
+path = "3bitdata.hrp/music/track05.m"
+
+[[file.member]]
+name = "track06"
+type = "m"
+start = 0xCE21
+length = 2130
+md5 = "3c64364a1dc8f1734cd946ae15995900"
+path = "3bitdata.hrp/music/track06.m"
+
+[[file.member]]
+name = "track07"
+type = "m"
+start = 0xCE21
+length = 5163
+md5 = "2155aa47246433f13ce511883c2dc74f"
+path = "3bitdata.hrp/music/track07.m"
+
+[[file.member]]
+name = "track08"
+type = "m"
+start = 0xCE21
+length = 3269
+md5 = "cfb9b45a9a29be03c06c28f427e5fe75"
+path = "3bitdata.hrp/music/track08.m"
+
+[[file.member]]
+name = "track09"
+type = "m"
+start = 0xCE21
+length = 7325
+md5 = "ac3bf323cb1ea2ed48d2340905c746d1"
+path = "3bitdata.hrp/music/track09.m"
+
+[[file.member]]
+name = "track0A"
+type = "m"
+start = 0x8000
+length = 6653
+md5 = "a03b71a6325a622ae97cf6964f64f61d"
+path = "3bitdata.hrp/music/track0A.m"
+
+[[file.member]]
+name = "track0B"
+type = "m"
+start = 0x8000
+length = 4180
+md5 = "423dd75e50357a47d6cab9abd956bae4"
+path = "3bitdata.hrp/music/track0B.m"
+
+[[file.member]]
+name = "track0C"
+type = "m"
+start = 0x8000
+length = 3303
+md5 = "c454a760110b4528670ee0447cb96dfd"
+path = "3bitdata.hrp/music/track0C.m"
+
+[[file.member]]
+name = "track0D"
+type = "m"
+start = 0x8000
+length = 7037
+md5 = "01c68ae125d064e3a0a198aa42be1de0"
+path = "3bitdata.hrp/music/track0D.m"
+
+[[file.member]]
+name = "track0E"
+type = "m"
+start = 0x8000
+length = 2822
+md5 = "3622181022b157d1d95c9decc262363b"
+path = "3bitdata.hrp/music/track0E.m"
+
+[[file.member]]
+name = "track0F"
+type = "m"
+start = 0x8000
+length = 5049
+md5 = "eae97ef5492018f5cc745ecaab8ca517"
+path = "3bitdata.hrp/music/track0F.m"
+
+[[file.member]]
+name = "track10"
+type = "m"
+start = 0x8000
+length = 2836
+md5 = "290ebbaf9701e5833620bd8215b8b0ea"
+path = "3bitdata.hrp/music/track10.m"
+
+[[file.member]]
+name = "track11"
+type = "m"
+start = 0x8000
+length = 7420
+md5 = "55f422afba9f79c42871fa2001d24f21"
+path = "3bitdata.hrp/music/track11.m"
+
+[[file.member]]
+name = "track12"
+type = "m"
+start = 0x8000
+length = 2312
+md5 = "d2f275abe466864e0c7cee85ad2158fc"
+path = "3bitdata.hrp/music/track12.m"
+
+[[file.member]]
+name = "track13"
+type = "m"
+start = 0xC900
+length = 3443
+md5 = "eb389b8ff7bb5c9c15b00cc7ff3dfe71"
+path = "3bitdata.hrp/music/track13.m"
+
+[[file.member]]
+name = "track14"
+type = "m"
+start = 0x8000
+length = 3859
+md5 = "b9794f0ae4612022c86d06f81ec35ee8"
+path = "3bitdata.hrp/music/track14.m"
+
+[[file.member]]
+name = "track15"
+type = "m"
+start = 0x8000
+length = 2838
+md5 = "b50caf751a3649c4dad83e7903ed1810"
+path = "3bitdata.hrp/music/track15.m"
+
+[[file.member]]
+name = "track16"
+type = "m"
+start = 0x8000
+length = 7064
+md5 = "f154d1b8804c360b37430b41e54cca63"
+path = "3bitdata.hrp/music/track16.m"
+
+[[file.member]]
+name = "track17"
+type = "m"
+start = 0x8000
+length = 11397
+md5 = "24c6015dd145db92c7289fc51ffd9ee1"
+path = "3bitdata.hrp/music/track17.m"
+
+[[file.member]]
+name = "track18"
+type = "m"
+start = 0x8000
+length = 8340
+md5 = "d36ca522e5037fa8216136fca572e08b"
+path = "3bitdata.hrp/music/track18.m"
+
+[[file.member]]
+name = "track19"
+type = "m"
+start = 0x8000
+length = 3261
+md5 = "6f81a57f7c0a307ee7f65f5dfdbc70e3"
+path = "3bitdata.hrp/music/track19.m"
+
+[[file.member]]
+name = "track1A"
+type = "m"
+start = 0x8000
+length = 4248
+md5 = "d643534bce31b5ffb8b631b5fad8cdcd"
+path = "3bitdata.hrp/music/track1A.m"
+
+[[file.member]]
+name = "track1B"
+type = "m"
+start = 0x2020
+length = 5376
+md5 = "4ab99ae906e8b87213fbae9a6883b5a0"
+path = "3bitdata.hrp/music/track1B.m"
+
+[[file.member]]
+name = "track1C"
+type = "m"
+start = 0x2020
+length = 3840
+md5 = "cc618bdb81784b697f27b16d302eb940"
+path = "3bitdata.hrp/music/track1C.m"
+
+[[file.member]]
+name = "track1D"
+type = "m"
+start = 0x2020
+length = 1536
+md5 = "ca132db31fb28952a0fb713487945615"
+path = "3bitdata.hrp/music/track1D.m"
+
+[[file.member]]
+name = "track1E"
+type = "m"
+start = 0x2020
+length = 3072
+md5 = "0f1e83f8bbec325bb333fab6241aae00"
+path = "3bitdata.hrp/music/track1E.m"
+
+[[file.member]]
+name = "track1F"
+type = "m"
+start = 0x2020
+length = 3328
+md5 = "565d1e56ae5e5d642ca39651c5f4b291"
+path = "3bitdata.hrp/music/track1F.m"
+
+[[file.member]]
+name = "rsm"
+type = "t"
+start = 0x7478
+length = 10113
+md5 = "b9f4d1c61bb9a2090026886b2128533c"
+path = "3bitdata.hrp/text/rsm.txt"
+
+[[file.member]]
+name = "rsm"
+type = "s"             # на диске: тип $, START #7270
+start = 0x7270
+length = 9189
+md5 = "89a066e32cf5254829ee1ecd80fd1e11"
+path = "3bitdata.hrp/text/rsm.spr"
+
+[[file.member]]
+name = "ubufrle"
+type = "t"
+start = 0x7478
+length = 18923
+md5 = "7a7c26c11394eea46cf43b074651892e"
+path = "3bitdata.hrp/text/ubufrle.txt"
+
+[[file.member]]
+name = "zahvat0"
+type = "t"
+start = 0x7478
+length = 24195
+md5 = "fb8b91d639513f46b4ca0dad963fb2b3"
+path = "3bitdata.hrp/text/zahvat0.txt"
+
+[[file.member]]
+name = "zahvat0"
+type = "a"
+start = 0x6464
+length = 15386
+md5 = "43e43cb5c541f76a6162d11c8d330f2d"
+path = "3bitdata.hrp/text/zahvat0.add"
+
+[[file.member]]
+name = "gshmem"
+type = "t"
+start = 0x7478
+length = 9533
+md5 = "6eccb747d756e188e893a6c5513f41eb"
+path = "3bitdata.hrp/text/gshmem.txt"
+
+[[file.member]]
+name = "gs_progr"
+type = "t"
+start = 0x7478
+length = 24582
+md5 = "3034a0d5e9109b39a42091561599df68"
+path = "3bitdata.hrp/text/gs_progr.txt"
+
+[[file.member]]
+name = "jpegeng"
+type = "t"             # на диске: тип C, START #0008
+start = 0x7478
+length = 28526
+md5 = "e5e005f12a8359cbcc44992c7a4ef159"
+path = "3bitdata.hrp/text/jpegeng.txt"
+
+[[file.member]]
+name = "jpegeng"
+type = "a"
+start = 0x6464
+length = 7978
+md5 = "944ed7e651265c2a24d42b29ea6beecc"
+path = "3bitdata.hrp/text/jpegeng.add"
+
+[[file.member]]
+name = "Spextr05"
+type = "t"
+start = 0x7478
+length = 11111
+md5 = "e419df02bca225257161b2c731efa362"
+path = "3bitdata.hrp/text/Spextr05.txt"
+
+[[file.member]]
+name = "blast"
+type = "t"
+start = 0x7478
+length = 3172
+md5 = "55adda7157dd46baeb75a7d4ec88efae"
+path = "3bitdata.hrp/text/blast.txt"
+
+[[file.member]]
+name = "blast"
+type = "s"
+start = 0x7270
+length = 7033
+md5 = "b36408bee0152d414b871a0ebc451540"
+path = "3bitdata.hrp/text/blast.spr"
+
+[[file.member]]
+name = "Scorp"
+type = "t"
+start = 0x7478
+length = 14786
+md5 = "7449c40041b4aa40d46372e5d7cab476"
+path = "3bitdata.hrp/text/Scorp.txt"
+
+[[file.member]]
+name = "Titus"
+type = "t"
+start = 0x7478
+length = 7920
+md5 = "e6c209e456553ed9d47626e7bc6713ce"
+path = "3bitdata.hrp/text/Titus.txt"
+
+[[file.member]]
+name = "cc6_vega"
+type = "t"             # на диске: тип C, START #03A3
+start = 0x7478
+length = 10171
+md5 = "d3d83992ed1f078aa19e1b755e9b079c"
+path = "3bitdata.hrp/text/cc6_vega.txt"
+
+[[file.member]]
+name = "ziutek"
+type = "t"             # на диске: тип C, START #7530; имя на диске ziutek~1
+start = 0x7478
+length = 2930
+md5 = "665cb32c1c43b056d7015ab721aeffe2"
+path = "3bitdata.hrp/text/ziutek.txt"
+
+[[file.member]]
+name = "kagan"
+type = "t"             # на диске: тип C, START #7530; имя на диске sb
+start = 0x7478
+length = 7091
+md5 = "f3fa86464db7c7ef964209059a5bcd5c"
+path = "3bitdata.hrp/text/kagan.txt"
+
+[[file.member]]
+name = "forever"
+type = "t"
+start = 0x7478
+length = 4159
+md5 = "908c93072cdd93d49a932b33dda84c80"
+path = "3bitdata.hrp/text/forever.txt"
+
+[[file.member]]
+name = "dihalt06"
+type = "t"
+start = 0x7478
+length = 5013
+md5 = "c9528d2dad7596907f5ffa086ef88f34"
+path = "3bitdata.hrp/text/dihalt06.txt"
+
+[[file.member]]
+name = "atoy06f"
+type = "t"             # на диске: тип t, START #813D
+start = 0x7478
+length = 11867
+md5 = "cb468192edb8708231a2b939e4957427"
+path = "3bitdata.hrp/text/atoy06f.txt"
+
+[[file.member]]
+name = "cc6_info"
+type = "t"             # на диске: тип C, START #0F6C
+start = 0x7478
+length = 13399
+md5 = "67669d07730ae41cded08690c23ed99b"
+path = "3bitdata.hrp/text/cc6_info.txt"
+
+[[file.member]]
+name = "recenzia"
+type = "t"
+start = 0x7478
+length = 7225
+md5 = "d65157646c4e070a31bf924d6529e31e"
+path = "3bitdata.hrp/text/recenzia.txt"
+
+[[file.member]]
+name = "fuckscen"
+type = "t"
+start = 0x7478
+length = 6299
+md5 = "0cc2ceeef6e9a63835884b2d4056d9f0"
+path = "3bitdata.hrp/text/fuckscen.txt"
+
+[[file.member]]
+name = "real_unr"
+type = "t"
+start = 0x7478
+length = 6965
+md5 = "84a4ff3be5ae088fc26c3e951232de0a"
+path = "3bitdata.hrp/text/real_unr.txt"
+
+[[file.member]]
+name = "scene0"
+type = "t"
+start = 0x7478
+length = 5512
+md5 = "ebb1ff8cc8c0e979d96f9312ce51afba"
+path = "3bitdata.hrp/text/scene0.txt"
+
+[[file.member]]
+name = "ayscen"
+type = "t"
+start = 0x7478
+length = 4781
+md5 = "f2fb62f6eaba6aca10a4c2e8467b3d48"
+path = "3bitdata.hrp/text/ayscen.txt"
+
+[[file.member]]
+name = "kazah"
+type = "t"
+start = 0x7478
+length = 6596
+md5 = "024714d8750d9cb2ebdfec1d0af81de0"
+path = "3bitdata.hrp/text/kazah.txt"

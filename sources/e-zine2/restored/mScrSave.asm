@@ -101,7 +101,8 @@ l89b9   LD   L,#00
         CALL l89df
         INC  H
         LD   A,H
-        CP   SSBase+38
+;2026 edition: low - Alasm молча усекал #100 до #00
+        CP   low (SSBase+38)
         JR   NZ,l89b9
         LD   H,SSBase           ;заполнение цветовыми составляю-
         LD   A,#04              ;щими
@@ -155,7 +156,8 @@ l8a3b   EQU  $-2
         POP  HL
 l8a3f   INC  H
         LD   A,H
-        CP   SSBase+38
+;2026 edition: low - Alasm молча усекал #100 до #00
+        CP   low (SSBase+38)
         JR   NZ,l89fe
         LD   (l89fc),BC
         RET 
@@ -191,7 +193,8 @@ l8a96   LD   (BC),A
         INC  C
         INC  H
         LD   A,H
-        CP   SSBase+38 ;#C0
+;2026 edition: low - Alasm молча усекал #100 до #00
+        CP   low (SSBase+38) ;#C0
         JR   NZ,l8a8c
         LD   A,C
         OR   A
@@ -262,7 +265,8 @@ l8b0b   ADD  A,B
         LD   B,A
 l8b0d   INC  H
         LD   A,H
-        CP   SSBase+38 ;#C0
+;2026 edition: low - Alasm молча усекал #100 до #00
+        CP   low (SSBase+38) ;#C0
         JR   NZ,l8ad4
         DEC  L
         JP   P,l8ad2

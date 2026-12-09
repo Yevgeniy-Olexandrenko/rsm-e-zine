@@ -1,80 +1,90 @@
 # Меню оболочки «3BiT» №01: таблица статей и окна-меню.
 #
-# При сборке tools/scripts/windata.py пишет из этого файла mWinData.asm
-# (его включает mMAIN!.asm). Данные восстановлены по коду с диска «3BiT» №01
-# (2005). Оригинал релиза — sources/e-zine1/found/mWinData.H (текст: mWinData.utf8.txt):
+# При сборке tools/scripts/windata.py пишет из этого файла
+# mWinData.asm (его включает mMAIN!.asm). Данные восстановлены
+# по коду с диска «3BiT» №01 (2005). Оригинал релиза —
+# sources/e-zine1/found/mWinData.H (текст: mWinData.utf8.txt):
 # код совпадает, имена меток и запись чисел у генератора свои.
-# Формат окна, объекта и таблицы статей, ограничения — tools/FORMATS.md,
-# раздел 4.4. Порядок записей и окон задаёт размещение в памяти: менять его
-# можно, но тогда оболочка перестанет совпадать с оригиналом.
+# Формат окна, объекта и таблицы статей, ограничения —
+# tools/FORMATS.md, раздел 4.4. Порядок записей и окон задаёт
+# размещение в памяти: менять его можно, но тогда оболочка
+# перестанет совпадать с оригиналом.
 
-archive = "3bitdata"      # архив данных (HrpName в mMAIN!.asm): в нём должны быть тексты
+# Архив данных (HrpName в mMAIN!.asm): в нём должны быть тексты.
+archive = "3bitdata"
 
 # Таблица TxtDATA, в порядке записей.
-# id    — байт, по которому ReadTXT ищет статью (CPIR по всей таблице): он не
-#         должен встречаться в таблице раньше своей записи. Поэтому после 31
-#         идут #B0…: байты #20 и выше уже есть в именах и заголовках, а
-#         псевдографики в них нет. #00 и #FF запрещены.
-# file  — имя файлов статьи в архиве (до 8 символов): текст «t», спрайты «s».
+# id    — байт, по которому ReadTXT ищет статью (CPIR по всей
+#         таблице): он не должен встречаться в таблице раньше
+#         своей записи. Поэтому после 31 идут #B0…: байты #20 и
+#         выше уже есть в именах и заголовках, а псевдографики в
+#         них нет. #00 и #FF запрещены.
+# ключ  — имя файлов статьи в архиве (до 8 символов): текст «t»,
+#         спрайты «s».
 # title — заголовок листалки, до 20 символов.
-articles = [
-  { id = 1,    file = "intervu0", title = "Desalex/XPJ" },
-  { id = 2,    file = "xzone0",   title = "Халява FOREVER!!!" },
-  { id = 3,    file = "sisadmin", title = "Сисадминов день" },
-  { id = 4,    file = "design",   title = "Дизайн исходников" },
-  { id = 5,    file = "printsym", title = "Print symbols..." },
-  { id = 6,    file = "anekdot",  title = "Анекдотики :)" },
-  { id = 7,    file = "pt_play",  title = "Могучий коротышка" },
-  { id = 8,    file = "car",      title = "Машина" },
-  { id = 9,    file = "konkurs",  title = "Конкурс от P7S" },
-  { id = 10,   file = "dune",     title = "Dune на Speccy" },
-  { id = 11,   file = "intervu1", title = "Asman" },
-  { id = 12,   file = "random",   title = "Random/CC'04" },
-  { id = 13,   file = "arhivar",  title = "Последняя авантюра" },
-  { id = 14,   file = "wolf",     title = "Wolfenstein 2004" },
-  { id = 15,   file = "pcnews",   title = "Новости PC мира" },
-  { id = 16,   file = "spextrem", title = "Украинское Party" },
-  { id = 17,   file = "icoder",   title = "Совершенство кодинга" },
-  { id = 18,   file = "gasman",   title = "Gasman/CC'04" },
-  { id = 19,   file = "viznut",   title = "Viznut/CC'04" },
-  { id = 20,   file = "gsayemul", title = "Новая роль GS" },
-  { id = 21,   file = "mnenie",   title = "Есть мнение" },
-  { id = 22,   file = "coding",   title = "Кодинг..." },
-  { id = 23,   file = "rabstol",  title = "Конвертер графики" },
-  { id = 24,   file = "hardware", title = "Опять CMOS часы" },
-  { id = 25,   file = "otredakt", title = "От нас, любимых" },
-  { id = 26,   file = "axor41",   title = "Контроллеры В.Н.И." },
-  { id = 27,   file = "reklama",  title = "Реклама" },
-  { id = 28,   file = "credits",  title = "Авторы проэкта" },
-  { id = 29,   file = "gamemak1", title = "Игроделье" },
-  { id = 30,   file = "starosti", title = "Старости" },
-  { id = 31,   file = "mail",     title = "Финальная переписка" },
-  { id = 0xB0, file = "ptfinder", title = "PT 3.x Mod Finder" },
-  { id = 0xB1, file = "gsprog",   title = "Программирование GS" },
-  { id = 0xB2, file = "news",     title = "Speccy новости" },
-]
+[articles]
+intervu0 = { id = 1,    title = "Desalex/XPJ" }
+xzone0   = { id = 2,    title = "Халява FOREVER!!!" }
+sisadmin = { id = 3,    title = "Сисадминов день" }
+design   = { id = 4,    title = "Дизайн исходников" }
+printsym = { id = 5,    title = "Print symbols..." }
+anekdot  = { id = 6,    title = "Анекдотики :)" }
+pt_play  = { id = 7,    title = "Могучий коротышка" }
+car      = { id = 8,    title = "Машина" }
+konkurs  = { id = 9,    title = "Конкурс от P7S" }
+dune     = { id = 10,   title = "Dune на Speccy" }
+intervu1 = { id = 11,   title = "Asman" }
+random   = { id = 12,   title = "Random/CC'04" }
+arhivar  = { id = 13,   title = "Последняя авантюра" }
+wolf     = { id = 14,   title = "Wolfenstein 2004" }
+pcnews   = { id = 15,   title = "Новости PC мира" }
+spextrem = { id = 16,   title = "Украинское Party" }
+icoder   = { id = 17,   title = "Совершенство кодинга" }
+gasman   = { id = 18,   title = "Gasman/CC'04" }
+viznut   = { id = 19,   title = "Viznut/CC'04" }
+gsayemul = { id = 20,   title = "Новая роль GS" }
+mnenie   = { id = 21,   title = "Есть мнение" }
+coding   = { id = 22,   title = "Кодинг..." }
+rabstol  = { id = 23,   title = "Конвертер графики" }
+hardware = { id = 24,   title = "Опять CMOS часы" }
+otredakt = { id = 25,   title = "От нас, любимых" }
+axor41   = { id = 26,   title = "Контроллеры В.Н.И." }
+reklama  = { id = 27,   title = "Реклама" }
+credits  = { id = 28,   title = "Авторы проэкта" }
+gamemak1 = { id = 29,   title = "Игроделье" }
+starosti = { id = 30,   title = "Старости" }
+mail     = { id = 31,   title = "Финальная переписка" }
+ptfinder = { id = 0xB0, title = "PT 3.x Mod Finder" }
+gsprog   = { id = 0xB1, title = "Программирование GS" }
+news     = { id = 0xB2, title = "Speccy новости" }
 
 # Цвета пунктов меню, общие для всех окон.
 [style]
 text_attr = 0b00000111    # цвет текста пунктов
-read_attr = 0b01000111    # подсветка под стрелкой: пункт со статьёй
-open_attr = 0b11000111    # подсветка под стрелкой: пункт, открывающий окно (мигает)
+read_attr = 0b01000111    # подсветка: пункт со статьёй
+open_attr = 0b11000111    # подсветка: пункт с окном (мигает)
 
-# Окна в порядке размещения в памяти; первое — корневое «Содержание» (MainWIN).
-# label     — префикс меток (MainWIN, MainOBJ…), у корневого окна — Main.
-# x, y      — левый верхний угол в знакоместах. Высота окна = число пунктов + 2
-#             (рамка), над ним заголовок высотой 2 строки. Пункт — одна строка
-#             шириной width - 2.
+# Окна в порядке размещения в памяти; первое — корневое
+# «Содержание» (MainWIN).
+# label     — префикс меток (MainWIN, MainOBJ…), у корневого
+#             окна — Main.
+# x, y      — левый верхний угол в знакоместах. Высота окна =
+#             число пунктов + 2 (рамка), над ним заголовок
+#             высотой 2 строки. Пункт — одна строка шириной
+#             width - 2.
 # head_attr, body_attr — цвет заголовка и рабочей области.
-# title     — заголовок окна; title_tab — отступ заголовка в знакоместах
-#             (без него заголовок печатается с левого края).
-# opens     — окна, которые открываются отсюда; их порядок задаёт номера
-#             обработчиков 2, 3… (1 — всегда ReadTXT).
-# items     — пункты: read = статья (file из articles), open = окно (label).
+# title     — заголовок окна; title_tab — отступ заголовка в
+#             знакоместах (без него заголовок печатается с
+#             левого края).
+# opens     — окна, которые открываются отсюда; их порядок
+#             задаёт номера обработчиков 2, 3… (1 — всегда
+#             ReadTXT).
+# items     — пункты: read = статья (ключ из [articles]), open
+#             = окно (label).
 
 [[window]]
 label = "Main"
-x = 2                     # при старте заменяется случайным 1..16 (E_ZINE)
+x = 2                     # случайный 1..16 при старте (E_ZINE)
 y = 4
 width = 14
 head_attr = 0b01000110

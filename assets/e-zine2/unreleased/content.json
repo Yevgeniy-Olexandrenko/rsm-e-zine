@@ -206,7 +206,8 @@
     },
     "jpegeng": {
       "title": "Jpeg-декодер",
-      "text": "3bitdata.hrp/text/jpegeng.txt"
+      "text": "3bitdata.hrp/text/jpegeng.txt",
+      "extra": "3bitdata.hrp/text/jpegeng.add"
     },
     "cc6_vega": {
       "title": "Интервью: Vega, Frog",

@@ -1,0 +1,209 @@
+# Меню оболочки «3BiT» №2: таблица статей и окна-меню.
+#
+# При сборке tools/scripts/windata.py пишет из этого файла
+# mWinData.asm (его включает mMAIN!.asm). Разделы и статьи — по
+# предварительной структуре номера
+# (assets/e-zine2/unreleased/README.md, раздел «Структура
+# номера»); окон под неё в найденной оболочке нет: в её
+# mWinData.H (sources/e-zine2/found/, текст: mWinData.utf8.txt)
+# меню ещё от №01, а в TxtDATA — пять статей №2. Их заголовки
+# сохранены. Положение и цвета окон разделов, которые были в
+# №01, — как там, остальное подобрано. Формат окна, объекта и
+# таблицы статей, ограничения — tools/FORMATS.md, раздел 4.4.
+
+# Архив данных (HrpName в mMAIN!.asm): в нём должны быть тексты.
+archive = "3bitdata"
+
+# Таблица TxtDATA, в порядке записей (порядок статей в меню).
+# id    — байт, по которому ReadTXT ищет статью (CPIR по всей
+#         таблице): он не должен встречаться в таблице раньше
+#         своей записи. До 31 включительно это так: байты имён и
+#         заголовков — от #20. #00 и #FF запрещены.
+# ключ  — имя файлов статьи в архиве (до 8 символов): текст «t»,
+#         дополнительный текст «a», спрайты «s».
+# title — заголовок листалки, до 20 символов.
+[articles]
+rsm      = { id = 1,  title = "История группы" }
+ubufrle  = { id = 2,  title = "Unbuffered RLE" }
+zahvat0  = { id = 3,  title = "Захват звука на ZX" }
+gshmem   = { id = 4,  title = "Драйвер памяти GS" }
+gs_progr = { id = 5,  title = "GS Direct coding" }
+jpegeng  = { id = 6,  title = "Jpeg-декодер" }
+Spextr05 = { id = 7,  title = "NedoSpeXtream'05" }
+blast    = { id = 8,  title = "Balloon Blast" }
+Scorp    = { id = 9,  title = "Интервью: Scorpion" }
+Titus    = { id = 10, title = "Интервью: Titus" }
+cc6_vega = { id = 11, title = "Интервью: Vega, Frog" }
+ziutek   = { id = 12, title = "Интервью: Ziutek" }
+kagan    = { id = 13, title = "Интервью: К.Каган" }
+forever  = { id = 14, title = "Forever HEX" }
+dihalt06 = { id = 15, title = "DiHalt'06" }
+atoy06f  = { id = 16, title = "AToy 2005" }
+cc6_info = { id = 17, title = "CC'06: информация" }
+recenzia = { id = 18, title = "3Bit #01 рецензия" }
+fuckscen = { id = 19, title = "Fuck you, scene!" }
+real_unr = { id = 20, title = "Real vs Unreal" }
+scene0   = { id = 21, title = "Взгляд со стороны" }
+ayscen   = { id = 22, title = "Ay Scene" }
+kazah    = { id = 23, title = "Каза][станский трип" }
+
+# Цвета пунктов меню, общие для всех окон (как в №01).
+# auto_open — пункт, открывающий окно, срабатывает сам, если
+#             стрелка задержалась на нём (бит 7 номера
+#             обработчика, AutFire в mWindows.asm: режим
+#             листалки Animated, 30 кадров). Так в найденном
+#             меню №2: M0…M7 = #82…#89. В 2026 edition вызов
+#             AutFire закомментирован, и бит ни на что не
+#             влияет.
+[style]
+text_attr = 0b00000111    # цвет текста пунктов
+read_attr = 0b01000111    # подсветка: пункт со статьёй
+open_attr = 0b11000111    # подсветка: пункт с окном (мигает)
+auto_open = true
+
+# Окна в порядке размещения в памяти; первое — корневое
+# «Содержание» (MainWIN).
+# label     — префикс меток (MainWIN, MainOBJ…), у корневого
+#             окна — Main.
+# x, y      — левый верхний угол в знакоместах. Высота окна =
+#             число пунктов + 2 (рамка), над ним заголовок
+#             высотой 2 строки. Пункт — одна строка шириной
+#             width - 2.
+# head_attr, body_attr — цвет заголовка и рабочей области.
+# title     — заголовок окна. Оболочка №2 сама сдвигает его к
+#             середине (HdCentr), поэтому отступов (title_tab)
+#             нет, как в найденном меню.
+# cursor_inside — при открытии окна стрелка ставится в него (бит
+#                 7 байта +6), иначе окно закрылось бы само:
+#                 «Содержание» открывается поверх окна с фоновой
+#                 картинкой. Так в найденном меню №2. В 2026
+#                 edition перенос стрелки в mWindows.asm
+#                 закомментирован, и бит ни на что не влияет.
+# opens     — окна, которые открываются отсюда; их порядок
+#             задаёт номера обработчиков 2, 3… (1 — всегда
+#             ReadTXT).
+# items     — пункты: read = статья (ключ из [articles]), open
+#             = окно (label).
+
+# Пункт главного меню — до 12 символов, поэтому «Программинг»,
+# как в №01, и «SpeXtream'05» вместо «NedoSpeXtream'05»
+# (заголовок статьи — полный).
+[[window]]
+label = "Main"
+x = 2                     # случайный 1..16 при старте (GetMain)
+y = 4
+width = 14
+head_attr = 0b01000110
+body_attr = 0b01000001
+title = "Содержание"
+cursor_inside = true
+opens = ["Auth", "Cod", "Game", "Inte", "Party", "Opin", "Razn"]
+items = [
+  { text = "От авторов",   open = "Auth" },
+  { text = "Программинг",  open = "Cod" },
+  { text = "SpeXtream'05", read = "Spextr05" },
+  { text = "Игромания",    open = "Game" },
+  { text = "Интервью",     open = "Inte" },
+  { text = "PartyZone",    open = "Party" },
+  { text = "Есть мнение",  open = "Opin" },
+  { text = "Разное",       open = "Razn" },
+]
+
+[[window]]
+label = "Auth"            # цвета — как у «От редакции» №01
+x = 11
+y = 4
+width = 16
+head_attr = 0b01000011
+body_attr = 0b00000100
+title = "От авторов"
+items = [
+  { text = "История группы", read = "rsm" },
+]
+
+[[window]]
+label = "Cod"
+x = 3
+y = 6
+width = 20
+head_attr = 0b01000100
+body_attr = 0b01000110
+title = "Программирование"
+items = [
+  { text = "Unbuffered RLE",     read = "ubufrle" },
+  { text = "Захват звука на ZX", read = "zahvat0" },
+  { text = "Драйвер памяти GS",  read = "gshmem" },
+  { text = "GS Direct coding",   read = "gs_progr" },
+  { text = "Jpeg-декодер",       read = "jpegeng" },
+]
+
+[[window]]
+label = "Game"
+x = 8
+y = 11
+width = 15
+head_attr = 0b01000101
+body_attr = 0b01000100
+title = "Игромания"
+items = [
+  { text = "Balloon Blast", read = "blast" },
+]
+
+[[window]]
+label = "Inte"
+x = 7
+y = 13
+width = 15
+head_attr = 0b01000110
+body_attr = 0b01000101
+title = "Интервью"
+items = [
+  { text = "Scorpion",      read = "Scorp" },
+  { text = "Titus",         read = "Titus" },
+  { text = "Vega and Frog", read = "cc6_vega" },
+  { text = "Ziutek",        read = "ziutek" },
+  { text = "К.Каган",       read = "kagan" },
+]
+
+[[window]]
+label = "Party"
+x = 6
+y = 10
+width = 19
+head_attr = 0b01000010
+body_attr = 0b00000110
+title = "PartyZone"
+items = [
+  { text = "Forever HEX",       read = "forever" },
+  { text = "DiHalt'06",         read = "dihalt06" },
+  { text = "AToy 2005",         read = "atoy06f" },
+  { text = "CC'06: информация", read = "cc6_info" },
+]
+
+[[window]]
+label = "Opin"            # цвета — как у «Рабочего стола» №01
+x = 4
+y = 12
+width = 19
+head_attr = 0b01000001
+body_attr = 0b00000010
+title = "Есть мнение"
+items = [
+  { text = "3Bit #01 рецензия", read = "recenzia" },
+  { text = "Fuck you, scene!",  read = "fuckscen" },
+  { text = "Real vs Unreal",    read = "real_unr" },
+  { text = "Взгляд со стороны", read = "scene0" },
+  { text = "Ay Scene",          read = "ayscen" },
+]
+
+[[window]]
+label = "Razn"
+x = 3
+y = 15
+width = 21
+head_attr = 0b01000011
+body_attr = 0b00000110
+title = "Разное"
+items = [
+  { text = "Каза][станский трип", read = "kazah" },
+]

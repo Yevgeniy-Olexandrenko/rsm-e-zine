@@ -28,11 +28,16 @@ class ConfigError(Exception):
 
 
 def load(path):
+    """Reads windata.toml. [articles] is a table keyed by the file name
+    (in TxtDATA order); it is turned into a list of {id, file, title}."""
     with open(path, 'rb') as f:
         try:
-            return tomllib.load(f)
+            cfg = tomllib.load(f)
         except tomllib.TOMLDecodeError as err:
             raise ConfigError('TOML: %s' % err)
+    if isinstance(cfg.get('articles'), dict):
+        cfg['articles'] = [dict(v, file=k) for k, v in cfg['articles'].items()]
+    return cfg
 
 
 def check(cfg, manifest=None):
@@ -133,7 +138,9 @@ def generate(cfg):
         w(';------ Окно "%s" ------' % win['title'])
         # descriptor: Y, X, height, width, colours, tabs, objects, procedures, title
         w('%sWIN DB   %d,%d,%d,%d' % (lab, win['y'], win['x'], len(items) + 2, win['width']))
-        w('        DB   %s,%s,0,0' % (_bin(win['head_attr']), _bin(win['body_attr'])))
+        # +6 bit 7 (shell of issue 2): the arrow is put into the window when it opens
+        w('        DB   %s,%s,%s,0' % (_bin(win['head_attr']), _bin(win['body_attr']),
+                                       '#80' if win.get('cursor_inside') else '0'))
         w('        DW   %sOBJ,NotUsed,%sOPN,NotUsed' % (lab, lab))
         w('        DB   %s,tend' % title)
         w('%sOPN LD   HL,%sMNU' % (lab, lab))
@@ -142,15 +149,18 @@ def generate(cfg):
         for it in items:
             w('        DB   %s,LF' % _str(it['text']))
         w('        DB   tend')
-        # objects: handler (1 - ReadTXT, 2.. - open a subwindow), parameter,
+        # objects: handler (1 - ReadTXT, 2.. - open a subwindow; bit 7 in the
+        # shell of issue 2 - fires by itself under the arrow), parameter,
         # Y, X, height, width, highlight colour, cursor
         w('%sOBJ' % lab)
         for row, it in enumerate(items):
             if 'read' in it:
-                handler, param, light = 1, ids[it['read']], st['read_attr']
+                handler, param, light = '1', ids[it['read']], st['read_attr']
             else:
-                handler, param, light = 2 + opens.index(it['open']), 0, st['open_attr']
-            w('        DB   %d,%d,%d,0,1,%d,%s,0' % (handler, param, row, win['width'] - 2,
+                n = 2 + opens.index(it['open'])
+                handler = '#%02X' % (n | 0x80) if st.get('auto_open') else str(n)
+                param, light = 0, st['open_attr']
+            w('        DB   %s,%d,%d,0,1,%d,%s,0' % (handler, param, row, win['width'] - 2,
                                                    _bin(light)))
         w('        DB   tend')
         w('        DW   NotUsed,ReadTXT%s' % ''.join(',Opn' + o for o in opens))

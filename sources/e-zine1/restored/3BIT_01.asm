@@ -1,4 +1,5 @@
-;Файл "3BIT #01.B": сектор BASIC-загрузчика + оболочка (mMAIN!.asm).
+;Файл "3BIT #01.B": сектор BASIC-загрузчика + оболочка
+;(mMAIN!.asm).
 ;
 ;  1 REM <код>*************************************************
 ;  2 CLEAR VAL "24575": RANDOMIZE USR VAL "23872"
@@ -6,9 +7,9 @@
 ;Код в REM читает CodeSec секторов, идущих за BASIC, в E_ZINE
 ;и переходит туда.
 
-TRDOS      EQU #3D13            ;вход в TR-DOS, C - номер функции
-TRDOS_Pos  EQU #5CF4            ;сектор/дорожка после последней операции
-BasicProg  EQU 23867            ;PROG при подключённом TR-DOS
+TRDOS      EQU #3D13       ;вход в TR-DOS, C - номер функции
+TRDOS_Pos  EQU #5CF4       ;сектор/дорожка после операции
+BasicProg  EQU 23867       ;PROG при подключённом TR-DOS
 
         ORG  E_ZINE-256
         DISP BasicProg

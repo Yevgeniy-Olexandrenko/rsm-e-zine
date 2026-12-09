@@ -9,7 +9,7 @@
 # article pages, readable copies and pictures written next to them.
 assets/** -text
 release/** -text
-# Manifests: written by extract.py with LF.
+# Manifests: LF (issue 1 written by extract.py, issue 2 by hand).
 assets/*/*/manifest.toml text eol=lf
 
 # Sources: Alasm texts (UTF-8, CRLF), windata.toml (CRLF), binary blocks.
