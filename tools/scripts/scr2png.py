@@ -22,7 +22,7 @@ SCALE = 3
 
 # Index = colour + 8 * bright; colour bits: 0 blue, 1 red, 2 green.
 PALETTE = [((c >> 1 & 1) * v, (c >> 2 & 1) * v, (c & 1) * v)
-           for v in (0xD7, 0xFF) for c in range(8)]
+           for v in (0xBB, 0xFF) for c in range(8)]
 WHITE_ON_BLACK = [(0, 0, 0), (0xFF, 0xFF, 0xFF)]   # paper, ink
 
 

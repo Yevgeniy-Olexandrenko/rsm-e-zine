@@ -23,7 +23,7 @@ Colours are quantized per channel, so a picture may drift a little from
 the exact values:
 
     #00-#2F  0           #60-#9F  attribute frame
-    #30-#5F  separator   #A0-#EA  1, normal (#D7)   #EB-#FF  1, bright
+    #30-#5F  separator   #A0-#EA  1, normal (#BB)   #EB-#FF  1, bright
 
 Any point that does not fit the layout is an error with its coordinates.
 FLASH is not expressed; with INK and PAPER both black BRIGHT is 0.

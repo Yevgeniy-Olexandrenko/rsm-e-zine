@@ -44,7 +44,7 @@ main { padding-bottom: calc(8px * var(--s)); }
 </style>
 <noscript><style>
   canvas { display: none; }
-  .layer { position: static; color: #d7d7d7; }
+  .layer { position: static; color: #bbbbbb; }
   .layer > div { transform: none; }
 </style></noscript>
 </head>
@@ -230,9 +230,9 @@ main { padding-bottom: calc(8px * var(--s)); }
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Палитра ZX: обычные цвета — #D7, BRIGHT — #FF (как в scr2png.py).
+  // Палитра ZX: обычные цвета — #BB, BRIGHT — #FF (как в scr2png.py).
   const PAL = [];
-  for (const v of [0xD7, 0xFF])
+  for (const v of [0xBB, 0xFF])
     for (let c = 0; c < 8; c++) PAL.push([(c >> 1 & 1) * v, (c >> 2 & 1) * v, (c & 1) * v]);
 
   function codes(text, n) {
