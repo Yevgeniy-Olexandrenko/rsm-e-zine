@@ -32,7 +32,7 @@ build.bat
 3. записывает образ TR-DOS в порядке и с атрибутами из `assets/e-zine1/released/manifest.toml`;
 4. проверяет md5 каждого файла, архива и файла в готовом образе, а также каталог и системный сектор.
 
-№2 — `release/e-zine2/2026-rebuild/3BIT_02.TRD`, так же, из `sources/e-zine2/restored/` и `assets/e-zine2/unreleased/`: на диске бут Dr.Lion (`boot`, запуск — `RUN`), BASIC-загрузчик с интро и оболочкой (`3BIT #02.B`), архив данных `3bitdata.hrp` и игра Balloon Blast к одной из статей (`blast`, запуск — `RUN "blast"`). Образа №2 не было, поэтому по md5 проверяются только файлы из ассетов, а md5 собранных файлов скрипт печатает. Запуск — `RUN "3BIT #02"`.
+№2 — `release/e-zine2/2026-rebuild/3BIT_02.TRD`, так же, из `sources/e-zine2/restored/` и `assets/e-zine2/unreleased/`: на диске бут Dr.Lion (`boot`, запуск — `RUN`), BASIC-загрузчик с интро и оболочкой (`3BIT #02.B`) и архив данных `3bitdata.hrp`. Образа №2 не было, поэтому по md5 проверяются только файлы из ассетов, а md5 собранных файлов скрипт печатает. Запуск — `RUN "3BIT #02"`.
 
 Бонус — `release/fantom/2026-rebuild/FANTOM.TRD` из `assets/fantom/`: электронная газета «FANTOM» (Technotron / RSM, 1999–2000), три номера, и бут Dr.Lion; файлы как на найденном диске. Запуск — `RUN`.
 
@@ -90,7 +90,6 @@ assets/
       manifest.toml    состав образа №2: порядок файлов, атрибуты TR-DOS, md5 (пишется руками)
       3bitdata.hrp/    архив журнала: code/ (шрифт, интро), music/, screen/, text/
       boot/            бут диска (Dr.Lion, 1999)
-      blast/           игра Balloon Blast к статье №2
   fantom/              газета «FANTOM» №1–3 и бут: файлы диска, manifest.toml,
                        text/ — тексты для сайта (личные данные замазаны)
 sources/
