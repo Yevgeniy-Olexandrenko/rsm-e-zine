@@ -13,6 +13,19 @@
 label = "3BIT #02"
 disk_type = 0x16
 
+# Бут Dr.Lion (BOOT v1.01, 1999) одним файлом: сектор BASIC, код
+# бута, мелодия. BASIC дочитывает 41 сектор
+# кода от текущей позиции диска (#5CF4) на #C000, код дочитывает так же
+# 40 секторов мелодии (до 10240 байт) на #C000. README папки.
+[[file]]
+name = "boot"
+type = "B"
+start = 0x0056            # BASIC: длина программы (86 байт)
+length = 86
+size = 14336
+md5 = "8fb8c0c5ffddf9d388a8505b0135b848"
+path = "boot/boot.B"
+
 [[file]]
 name = "3BIT #02"
 type = "B"
