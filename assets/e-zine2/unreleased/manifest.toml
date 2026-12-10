@@ -417,16 +417,16 @@ path = "3bitdata.hrp/text/gs_progr.txt"
 name = "jpegeng"
 type = "t"             # на диске: тип C, START #0008
 start = 0x7478
-length = 28526
-md5 = "e5e005f12a8359cbcc44992c7a4ef159"
+length = 27955
+md5 = "cdb6215f3155763d02d40db8bf2fc9bb"
 path = "3bitdata.hrp/text/jpegeng.txt"
 
 [[file.member]]
 name = "jpegeng"
 type = "a"
 start = 0x6464
-length = 7978
-md5 = "944ed7e651265c2a24d42b29ea6beecc"
+length = 10305
+md5 = "4002f328605f6979879683f42ab8298e"
 path = "3bitdata.hrp/text/jpegeng.add"
 
 [[file.member]]
