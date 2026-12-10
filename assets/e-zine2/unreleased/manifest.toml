@@ -481,8 +481,8 @@ path = "3bitdata.hrp/text/cc6_vega.txt"
 name = "ziutek"
 type = "t"             # на диске: тип C, START #7530; имя на диске ziutek~1
 start = 0x7478
-length = 2930
-md5 = "665cb32c1c43b056d7015ab721aeffe2"
+length = 3228
+md5 = "06ce39e898f38fc886c920c1050942a5"
 path = "3bitdata.hrp/text/ziutek.txt"
 
 [[file.member]]
