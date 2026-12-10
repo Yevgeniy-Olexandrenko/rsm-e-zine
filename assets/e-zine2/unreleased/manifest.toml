@@ -473,8 +473,8 @@ path = "3bitdata.hrp/text/Titus.txt"
 name = "cc6_vega"
 type = "t"             # на диске: тип C, START #03A3
 start = 0x7478
-length = 10171
-md5 = "d3d83992ed1f078aa19e1b755e9b079c"
+length = 10498
+md5 = "4ac61e5ad2440b2154b0e5f11dee0775"
 path = "3bitdata.hrp/text/cc6_vega.txt"
 
 [[file.member]]
@@ -489,8 +489,8 @@ path = "3bitdata.hrp/text/ziutek.txt"
 name = "kagan"
 type = "t"             # на диске: тип C, START #7530; имя на диске sb
 start = 0x7478
-length = 7091
-md5 = "f3fa86464db7c7ef964209059a5bcd5c"
+length = 7335
+md5 = "9377612a2485e8aa5d7b9142cfecbd8a"
 path = "3bitdata.hrp/text/kagan.txt"
 
 [[file.member]]
