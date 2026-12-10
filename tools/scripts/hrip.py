@@ -160,6 +160,26 @@ class SourceFile:
         return head, head + bytes([self.length & 0xFF, self.length >> 8, self.sectors])
 
 
+def block(chunk, pack, flags=0, head14=bytes(14)):
+    """One Hrst2 block as HRiP stores it: 29-byte header and the packed
+    (or stored) data. pack(data) -> (stream, stored); FLAG_STORED is set
+    here. Returns the block and its parameters (as in the manifest)."""
+    stream, stored = pack(chunk)
+    if stored:
+        flags |= FLAG_STORED
+    crc_unpacked = crc16(chunk)
+    crc_packed = crc_unpacked if stored else crc16(stream)
+    data = b'Hrst2' + bytes([
+        flags,
+        len(chunk) & 0xFF, len(chunk) >> 8,
+        len(stream) & 0xFF, len(stream) >> 8,
+        EXTRA_INFO,
+        crc_packed & 0xFF, crc_packed >> 8,
+        crc_unpacked & 0xFF, crc_unpacked >> 8]) + head14 + stream
+    return data, {'flags': flags, 'unpacked': len(chunk), 'packed': len(stream),
+                  'crc_packed': crc_packed, 'crc_unpacked': crc_unpacked}
+
+
 def build(files, pack, gap=None):
     """Builds an HRIP archive with a catalog, as HRiP 1.05 does.
 
@@ -177,23 +197,14 @@ def build(files, pack, gap=None):
         info = []
         for pos in range(0, len(f.data), BLOCK_SIZE):
             chunk = f.data[pos:pos + BLOCK_SIZE]
-            stream, stored = pack(chunk)
-            flags = FLAG_STORED if stored else 0
+            flags = 0
             if pos + BLOCK_SIZE >= len(f.data):
                 flags |= FLAG_LAST
             if i == len(files) - 1:
                 flags |= FLAG_END
-            crc_unpacked = crc16(chunk)
-            crc_packed = crc_unpacked if stored else crc16(stream)
-            out += b'Hrst2' + bytes([
-                flags,
-                len(chunk) & 0xFF, len(chunk) >> 8,
-                len(stream) & 0xFF, len(stream) >> 8,
-                EXTRA_INFO,
-                crc_packed & 0xFF, crc_packed >> 8,
-                crc_unpacked & 0xFF, crc_unpacked >> 8]) + head14 + stream
-            info.append({'flags': flags, 'unpacked': len(chunk), 'packed': len(stream),
-                         'crc_packed': crc_packed, 'crc_unpacked': crc_unpacked})
+            data, binfo = block(chunk, pack, flags, head14)
+            out += data
+            info.append(binfo)
         blocks_info.append(info)
         # each block with its header is rounded up to sectors separately
         read = sum((BLOCK_HEADER + b['packed'] + SECTOR - 1) // SECTOR for b in info)

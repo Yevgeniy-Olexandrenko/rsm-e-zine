@@ -15,6 +15,9 @@ Without arguments all images are built:
    build/<issue>/<path>, the others are taken from the assets folder.
    A picture *.png in the folder of the source becomes the binary block
    it describes (tools/scripts/gfx.py, Buttons.C.png -> Buttons.C).
+   A rule with the key "pack" (a list of file names in that folder,
+   after the pictures are converted) packs each of them into a Hrst2
+   block, as HRiP stores it, for INCBIN: title.C -> title.C.hr2.
    A rule with the key "windata" first generates mWinData.asm from that
    description (tools/scripts/windata.py); a copy is kept in
    build/<issue>/generated/.
@@ -118,6 +121,8 @@ def build_sjasmplus(rule, manifest, issue):
         for f in sorted(glob.glob(os.path.join(os.path.dirname(src), '*'))):
             if os.path.isfile(f):
                 copy_source(f, tmp, picture=True)
+        for name in rule.get('pack', []):
+            pack_source(name, tmp, rule)
         if 'windata' in rule:
             generate_windata(rule, tmp, manifest, issue)
         out = os.path.join(tmp, 'out.bin')
@@ -129,6 +134,24 @@ def build_sjasmplus(rule, manifest, issue):
             raise BuildError('sjasmplus %s:\n%s' % (rule['source'], log))
         with open(out, 'rb') as f:
             return f.read()
+
+
+def pack_source(name, tmp, rule):
+    """Packs tmp/name into a Hrst2 block tmp/name.hr2 (HRiP format, one
+    block of at most 16 KB; tools/hrust/hrust.exe)."""
+    src = os.path.join(tmp, name)
+    if not os.path.isfile(src):
+        raise BuildError('%s: "%s" to pack is not in the sources' % (rule['source'], name))
+    with open(src, 'rb') as f:
+        data = f.read()
+    if not 0 < len(data) <= hrip.BLOCK_SIZE:
+        raise BuildError('%s: %d bytes, a block holds 1..%d' % (name, len(data), hrip.BLOCK_SIZE))
+    try:
+        block, _ = hrip.block(data, hrip.pack, hrip.FLAG_LAST)
+    except hrip.HripError as err:
+        raise BuildError('%s: %s' % (name, err))
+    with open(src + '.hr2', 'wb') as f:
+        f.write(block)
 
 
 def copy_source(f, tmp, picture):

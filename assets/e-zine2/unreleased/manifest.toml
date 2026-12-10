@@ -16,13 +16,19 @@ disk_type = 0x16
 [[file]]
 name = "3BIT #02"
 type = "B"
-start = 0x005F            # BASIC: длина программы (сектор 0, 95 байт)
-length = 95
+start = 0x006E            # BASIC: длина программы (сектор 0, 110 байт)
+length = 110
 path = "3BIT #02.B"
 
+# За сектором BASIC — интро (intro.asm: код и упакованные блоки) и
+# оболочка. pack — файлы интро, которые сборка пакует Hrust 2 в блоки
+# <имя>.hr2 для INCBIN (картинки — после перевода из PNG).
 [file.build]
 tool = "sjasmplus"
 source = "sources/e-zine2/restored/3BIT_02.asm"
+pack = ["title.C", "logo.C", "photo0.C", "photo1.C", "photo2.C",
+        "photo3.C", "photo4.C", "name0.C", "name1.C", "name2.C",
+        "name3.C", "name4.C", "intro.m"]
 windata = "sources/e-zine2/restored/windata.toml"
 
 [[file]]
