@@ -13,6 +13,8 @@ Without arguments all images are built:
 
 1. A file with a [file.build] / [file.member.build] rule is built into
    build/<issue>/<path>, the others are taken from the assets folder.
+   A picture *.png in the folder of the source becomes the binary block
+   it describes (tools/scripts/gfx.py, Buttons.C.png -> Buttons.C).
    A rule with the key "windata" first generates mWinData.asm from that
    description (tools/scripts/windata.py); a copy is kept in
    build/<issue>/generated/.
@@ -40,6 +42,7 @@ import sys
 import tempfile
 import tomllib
 
+import gfx
 import hrip
 import trdos
 import windata
@@ -112,17 +115,9 @@ def build_sjasmplus(rule, manifest, issue):
     if not os.path.isfile(src):
         raise BuildError('source %s not found' % rule['source'])
     with tempfile.TemporaryDirectory(prefix='rsm-build-') as tmp:
-        for f in glob.glob(os.path.join(os.path.dirname(src), '*')):
-            if not os.path.isfile(f):
-                continue
-            dst = os.path.join(tmp, os.path.basename(f))
-            if os.path.splitext(f)[1].lower() in TEXT_EXT:
-                with open(f, 'rb') as fi:
-                    text = fi.read().decode('utf-8')
-                with open(dst, 'wb') as fo:
-                    fo.write(text.encode('cp866'))
-            else:
-                shutil.copyfile(f, dst)
+        for f in sorted(glob.glob(os.path.join(os.path.dirname(src), '*'))):
+            if os.path.isfile(f):
+                copy_source(f, tmp, picture=True)
         if 'windata' in rule:
             generate_windata(rule, tmp, manifest, issue)
         out = os.path.join(tmp, 'out.bin')
@@ -134,6 +129,33 @@ def build_sjasmplus(rule, manifest, issue):
             raise BuildError('sjasmplus %s:\n%s' % (rule['source'], log))
         with open(out, 'rb') as f:
             return f.read()
+
+
+def copy_source(f, tmp, picture):
+    """Copies a source file into tmp: .asm in CP866; with picture, a .png
+    becomes the binary block it describes (tools/scripts/gfx.py,
+    Buttons.C.png -> Buttons.C)."""
+    name = os.path.basename(f)
+    convert = picture and name.lower().endswith('.png')
+    dst = os.path.join(tmp, name[:-4] if convert else name)
+    if os.path.exists(dst):
+        raise BuildError('%s: a file with this name is already in the sources' % rel(f))
+    if convert:
+        try:
+            with open(f, 'rb') as fi:
+                data = gfx.to_bin(fi.read())
+        except gfx.GfxError as err:
+            raise BuildError('%s: %s' % (rel(f), err))
+        with open(dst, 'wb') as fo:
+            fo.write(data)
+        return
+    if os.path.splitext(f)[1].lower() in TEXT_EXT:
+        with open(f, 'rb') as fi:
+            text = fi.read().decode('utf-8')
+        with open(dst, 'wb') as fo:
+            fo.write(text.encode('cp866'))
+    else:
+        shutil.copyfile(f, dst)
 
 
 BUILDERS = {
