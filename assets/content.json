@@ -1,0 +1,40 @@
+{
+  "title": "3BiT: дополнительные материалы",
+  "resources": {
+    "font": "e-zine1/released/3bitdata.hrp/code/FntNabor.C",
+    "buttons": "../sources/e-zine1/found/Buttons.C",
+    "status": "../sources/e-zine1/found/Line3bit.C",
+    "frame": "../sources/e-zine1/found/MenuBord.C"
+  },
+  "menu": {
+    "title": "Дополнительно",
+    "attr": "#46",
+    "items": [
+      {
+        "title": "Не вошедшее в #01",
+        "attr": "#43",
+        "content": "e-zine1/unpublished"
+      },
+      {
+        "title": "Газета FANTOM",
+        "attr": "#45",
+        "content": "fantom"
+      },
+      {
+        "title": "Исходники оболочки #01",
+        "attr": "#44",
+        "content": "../sources/e-zine1/found"
+      },
+      {
+        "title": "Исходники оболочки #02",
+        "attr": "#44",
+        "content": "../sources/e-zine2/found"
+      },
+      {
+        "title": "Справка Text Maker",
+        "attr": "#41",
+        "content": "../tools/textmaker"
+      }
+    ]
+  }
+}

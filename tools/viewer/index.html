@@ -52,22 +52,42 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
   const { CODE } = ZX;
   const $ = id => document.getElementById(id);
   const folder = new URLSearchParams(location.search).get('c') || '';
-  const articleUrl = id => 'article.html?c=' + encodeURIComponent(folder) + '#' + encodeURIComponent(id);
+  const articleUrl = (dir, id) => 'article.html?c=' + encodeURIComponent(dir) + '#' + encodeURIComponent(id);
 
-  let content, FONT;
+  // Раздел меню может ссылаться на content.json другой папки: { "content":
+  // путь от этой папки, "title", "attr" }. Вместо него встаёт меню той папки
+  // (без меню — её статьи), статьи открываются с её ресурсами. Каждый пункт
+  // запоминает папку (dir, путь от корня сайта) и статьи (arts) своей папки.
+  async function expand(node, ctx) {
+    if (node.content) {
+      const dir = new URL(node.content.replace(/\/*$/, '/'), ctx.folder).href
+        .slice(ZX.ROOT.href.length).replace(/\/$/, '');
+      const sub = await ZX.content(dir), d = sub.data;
+      const sctx = { dir, folder: sub.folder, arts: d.articles || {} };
+      const items = d.menu ? d.menu.items : Object.keys(sctx.arts).map(article => ({ article }));
+      if (!d.menu && items.length === 1 && !node.title) return expand(items[0], sctx);
+      return expand({ title: node.title ?? (d.menu ? d.menu.title : d.title),
+                      attr: node.attr ?? (d.menu ? d.menu.attr : undefined), items }, sctx);
+    }
+    if (node.items) return { ...node, items: await Promise.all(node.items.map(n => expand(n, ctx))) };
+    return { ...node, dir: ctx.dir, arts: ctx.arts };
+  }
+
+  let content, FONT, menu;
   try {
     content = await ZX.content(folder);
     if (!content.data.menu) {                 // одна статья, без меню
-      location.replace(articleUrl(decodeURIComponent(location.hash.slice(1))
+      location.replace(articleUrl(folder, decodeURIComponent(location.hash.slice(1))
                                   || Object.keys(content.data.articles || {})[0] || ''));
       return;
     }
     FONT = await content.bytes((content.data.resources || {}).font);
+    menu = await expand(content.data.menu,
+                        { dir: folder, folder: content.folder, arts: content.data.articles || {} });
   } catch (err) {
     ZX.fail(err);
     return;
   }
-  const arts = content.data.articles || {};
   const title = content.data.title || folder;
   document.title = title;
 
@@ -102,7 +122,8 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
 
   // Меню из content.json: раздел — { title, attr, items }, статья —
   // { article, title } (без title — заголовок статьи). Надпись раздела — в
-  // цвете его attr, верхний раздел — двойной высоты.
+  // цвете его attr, верхний раздел — двойной высоты. Ключ пункта (адрес после
+  // «#») — имя статьи, у статей из другой папки — «папка/статья».
   function label(text, attr, double) {
     const canvas = document.createElement('canvas'), sr = document.createElement('span');
     canvas.className = 'zx';
@@ -125,9 +146,9 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
       for (const child of node.items) ul.append(build(child, depth + 1));
       li.append(span, ul);
     } else {
-      const a = document.createElement('a'), art = arts[node.article] || {};
-      a.href = articleUrl(node.article);
-      a.dataset.id = node.article;
+      const a = document.createElement('a'), art = node.arts[node.article] || {};
+      a.href = articleUrl(node.dir, node.article);
+      a.dataset.id = node.dir === folder ? node.article : node.dir + '/' + node.article;
       a.append(...label(node.title || art.title || node.article, 0x07, false));
       li.append(a);
       links.push(a);
@@ -135,7 +156,7 @@ iframe { flex: 1; min-width: 0; height: 100%; border: 0; display: block; backgro
     return li;
   }
   const root = document.createElement('ul');
-  root.append(build(content.data.menu, 0));
+  root.append(build(menu, 0));
   $('menu').append(root);
 
   // Статья — по адресу после «#»; клик открывает её во фрейме.
