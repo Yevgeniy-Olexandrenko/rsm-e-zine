@@ -373,6 +373,16 @@ length = 9189
 md5 = "89a066e32cf5254829ee1ecd80fd1e11"
 path = "3bitdata.hrp/text/rsm.spr"
 
+# Статья 2026 года (Claude), в архивах авторов её не было:
+# README папки, раздел «Статьи».
+[[file.member]]
+name = "kakbylo"
+type = "t"
+start = 0x7478
+length = 15779
+md5 = "ef6c89f245648194dd5515a92d6715ed"
+path = "3bitdata.hrp/text/kakbylo.txt"
+
 [[file.member]]
 name = "ubufrle"
 type = "t"
@@ -573,3 +583,37 @@ length = 6596
 md5 = "024714d8750d9cb2ebdfec1d0af81de0"
 path = "3bitdata.hrp/text/kazah.txt"
 
+
+# Демо III-BIT (Entire Group, Киев), найдено вместе с материалами журнала.
+# Два файла строго подряд: загрузчик в BASIC дочитывает сектора от текущей
+# позиции диска (#5CF4), за BASIC — продолжение демо в файле "III-BIT" C.
+# Оба файла — как на найденном диске (README папки).
+[[file]]
+name = "III-BIT"
+type = "B"
+start = 0x0538            # BASIC: длина программы (1336 байт)
+length = 1336
+size = 65280
+md5 = "eedd9d378c7d100f192ed0a491b45248"
+path = "III-BIT/III-BIT.B"
+
+[[file]]
+name = "III-BIT"
+type = "C"
+start = 0x0D33            # 3379, как LENGTH; блок читается по позиции
+length = 3379
+size = 33536
+md5 = "db0d7b1033a5fd3f633675baac02c1de"
+path = "III-BIT/III-BIT.C"
+
+# Интро-демо 3Bit2Int: другая сборка интро «3bit#2» одним файлом (README
+# папки, раздел «Интро-демо 3Bit2Int»). BASIC (60 байт) читает 122 сектора
+# от текущей позиции диска на #6000 и запускает самораспаковщик Hrust 1.
+[[file]]
+name = "3Bit2Int"
+type = "B"
+start = 0x003C            # BASIC: длина программы (60 байт)
+length = 60
+size = 31488
+md5 = "87039cee955f4d1406f2f5b1cf307245"
+path = "3Bit2Int/3Bit2Int.B"

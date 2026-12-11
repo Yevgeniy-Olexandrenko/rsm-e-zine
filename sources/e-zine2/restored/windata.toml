@@ -24,28 +24,29 @@ archive = "3bitdata"
 # title — заголовок листалки, до 20 символов.
 [articles]
 rsm      = { id = 1,  title = "История группы" }
-ubufrle  = { id = 2,  title = "Unbuffered RLE" }
-zahvat0  = { id = 3,  title = "Захват звука на ZX" }
-gshmem   = { id = 4,  title = "Драйвер памяти GS" }
-gs_progr = { id = 5,  title = "GS Direct coding" }
-jpegeng  = { id = 6,  title = "Jpeg-декодер" }
-Spextr05 = { id = 7,  title = "NedoSpeXtream'05" }
-blast    = { id = 8,  title = "Balloon Blast" }
-Scorp    = { id = 9,  title = "Интервью: Scorpion" }
-Titus    = { id = 10, title = "Интервью: Titus" }
-cc6_vega = { id = 11, title = "Интервью: Vega, Frog" }
-ziutek   = { id = 12, title = "Интервью: Ziutek" }
-kagan    = { id = 13, title = "Интервью: К.Каган" }
-forever  = { id = 14, title = "Forever HEX" }
-dihalt06 = { id = 15, title = "DiHalt'06" }
-atoy06f  = { id = 16, title = "AToy 2005" }
-cc6_info = { id = 17, title = "CC'06: информация" }
-recenzia = { id = 18, title = "3Bit #01 рецензия" }
-fuckscen = { id = 19, title = "Fuck you, scene!" }
-real_unr = { id = 20, title = "Real vs Unreal" }
-scene0   = { id = 21, title = "Взгляд со стороны" }
-ayscen   = { id = 22, title = "Ay Scene" }
-kazah    = { id = 23, title = "Каза][станский трип" }
+kakbylo  = { id = 2,  title = "Как это было" }
+ubufrle  = { id = 3,  title = "Unbuffered RLE" }
+zahvat0  = { id = 4,  title = "Захват звука на ZX" }
+gshmem   = { id = 5,  title = "Драйвер памяти GS" }
+gs_progr = { id = 6,  title = "GS Direct coding" }
+jpegeng  = { id = 7,  title = "Jpeg-декодер" }
+Spextr05 = { id = 8,  title = "NedoSpeXtream'05" }
+blast    = { id = 9,  title = "Balloon Blast" }
+Scorp    = { id = 10, title = "Интервью: Scorpion" }
+Titus    = { id = 11, title = "Интервью: Titus" }
+cc6_vega = { id = 12, title = "Интервью: Vega, Frog" }
+ziutek   = { id = 13, title = "Интервью: Ziutek" }
+kagan    = { id = 14, title = "Интервью: К.Каган" }
+forever  = { id = 15, title = "Forever HEX" }
+dihalt06 = { id = 16, title = "DiHalt'06" }
+atoy06f  = { id = 17, title = "AToy 2005" }
+cc6_info = { id = 18, title = "CC'06: информация" }
+recenzia = { id = 19, title = "3Bit #01 рецензия" }
+fuckscen = { id = 20, title = "Fuck you, scene!" }
+real_unr = { id = 21, title = "Real vs Unreal" }
+scene0   = { id = 22, title = "Взгляд со стороны" }
+ayscen   = { id = 23, title = "Ay Scene" }
+kazah    = { id = 24, title = "Каза][станский трип" }
 
 # Цвета пунктов меню, общие для всех окон (как в №01).
 # auto_open — пункт, открывающий окно, срабатывает сам, если
@@ -119,6 +120,7 @@ body_attr = 0b00000100
 title = "От авторов"
 items = [
   { text = "История группы", read = "rsm" },
+  { text = "Как это было",   read = "kakbylo" },
 ]
 
 [[window]]

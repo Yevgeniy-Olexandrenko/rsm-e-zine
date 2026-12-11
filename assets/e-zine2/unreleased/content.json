@@ -16,6 +16,9 @@
         "items": [
           {
             "article": "rsm"
+          },
+          {
+            "article": "kakbylo"
           }
         ]
       },
@@ -175,6 +178,10 @@
       "title": "История группы",
       "text": "3bitdata.hrp/text/rsm.txt",
       "sprites": "3bitdata.hrp/text/rsm.spr"
+    },
+    "kakbylo": {
+      "title": "Как это было",
+      "text": "3bitdata.hrp/text/kakbylo.txt"
     },
     "gshmem": {
       "title": "Драйвер памяти GS",
